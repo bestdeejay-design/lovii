@@ -145,6 +145,27 @@ td.ok{color:var(--tiffany-deep);font-weight:700;white-space:nowrap}
 td.work{color:var(--gold-deep);font-weight:700;white-space:nowrap}
 td b{font-weight:800}
 
+/* ── «Три варианта»: визуальная иерархия выбора ──
+   Невыбранные модели — приглушены (--dim), выбранная — фирменная заливка
+   (--brand-solid) с белым текстом. Все цвета — переменные темы,
+   поэтому работает в светлой, тёмной и инвертированной (accent) палитрах. */
+.slide.vartable{--vt-no:var(--tiffany-deep)}
+/* на инвертированном акцентном слайде в светлой теме фон тёмный —
+   бирюзовый акцент берём светлый, иначе контраст падает ниже 4,5:1 */
+body:not(.dark) .slide.accent.vartable{--vt-no:var(--tiffany)}
+.slide.vartable tbody tr.alt td{color:var(--dim)}
+.slide.vartable tbody tr.alt td b{color:var(--dim);font-weight:700}
+.slide.vartable tbody tr.alt td.risk,.slide.vartable tbody tr.alt td.risk b{color:var(--gold-deep);font-weight:700}
+.slide.vartable tbody tr.alt td.no,.slide.vartable tbody tr.alt td.no b{color:var(--vt-no);font-weight:700}
+.slide.vartable tbody tr.chosen td{background:var(--brand-solid);color:rgba(255,255,255,.92)}
+.slide.vartable tbody tr.chosen td b{color:#fff;font-weight:800}
+.slide.vartable tbody tr.chosen td.name{color:#fff;font-weight:800}
+.slide.vartable tbody tr.chosen td.pick{color:#fff;font-weight:700}
+.slide.vartable tbody tr.chosen td.pick .arrow{color:#fff;font-weight:700}
+.slide.vartable .badge{display:inline-block;background:#fff;color:var(--brand-solid);
+  font-size:22px;font-weight:800;letter-spacing:.09em;padding:2px 14px;border-radius:999px;
+  vertical-align:2px;margin-left:10px;white-space:nowrap}
+
 /* ── полоса нагрузки (пропорциональные сегменты) ── */
 .loadstrip{display:flex;height:38px;border-radius:12px;overflow:hidden;margin-top:16px;
   border:1px solid var(--line)}
@@ -713,13 +734,13 @@ body.dark .slide.accent .lg-dark{display:none}
   <div class="flow-node"><div class="t">Нагрузка 10%</div><div class="d">устойчивая экономика</div></div>
 </div>
 <div class="quote small" style="margin-top:22px">Мы не «добавили лояльность к маркетплейсу». Мы выбрали конструкцию, <em>в которой лояльность вообще возможна</em>.</div>
-</div></section><section class="slide legal" data-section="4. Юридическая конструкция и бухгалтерия" data-title="Три варианта — и почему выбран третий" data-notes="Самый плотный слайд. Таблицу не читать — рассказать про третий столбец. Ключ: порог входа падает, поэтому в район приходит в разы больше точек." data-toc="item" data-anchor="legal"><div class="head"><div class="eyebrow">4. Юридическая конструкция и бухгалтерия</div><h2>Три варианта — и почему выбран третий</h2></div><div class="body">
+</div></section><section class="slide vartable legal" data-section="4. Юридическая конструкция и бухгалтерия" data-title="Три варианта — и почему выбран третий" data-notes="Самый плотный слайд. Таблицу не читать — рассказать про третий столбец. Ключ: порог входа падает, поэтому в район приходит в разы больше точек." data-toc="item" data-anchor="legal"><div class="head"><div class="eyebrow">4. Юридическая конструкция и бухгалтерия</div><h2>Три варианта — и почему выбран третий</h2></div><div class="body">
 <table>
 <thead><tr><th style="width:24%">Модель</th><th>Вход для точки</th><th>Регуляторный риск</th><th>Лояльность</th></tr></thead>
 <tbody>
-<tr><td><b>Платёжный агент</b> · 103-ФЗ</td><td>Низкий</td><td><b>Высокий:</b> чужие деньги, ПОД/ФТ</td><td>Возможна</td></tr>
-<tr><td><b>Чистый SaaS</b></td><td><b>500 тыс.–2 млн ₽</b> + юрист</td><td>Низкий</td><td><b>Невозможна</b> — своя программа у точки</td></tr>
-<tr style="background:var(--sand)"><td><b>Агентская схема</b> · гл. 52 ГК РФ <span style="color:var(--brand-deep)">← выбрано</span></td><td><b>Низкий:</b> точке не нужна своя ККТ</td><td>Низкий: номинальный счёт</td><td><b>Единая по району</b></td></tr>
+<tr class="alt"><td><b>Платёжный агент</b> · 103-ФЗ</td><td>Низкий</td><td class="risk"><b>Высокий:</b> чужие деньги, ПОД/ФТ</td><td>Возможна</td></tr>
+<tr class="alt"><td><b>Чистый SaaS</b></td><td><b>500 тыс.–2 млн ₽</b> + юрист</td><td>Низкий</td><td class="no"><b>Невозможна</b> — своя программа у точки</td></tr>
+<tr class="chosen"><td class="name"><b>Агентская схема</b> · гл. 52 ГК РФ<br><span class="badge">ВЫБРАНО</span><br><span class="arrow">← выбрано</span></td><td><b>Низкий:</b> точке не нужна своя ККТ</td><td>Низкий: номинальный счёт</td><td class="pick"><b>Единая по району</b></td></tr>
 </tbody>
 </table>
 </div></section><section class="slide legal" data-section="4. Юридическая конструкция и бухгалтерия" data-title="Как двигаются деньги" data-notes="Ключевая схема всей лекции. Вести пальцем по цепочке: покупатель → номинальный счёт → расщепление банком → 90/10." data-toc="item" data-anchor=""><div class="head"><div class="eyebrow">4. Юридическая конструкция и бухгалтерия</div><h2>Как <span class="accent">двигаются деньги</span></h2></div><div class="body">
