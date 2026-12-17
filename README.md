@@ -6,7 +6,7 @@
 
 # LOVII — Local Marketplaces Platform
 
-**🌐 Versions:** [English](README.md) · [Русский](README.ru.md) · [Website](https://lovii.ru) · [Open info](https://axiiom-ru.github.io/lovii)
+**🌐 Versions:** [English](README.md) · [Русский](README.ru.md) · [Website](https://lovii.ru) · [Open info](https://avangard-docs.github.io/lovii-ru)
 
 LOVII is a white-label SaaS platform for launching and scaling local marketplaces for micro and small businesses in a district, food court, shopping mall, or city area.
 
@@ -37,14 +37,14 @@ Static one-page white paper (HTML/CSS/JS, no build step).
 
 The full, up-to-date open information about the LOVII platform — including the public offers and the funds-flow scheme — is published as a separate resource:
 
-- **Platform overview & public documents**: [axiiom-ru.github.io/lovii](https://axiiom-ru.github.io/lovii/)
-- **Public documents (offers, funds flow)**: [axiiom-ru.github.io/lovii](https://axiiom-ru.github.io/lovii/)
+- **Platform overview & public documents**: [avangard-docs.github.io/lovii-ru](https://avangard-docs.github.io/lovii-ru/)
+- **Public documents (offers, funds flow)**: [avangard-docs.github.io/lovii-ru](https://avangard-docs.github.io/lovii-ru/)
 
 ## Contact
 
-- Email: hello@axiiom.ru
+- Email: hello@lovii.ru
 - Phone: +7 812 928-74-78
-- Legal: ООО «Аксиома», St. Petersburg
+- Legal: ООО «АВАНГАРД», St. Petersburg
 
 ---
 

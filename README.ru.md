@@ -6,7 +6,7 @@
 
 # LOVII — Локальные маркетплейсы районов города
 
-**🌐 Версии:** [English](README.md) · [Русский](README.ru.md) · [Сайт](https://lovii.ru) · [Открытая инфо](https://axiiom-ru.github.io/lovii)
+**🌐 Версии:** [English](README.md) · [Русский](README.ru.md) · [Сайт](https://lovii.ru) · [Открытая инфо](https://avangard-docs.github.io/lovii-ru)
 
 LOVII — white-label SaaS-платформа для создания и масштабирования локальных маркетплейсов микро- и малого бизнеса в отдельно взятом пространстве, фуд-корте, торговом центре, районе или городе.
 
@@ -37,14 +37,14 @@ LOVII — white-label SaaS-платформа для создания и мас�
 
 Полная актуальная открытая информация о платформе LOVII — включая публичные оферты и схему движения средств — опубликована на отдельном ресурсе:
 
-- **Описание платформы и публичные документы**: [axiiom-ru.github.io/lovii](https://axiiom-ru.github.io/lovii/)
-- **Публичные документы (оферты, движение средств)**: [axiiom-ru.github.io/lovii](https://axiiom-ru.github.io/lovii/)
+- **Описание платформы и публичные документы**: [avangard-docs.github.io/lovii-ru](https://avangard-docs.github.io/lovii-ru/)
+- **Публичные документы (оферты, движение средств)**: [avangard-docs.github.io/lovii-ru](https://avangard-docs.github.io/lovii-ru/)
 
 ## 📞 Контакты
 
-- **Email**: hello@axiiom.ru
+- **Email**: hello@lovii.ru
 - **Тел.**: +7 812 928-74-78
-- **Юр. лицо**: ООО «Аксиома», г. Санкт-Петербург
+- **Юр. лицо**: ООО «АВАНГАРД», г. Санкт-Петербург
 
 ---
 
