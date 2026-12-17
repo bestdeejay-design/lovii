@@ -23,6 +23,9 @@
   --acc-bg:#171219; --acc-card:#211b26; --acc-surface:#2b2331; --acc-ink:#f3ebf0; --acc-dim:#a798a6;
   --acc-line:#3a3140; --acc-brand:#ff7aa8; --acc-brand-deep:#ff9dc0; --acc-tiffany:#3fd8d2;
   --acc-tiffany-deep:#0abab5; --acc-gold:#e0bd6d; --acc-gold-deep:#d4a854; --acc-sand:#2b2331; --acc-on-sand:#f3ebf0;
+  /* оверлеи (оглавление, заметки) — всегда по палитре темы */
+  --toc-bg:#f8f5f0;
+  --notes-bg:rgba(26,26,26,.96); --notes-fg:#f3ebf0; --notes-accent:#ff9dc0;
   --serif:"Playfair Display",Georgia,"Times New Roman",serif;
   --sans:"Manrope","Segoe UI",system-ui,-apple-system,sans-serif;
 }
@@ -33,6 +36,9 @@ body.dark{
   --line:var(--t-line); --brand:var(--t-brand); --brand-deep:var(--t-brand-deep);
   --tiffany:var(--t-tiffany); --tiffany-deep:var(--t-tiffany-deep);
   --gold:var(--t-gold); --gold-deep:var(--t-gold-deep); --sand:var(--t-sand); --on-sand:var(--t-on-sand);
+  /* оверлеи в тёмной теме — тёмные */
+  --toc-bg:#171219;
+  --notes-bg:rgba(43,35,49,.96); --notes-fg:#f3ebf0; --notes-accent:#ff9dc0;
   /* акцентный слайд в тёмной теме — светлый */
   --acc-bg:#f8f5f0; --acc-card:#ffffff; --acc-surface:#f2eee8; --acc-ink:#1a1a1a; --acc-dim:#63605a;
   --acc-line:#e6dfd4; --acc-brand:#f64a8a; --acc-brand-deep:#c92a6a; --acc-tiffany:#0abab5;
@@ -52,7 +58,7 @@ body.dark .slide.accent{--body:#3a4256}
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{height:100%}
 body{background:var(--bg);color:var(--ink);font-family:var(--sans);overflow:hidden;
-  -webkit-font-smoothing:antialiased}
+  -webkit-font-smoothing:antialiased;transition:background-color .28s ease}
 #stage{position:fixed;inset:0;display:grid;place-items:center}
 #deck{width:1280px;height:720px;position:relative;transform-origin:center center}
 
@@ -203,6 +209,24 @@ body.dark #themechip{background:var(--t-surface);color:var(--t-dim)}
 .navbtn:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
 body.dark .navbtn{background:var(--t-surface);border-color:var(--t-line);color:var(--t-dim)}
 body.dark .navbtn:hover{color:var(--t-brand);border-color:var(--t-brand);background:var(--t-card)}
+/* HUD поверх инвертированного (акцентного) слайда — палитра акцента, иначе тёмное на тёмном.
+   Фон страницы тоже инвертируется: HUD всегда лежит на известном фоне (и на полях, и поверх слайда). */
+body.acc-active{background:var(--acc-bg)}
+body.acc-active #hud{color:var(--acc-dim)}
+body.acc-active #hud .brandmark{color:var(--acc-brand-deep)}
+body.acc-active #themechip{background:var(--acc-surface);color:var(--acc-dim)}
+body.acc-active .navbtn{background:var(--acc-surface);border-color:var(--acc-line);color:var(--acc-dim)}
+body.acc-active .navbtn:hover{color:var(--acc-brand);border-color:var(--acc-brand);background:var(--acc-card)}
+body.acc-active #progress{background:var(--acc-brand)}
+/* логотип в HUD на акцентном слайде — вариант под инвертированный фон */
+#hud .lg-light{display:block}
+#hud .lg-dark{display:none}
+body.dark #hud .lg-light{display:none}
+body.dark #hud .lg-dark{display:block}
+body.acc-active #hud .lg-light{display:none}
+body.acc-active #hud .lg-dark{display:block}
+body.dark.acc-active #hud .lg-light{display:block}
+body.dark.acc-active #hud .lg-dark{display:none}
 
 /* ── айдентика: логотип и иконка ── */
 .hud-logo{display:block}
@@ -225,18 +249,18 @@ body.dark .slide.accent .lg-dark{display:none}
   border-bottom:2px solid var(--brand);padding-bottom:6px}
 
 #progress{position:fixed;left:0;bottom:0;height:3px;background:var(--brand);z-index:31;transition:width .25s ease}
-#notes{position:fixed;left:0;right:0;bottom:46px;background:rgba(26,26,26,.96);color:#f3ebf0;
+#notes{position:fixed;left:0;right:0;bottom:46px;background:var(--notes-bg);color:var(--notes-fg);
   padding:16px 24px;font-size:14.5px;line-height:1.5;z-index:32;display:none;max-height:32vh;overflow:auto}
 #notes.show{display:block}
-#notes b{color:#ff9dc0}
+#notes b{color:var(--notes-accent)}
 
-/* ── оглавление ── */
-#toc{position:fixed;inset:0;background:rgba(248,245,240,.97);z-index:40;display:none;padding:44px 60px;overflow:auto}
+/* ── оглавление: панель и текст всегда по палитре темы ── */
+#toc{position:fixed;inset:0;background:var(--toc-bg);color:var(--ink);z-index:40;display:none;padding:44px 60px;overflow:auto}
 #toc.show{display:block}
-#toc h3{font-family:var(--serif);font-size:30px;margin-bottom:18px}
+#toc h3{font-family:var(--serif);font-size:30px;margin-bottom:18px;color:var(--ink)}
 #toc ol{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:8px 26px}
 #toc li{font-size:14.5px;padding:7px 10px;border-radius:9px;cursor:pointer;color:var(--body);transition:background .15s}
-#toc li:hover{background:var(--surface)}
+#toc li:hover{background:var(--surface);color:var(--ink)}
 #toc li .n{color:var(--brand-deep);font-weight:800;margin-right:8px;font-size:12px}
 #toc li.sec{font-weight:800;color:var(--ink);margin-top:10px;cursor:default}
 #toc li.sec:hover{background:none}
@@ -246,6 +270,8 @@ body.dark .slide.accent .lg-dark{display:none}
 @media print{
   @page{size:297mm 167mm;margin:0}
   html,body{overflow:visible;background:#fff;height:auto}
+  body.acc-active{background:#fff}
+  body.acc-active #hud{background:transparent}
   #stage{position:static;display:block}
   #deck{width:auto;height:auto;transform:none!important}
   .slide{display:flex!important;opacity:1!important;position:relative;inset:auto;
@@ -1259,6 +1285,8 @@ body.dark .slide.accent .lg-dark{display:none}
     document.getElementById('cur').textContent=(idx+1)+' / '+slides.length;
     document.getElementById('sec').textContent=el.dataset.section||'';
     document.getElementById('progress').style.width=((idx+1)/slides.length*100)+'%';
+    // HUD поверх акцентного (инвертированного) слайда — палитра акцента
+    document.body.classList.toggle('acc-active', el.classList.contains('accent'));
     var nt=document.getElementById('notes');
     nt.innerHTML='<b>Заметки.</b> '+(el.dataset.notes||'—');
     if(location.hash!=='#'+(idx+1)) history.replaceState(null,'','#'+(idx+1));
@@ -1302,6 +1330,7 @@ body.dark .slide.accent .lg-dark{display:none}
     var el = slides[idx];
     var on = el.classList.toggle('accent');
     localStorage.setItem('lovii-accent-'+idx, on ? '1' : '0');
+    document.body.classList.toggle('acc-active', on);
   }
   function restoreAccents(){
     slides.forEach(function(sl,i){
