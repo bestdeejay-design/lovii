@@ -1,494 +1,1380 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LOVII — от района к Федерации</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&amp;display=swap">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LOVII — от идеи до текущей реализации · тезисы лекции</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KICAgIDxkZWZzPgogICAgICAgICAgICAgICAgICAgICAgICA8c3R5bGU+CiAgICAgICAgICAgICAgICAgICAgICAgICAgICAuaWNvLTEgeyBmaWxsOiAjZmZmZmZmOyB9CiAgICAgICAgICAgICAgICAgICAgICAgICAgICAuaWNvLTEsIC5pY28tMiwgLmljby0zLCAuaWNvLTQsIC5pY28tNSwgLmljby02IHsgc3Ryb2tlLXdpZHRoOiAwcHg7IH0KICAgICAgICAgICAgICAgICAgICAgICAgICAgIC5pY28tNywgLmljby04IHsgZmlsbDogbm9uZTsgc3Ryb2tlOiAjMmIyYjJiOyBzdHJva2UtbWl0ZXJsaW1pdDogMTA7IH0KICAgICAgICAgICAgICAgICAgICAgICAgICAgIC5pY28tMyB7IGZpbGw6ICM3ZTkwYzI7IH0KICAgICAgICAgICAgICAgICAgICAgICAgICAgIC5pY28tNCB7IGZpbGw6ICMyYjJiMmI7IH0KICAgICAgICAgICAgICAgICAgICAgICAgICAgIC5pY28tNSB7IGZpbGw6ICNmZmZmZmY7IH0KICAgICAgICAgICAgICAgICAgICAgICAgICAgIC5pY28tNiB7IGZpbGw6ICNmNjRhOGE7IGZpbGwtcnVsZTogZXZlbm9kZDsgfQogICAgICAgICAgICAgICAgICAgICAgICAgICAgLmljby04IHsgc3Ryb2tlLXdpZHRoOiAxNXB4OyB9CiAgICAgICAgICAgICAgICAgICAgICAgIDwvc3R5bGU+CiAgICAgICAgICAgICAgICAgICAgPC9kZWZzPgogICAgPHBhdGggY2xhc3M9Imljby0xIiBkPSJtMy4xNiw1NC42MUMzLjE2LDI0LjQ1LDI3LjYxLDAsNTcuNzcsMGg0MDIuNzdjMzAuMTYsMCw1NC42MSwyNC40NSw1NC42MSw1NC42MXY0MDIuNzdjMCwzMC4xNi0yNC40NSw1NC42MS01NC42MSw1NC42MUg1Ny43N2MtMzAuMTYsMC01NC42MS0yNC40NS01NC42MS01NC42MVY1NC42MVoiLz4KICAgIDxnPgogICAgICAgIDxnPgogICAgICAgICAgICA8cGF0aCBjbGFzcz0iaWNvLTQiIGQ9Im0zNzUuMjQsMTI1Ljc4YzEuMDguODMsOS42MSw4LjAyLDMuNywxMS4xNC0zLjA5LDEuNjMtOC41MiwyLjI1LTEwLjU3LDIuNzQtNC4zMywxLjA1LTEwLjE4LDIuODMtMTIuNTksNS44MSwxLjc0LTE0LjU3LTMuMzYtMjYuNTItMy4zNi0yNi41Miw1LjUxLS43MSwxNS4yOC44NSwyMi44Miw2LjgzWiIvPgogICAgICAgICAgICA8cGF0aCBjbGFzcz0iaWNvLTMiIGQ9Im0yOTkuMTksNzEuOGM3Mi4zNiwwLDUxLjUzLDcxLjgsNTMuNjYsMjMzLjU2LTMuNTgsNzMuOTYtNjMuNTMsMTAwLjUtMTAxLjQyLDEwMy4wMi00MS4xMSwxLjUxLTczLjM4LTE3LjI0LTczLjM4LTE3LjI0aC03My4wMmMtNC4wMiwwLTUuOTItNC45NC0yLjk0LTcuNjQsNi41MS01Ljg4LDE2LjEtMTQuMzUsMjcuMTktMjQuMDdsODYuNTQsMS4wMWMyMCwwLDM1LjA0LTQuMTcsNDYuMjQtMTAuNyw0NS43MS03Ljk0LDYwLjk1LTI2Ljg5LDYzLjAxLTY3LjE5LS42OC02MC4xMi03Ni4zLTUyLjcxLTc2LjMtNTIuNzEuMy03LjA2LjE4LTE1LjczLDAtMjUuMzMtLjItMTAuNTMtLjQ3LTIyLjItLjMyLTM0LjExLjU4LTQ2Ljg3LDcuNjEtOTcuNTgsNTAuNzQtOTguNlptOC41OCw1My43NmMwLTIuOTQtMi4zOC01LjMzLTUuMzMtNS4zM3MtNS4zMywyLjM5LTUuMzMsNS4zMywyLjM5LDUuMzMsNS4zMyw1LjMzLDUuMzMtMi4zOSw1LjMzLTUuMzNaIi8+CiAgICAgICAgICAgIDxwYXRoIGNsYXNzPSJpY28tNSIgZD0ibTMyNS4wNywyODIuNTVjLTIuMDYsNDAuMy0xNy4zLDU5LjI1LTYzLjAxLDY3LjE5LDMzLjgzLTE5LjczLDMyLjYxLTYxLjA1LDI2Ljk1LTc0LjUzLTcuNTQtMTcuOTQtMzguMjEtMjIuNTUtNTQuNC02Ljk4LTEuMzIsMS4xMS03LjY1LDYuNTQtMTYuOTUsMTQuNTVsLS4xLS4xMnYtNzguMTVoMzEuMjFjLjE4LDkuNi4zLDE4LjI3LDAsMjUuMzMsMCwwLDc1LjYyLTcuNDEsNzYuMyw1Mi43MVoiLz4KICAgICAgICAgICAgPHBhdGggY2xhc3M9Imljby00IiBkPSJtMjc5LjA1LDQzOS44M3MzMy4wNy0zLjc5LDI4Ljk4LDEwLjljLTQuMDksMTQuNy0yNy45NSw3LjE5LTQ1LjY4LDkuMDEtMTcuNzMsMS44My0zOS4xMSwxLjk3LTM5LjA1LTEwLjgzLjA3LTEyLjgxLDM3LjQ5LTguOSwzNy40OS04LjlsLTMuNC0zMC43NCwyMy4zOC0uOC0xLjcyLDMxLjM2WiIvPgogICAgICAgICAgICA8cGF0aCBjbGFzcz0iaWNvLTMiIGQ9Im0yODkuMDEsMjc1LjIxYzUuNjYsMTMuNDgsNi44OCw1NC44LTI2Ljk1LDc0LjUzLTExLjIsNi41My0yNi4yNCwxMC43LTQ2LjI0LDEwLjdsLTg2LjU0LTEuMDFjMTIuODgtMTEuMjksMjcuOC0yNC4yNyw0Mi4yOS0zNi44MywxNy40LTE1LjA4LDM0LjE4LTI5LjU3LDQ2LjA5LTM5LjgyLDkuMy04LjAxLDE1LjYzLTEzLjQ0LDE2Ljk1LTE0LjU1LDE2LjE5LTE1LjU3LDQ2Ljg2LTEwLjk2LDU0LjQsNi45OFoiLz4KICAgICAgICAgICAgPHBhdGggY2xhc3M9Imljby01IiBkPSJtMjQ4Ljc3LDIwNC41MWgtMzEuMjF2MzguNzFoLTExMi43OGMtMi43NC01OC45NywxNy40OC02OC41MywyNi4wOS03MC4wOSwxNi43Ny0zLjAzLDgwLjI5LTIuNzMsMTE3LjU4LTIuNzMtLjE1LDExLjkxLjEyLDIzLjU4LjMyLDM0LjExWiIvPgogICAgICAgICAgICA8cGF0aCBjbGFzcz0iaWNvLTUiIGQ9Im0yMTcuNTYsMjgyLjY2bC4xLjEyYy0xMS45MSwxMC4yNS0yOC42OSwyNC43NC00Ni4wOSwzOS44MiwwLDAtMTMuMDYtLjA5LTQwLjk2LS4wOS0xOC41MSwwLTE2LjM3LTQ5LjQ0LTE2LjM0LTc5LjI5aDEwMy4yOXYzOS40NFoiLz4KICAgICAgICA8L2c+CiAgICAgICAgPGc+CiAgICAgICAgICAgIDxwYXRoIGNsYXNzPSJpY28tOCIgZD0ibTEyOS4yNywzNTkuNDNoLjAxbDg2LjU0LDEuMDFjMjAsMCwzNS4wNC00LjE3LDQ2LjI0LTEwLjcsMzMuODMtMTkuNzMsMzIuNjEtNjEuMDUsMjYuOTUtNzQuNTMtNy41NC0xNy45NC0zOC4yMS0yMi41NS01NC40LTYuOTgtMS4zMiwxLjExLTcuNjUsNi41NC0xNi45NSwxNC41NS0xMS45MSwxMC4yNS0yOC42OSwyNC43NC00Ni4wOSwzOS44Mi0xNC40OSwxMi41Ni0yOS40MSwyNS41NC00Mi4yOSwzNi44My0xMS4wOSw5LjcyLTIwLjY4LDE4LjE5LTI3LjE5LDI0LjA3LTIuOTgsMi43LTEuMDgsNy42NCwyLjk0LDcuNjRoNzMuMDJzMzIuMjcsMTguNzUsNzMuMzgsMTcuMjRjMzcuODktMi41Miw5Ny44NC0yOS4wNiwxMDEuNDItMTAzLjAyLTIuMTMtMTYxLjc2LDE4LjctMjMzLjU2LTUzLjY2LTIzMy41Ni00My4xMywxLjAyLTUwLjE2LDUxLjczLTUwLjc0LDk4LjYtLjE1LDExLjkxLjEyLDIzLjU4LjMyLDM0LjExLjE4LDkuNi4zLDE4LjI3LDAsMjUuMzMsMCwwLDc1LjYyLTcuNDEsNzYuMyw1Mi43MS0yLjA2LDQwLjMtMTcuMyw1OS4yNS02My4wMSw2Ny4xOSIvPgogICAgICAgICAgICA8Y2lyY2xlIGNsYXNzPSJpY28tOCIgY3g9IjMwMi40NCIgY3k9IjEyNS41NiIgcj0iNS4zMyIvPgogICAgICAgICAgICA8cGF0aCBjbGFzcz0iaWNvLTciIGQ9Im0zNTIuNDIsMTE4Ljk1YzUuNTEtLjcxLDE1LjI4Ljg1LDIyLjgyLDYuODMsMS4wOC44Myw5LjYxLDguMDIsMy43LDExLjE0LTMuMDksMS42My04LjUyLDIuMjUtMTAuNTcsMi43NC00LjMzLDEuMDUtMTAuMTgsMi44My0xMi41OSw1LjgxLDEuNzQtMTQuNTctMy4zNi0yNi41Mi0zLjM2LTI2LjUyWiIvPgogICAgICAgICAgICA8cGF0aCBjbGFzcz0iaWNvLTgiIGQ9Im0yNDguNDUsMTcwLjRjLTM3LjI5LDAtMTAwLjgxLS4zLTExNy41OCwyLjczLTguNjEsMS41Ni0yOC44MywxMS4xMi0yNi4wOSw3MC4wOWgxMTIuNjkiLz4KICAgICAgICAgICAgPHBvbHlsaW5lIGNsYXNzPSJpY28tOCIgcG9pbnRzPSIyNDguNzcgMjA0LjUxIDIxNy41NiAyMDQuNTEgMjE3LjU2IDI0My4yMiAyMTcuNTYgMjgyLjY2Ii8+CiAgICAgICAgICAgIDxwYXRoIGNsYXNzPSJpY28tOCIgZD0ibTExNC4yNywyNDMuMjJjLS4wMywyOS44NS0yLjE3LDc5LjI5LDE2LjM0LDc5LjI5LDI3LjksMCw0MC45Ni4wOSw0MC45Ni4wOSIvPgogICAgICAgIDwvZz4KICAgIDwvZz4KICAgIDxnPgogICAgICAgIDxwYXRoIGNsYXNzPSJpY28tNCIgZD0ibTIwNC40MSwyMTguMDZjLTQuMDUtNi42My05LjQ5LTExLjkxLTE2LjMtMTUuODQtNi44MS0zLjkzLTE0LjM4LTUuOS0yMi42OS01LjlzLTE1LjgzLDEuOTctMjIuNjYsNS45Yy02LjgzLDMuOTMtMTIuMjgsOS4yMS0xNi4zMywxNS44NC00LjA1LDYuNjMtNi4wOCwxMy45Ny02LjA4LDIyLjA0czIuMDMsMTUuNDIsNi4wOCwyMi4wNGM0LjA1LDYuNjMsOS41LDExLjkyLDE2LjMzLDE1Ljg3LDYuODMsMy45NSwxNC4zOSw1LjkzLDIyLjY2LDUuOTNzMTUuODgtMS45OCwyMi42OS01LjkzYzYuODEtMy45NSwxMi4yNS05LjI0LDE2LjMtMTUuODcsNC4wNS02LjYzLDYuMDgtMTMuOTcsNi4wOC0yMi4wNHMtMi4wMy0xNS40MS02LjA4LTIyLjA0WiIvPgogICAgICAgIDxwYXRoIGNsYXNzPSJpY28tNiIgZD0ibTE4Ny45MiwyMjMuOThjLTUuNTgtNS41OC0xNC42Mi01LjU4LTIwLjIsMGwtMi4zMSwyLjMxLTIuMzEtMi4zMWMtNS41OC01LjU4LTE0LjYyLTUuNTgtMjAuMiwwLTQuOTEsNC45MS01LjUsMTIuNS0xLjc2LDE4LjA2LDQuNjMsNS42NiwxMC42OSwxMS45MSwyNC40MiwyNC41bDIyLjM2LTIyLjM2YzUuNTgtNS41OCw1LjU4LTE0LjYyLDAtMjAuMloiLz4KICAgIDwvZz4KPC9zdmc+">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root {
-
-    --primary: #0ABAB5;
-    --background: #0E1116;
-    --card: #1A2029;
-    --stroke: #2A3442;
-    --on-primary: #FFFFFF;
-    --text: #F2F5F9;
-    --muted: #8B96A6;
-    --accent-soft: #12262A;
-    --graph-0: #0ABAB5;
-    --graph-1: #F64A8A;
-    --graph-2: #38BDF8;
-    --graph-3: #34D399;
-    --graph-4: #F59E0B;
-    --radius: 20px;
-    --radius-sm: 12px;
-    --radius-lg: 28px;
-    --radius-full: 999px;
-    --shadow: 0 8px 32px rgba(0,0,0,.06), 0 2px 8px rgba(0,0,0,.04);
-    --shadow-hover: 0 16px 48px rgba(0,0,0,.1), 0 4px 16px rgba(0,0,0,.06);
-    --shadow-soft: 0 1px 2px rgba(0,0,0,.04), 0 2px 10px rgba(0,0,0,.05);
-    --font: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, system-ui, sans-serif;
-    --font-display: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, system-ui, sans-serif;
-    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-
-    /* Design-system: spacing scale (4px base) */
-    --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px;
-    --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px;
-
-    /* Design-system: type scale (1600x900) */
-    --t-display: clamp(52px, 8vw, 104px);
-    --t-h1: clamp(44px, 6vw, 76px);
-    --t-h2: clamp(30px, 4vw, 50px);
-    --t-h3: clamp(19px, 2.4vw, 26px);
-    --t-body: clamp(16px, 1.8vw, 19px);
-    --t-meta: clamp(13px, 1.5vw, 16px);
-    --t-caption: clamp(11px, 1.2vw, 13px);
-
-    /* Design-system: contrast (WCAG) & hierarchy knobs */
-    --eyebrow-track: .18em;
-    --eyebrow-size: clamp(11px, 1.2vw, 13px);
-    --duotone-a: var(--primary);
-    --duotone-b: var(--graph-1);
-    --grid-margin: clamp(56px, 6vw, 88px);
-    --hairline: 1px solid var(--stroke);
-
-    --mood: dark;
+:root{
+  --bg:#f8f5f0; --card:#ffffff; --surface:#f2eee8; --ink:#1a1a1a; --dim:#63605a;
+  --body:#3a4256;
+  --line:#e6dfd4; --brand:#f64a8a; --brand-deep:#c22764; --tiffany:#0abab5; --tiffany-deep:#067670;
+  --brand-solid:#c92a6a; --tiffany-solid:#067a75;
+  --gold:#d4a854; --sand:#f3e9dc; --on-sand:#2b241f; --gold-deep:#7f5c1c;
+  /* тёмная тема */
+  --t-bg:#171219; --t-card:#211b26; --t-surface:#2b2331; --t-ink:#f3ebf0; --t-dim:#a798a6;
+  --t-line:#3a3140; --t-brand:#ff7aa8; --t-brand-deep:#ff9dc0; --t-tiffany:#3fd8d2; --t-tiffany-deep:#0abab5;
+  --t-gold:#e0bd6d; --t-gold-deep:#d4a854; --t-sand:#2b2331; --t-on-sand:#f3ebf0;
+  /* акцентный слайд (инверсия текущей темы) */
+  --acc-bg:#171219; --acc-card:#211b26; --acc-surface:#2b2331; --acc-ink:#f3ebf0; --acc-dim:#a798a6;
+  --acc-line:#3a3140; --acc-brand:#ff7aa8; --acc-brand-deep:#ff9dc0; --acc-tiffany:#3fd8d2;
+  --acc-tiffany-deep:#0abab5; --acc-gold:#e0bd6d; --acc-gold-deep:#d4a854; --acc-sand:#2b2331; --acc-on-sand:#f3ebf0;
+  --serif:"Playfair Display",Georgia,"Times New Roman",serif;
+  --sans:"Manrope","Segoe UI",system-ui,-apple-system,sans-serif;
 }
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html, body { height: 100%; overflow: hidden; background: var(--background); color: var(--text);
-    font-family: var(--font); -webkit-font-smoothing: antialiased; }
-.deck { height: 100%; width: 100%; position: relative; }
-
-.slide {
-    position: absolute; inset: 0; display: flex; flex-direction: column;
-    justify-content: center; align-items: center; padding: clamp(56px, 6vw, 88px);
-    opacity: 0; visibility: hidden; transform: translateX(40px);
-    transition: opacity .4s cubic-bezier(.22,1,.36,1), transform .4s cubic-bezier(.22,1,.36,1), visibility .4s;
+/* тёмная тема — тёплый тёмный, не чисто чёрный */
+body.dark{
+  --bg:var(--t-bg); --card:var(--t-card); --surface:var(--t-surface); --ink:var(--t-ink); --dim:var(--t-dim);
+  --body:#e6dde4;
+  --line:var(--t-line); --brand:var(--t-brand); --brand-deep:var(--t-brand-deep);
+  --tiffany:var(--t-tiffany); --tiffany-deep:var(--t-tiffany-deep);
+  --gold:var(--t-gold); --gold-deep:var(--t-gold-deep); --sand:var(--t-sand); --on-sand:var(--t-on-sand);
+  /* акцентный слайд в тёмной теме — светлый */
+  --acc-bg:#f8f5f0; --acc-card:#ffffff; --acc-surface:#f2eee8; --acc-ink:#1a1a1a; --acc-dim:#63605a;
+  --acc-line:#e6dfd4; --acc-brand:#f64a8a; --acc-brand-deep:#c92a6a; --acc-tiffany:#0abab5;
+  --acc-tiffany-deep:#067670; --acc-gold:#d4a854; --acc-gold-deep:#7f5c1c; --acc-sand:#f3e9dc; --acc-on-sand:#2b241f;
 }
-.slide.active { opacity: 1; visibility: visible; transform: none; z-index: 1; }
-
-.slide-head { position: absolute; top: 28px; left: 32px; right: 32px; display: flex;
-    justify-content: space-between; align-items: center; pointer-events: none; }
-.slide-head .logo { width: 30px; height: 30px; border-radius: 8px; display: inline-flex;
-    align-items: center; justify-content: center; font-weight: 800; font-size: 15px;
-    background: linear-gradient(135deg, var(--primary), var(--graph-1)); color: var(--on-primary); }
-.slide-head .page-ind { font-weight: 700; font-size: 13px; color: var(--muted); opacity: .7;
-    letter-spacing: .08em; }
-
-h1, h2, h3 { font-weight: 800; letter-spacing: -.025em; line-height: 1.08; color: var(--text); }
-h1 { font-size: clamp(44px, 6vw, 76px); margin-bottom: 16px; }
-h2 { font-size: clamp(30px, 4vw, 50px); margin-bottom: 12px; text-align: center; }
-h3 { font-size: clamp(19px, 2.4vw, 26px); font-weight: 700; }
-.subtitle { font-size: clamp(17px, 2.1vw, 23px); color: var(--muted); font-weight: 500;
-    line-height: 1.32; margin-top: 8px; max-width: 900px; }
-.meta-line { font-size: clamp(14px, 1.6vw, 18px); color: var(--muted); font-weight: 500;
-    margin-top: 28px; opacity: .8; letter-spacing: .02em; }
-.accent { color: var(--primary); }
-.slide.title, .slide.closing, .slide.centered-header { text-align: center; }
-
-/* gradient accent bar on title/closing */
-.slide.title h1::after, .slide.closing h1::after {
-    content: ""; display: block; width: 64px; height: 5px; border-radius: 3px; margin: 18px auto 0;
-    background: linear-gradient(90deg, var(--primary), var(--graph-1));
+/* акцентный слайд: контрастная тема */
+.slide.accent{
+  --bg:var(--acc-bg); --card:var(--acc-card); --surface:var(--acc-surface); --ink:var(--acc-ink);
+  --body:#e6dde4;
+  --dim:var(--acc-dim); --line:var(--acc-line); --brand:var(--acc-brand); --brand-deep:var(--acc-brand-deep);
+  --tiffany:var(--acc-tiffany); --tiffany-deep:var(--acc-tiffany-deep);
+  --gold:var(--acc-gold); --gold-deep:var(--acc-gold-deep); --sand:var(--acc-sand); --on-sand:var(--acc-on-sand);
 }
+/* в тёмной теме акцентный слайд светлый — текст основной тёмный */
+body.dark .slide.accent{--body:#3a4256}
+.slide,.slide *{transition:background-color .28s ease,color .28s ease,border-color .28s ease}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);overflow:hidden;
+  -webkit-font-smoothing:antialiased}
+#stage{position:fixed;inset:0;display:grid;place-items:center}
+#deck{width:1280px;height:720px;position:relative;transform-origin:center center}
 
-/* bullets */
-.bullet-list { list-style: none; display: flex; flex-direction: column; gap: 14px;
-    width: 100%; max-width: 920px; margin-top: 26px; text-align: left; }
-.bullet-list li { display: flex; align-items: center; gap: 16px; padding: 18px 24px;
-    background: var(--card); border: 1px solid var(--stroke); border-radius: var(--radius-sm);
-    font-size: clamp(15px, 1.8vw, 19px); line-height: 1.5; transition: border-color .2s, box-shadow .2s; }
-.bullet-list li:hover { border-color: var(--primary); box-shadow: var(--shadow); }
-.bullet-list li::before { content: ""; flex-shrink: 0; width: 10px; height: 10px; border-radius: 50%;
-    background: var(--primary); box-shadow: 0 0 0 5px var(--accent-soft); }
+/* ── слайд ── */
+.slide{position:absolute;inset:0;background:var(--bg);padding:40px 52px 54px;
+  display:none;flex-direction:column;opacity:0}
+.slide.active{display:flex;opacity:1}
+.slide.enter{animation:enter .34s cubic-bezier(.22,.7,.3,1)}
+@keyframes enter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 
-/* metrics */
-.metrics-grid { display: grid; gap: 20px; width: 100%; max-width: 1100px; margin-top: 30px; }
-.metrics-2 { grid-template-columns: repeat(2, 1fr); }
-.metrics-3 { grid-template-columns: repeat(3, 1fr); }
-.metrics-4 { grid-template-columns: repeat(4, 1fr); }
-.metric-card { display: flex; flex-direction: column; align-items: center; justify-content: center;
-    gap: 6px; padding: clamp(24px, 3vw, 36px); background: var(--card); border: 1px solid var(--stroke);
-    border-radius: var(--radius); transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
-    min-width: 0; }
-.metric-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); border-color: var(--primary); }
-.metric-icon { width: 52px; height: 52px; border-radius: 14px; display: flex; align-items: center;
-    justify-content: center; margin-bottom: 6px; color: var(--primary); background: var(--card);
-    border: 1px solid var(--stroke); }
-.metric-icon svg { width: 24px; height: 24px; display: block; }
-.metric-value { font-size: clamp(26px, 3.4vw, 44px); font-weight: 800; letter-spacing: -.02em;
-    color: var(--primary); line-height: 1.1; text-align: center; overflow-wrap: anywhere; max-width: 100%; }
-.metric-value-sm { font-size: clamp(19px, 2.2vw, 27px); letter-spacing: -.01em; }
-.metric-label { font-size: clamp(13px, 1.5vw, 16px); color: var(--muted); font-weight: 500;
-    text-align: center; line-height: 1.3; }
-@media (max-width: 900px) {
-    .metrics-3, .metrics-4 { grid-template-columns: repeat(2, 1fr); }
+.eyebrow{font-size:20px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--brand-deep);margin-bottom:12px}
+h1{font-family:var(--serif);font-weight:700;font-size:56px;line-height:1.1;letter-spacing:-.01em}
+h2{font-family:var(--serif);font-weight:700;font-size:56px;line-height:1.1;margin-bottom:0}
+.head{flex:none}
+code{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.86em;
+  background:var(--surface);padding:1px 5px;border-radius:5px;color:var(--brand-deep)}
+h3{font-size:28px;font-weight:800;line-height:1.25;margin-bottom:10px}
+.lead{font-size:34px;line-height:1.36;color:var(--body);max-width:1060px}
+.sub{font-size:28px;color:var(--dim);margin-top:12px;line-height:1.4}
+.body{flex:1;min-height:0;margin-top:22px;overflow:hidden;
+  display:flex;flex-direction:column;justify-content:flex-start}
+.slide.vcenter{justify-content:center}
+.slide.vcenter .body{flex:none;margin-top:22px}
+.slide.center .body{margin-top:0}
+.rule{height:3px;width:56px;background:var(--brand);border-radius:2px;margin:18px 0}
+
+/* ── списки ── */
+ul.big{list-style:none;display:flex;flex-direction:column;gap:16px}
+ul.big.tight{gap:8px}
+ul.big li{position:relative;padding-left:40px;font-size:37px;line-height:1.3}
+ul.big li::before{content:"";position:absolute;left:0;top:19px;width:13px;height:13px;border-radius:50%;background:var(--brand)}
+ul.big li b{font-weight:800}
+ul.small li{font-size:28px;line-height:1.36;margin-bottom:12px;color:var(--body)}
+ul.small.tight li{margin-bottom:7px}
+ol.num{list-style:none;counter-reset:n;display:flex;flex-direction:column;gap:16px}
+ol.num li{counter-increment:n;position:relative;padding-left:60px;font-size:30px;line-height:1.34}
+ol.num li::before{content:counter(n);position:absolute;left:0;top:2px;width:42px;height:42px;border-radius:50%;
+  background:var(--brand);color:#fff;font-weight:800;font-size:22px;display:grid;place-items:center}
+ol.num li b{font-weight:800}
+.tiny{font-size:24px;color:var(--dim);line-height:1.35}
+
+/* ── карточки ── */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px;
+  box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.card h4{font-size:25px;font-weight:800;letter-spacing:.02em;margin-bottom:9px}
+.card p{font-size:26px;line-height:1.34;color:var(--body)}
+.card .k{font-family:var(--serif);font-size:46px;font-weight:700;color:var(--brand-deep);line-height:1;margin-bottom:8px}
+.card.tiffany .k{color:var(--tiffany-deep)}
+.card.plain{background:var(--surface);border-color:var(--line)}
+.card.plain h4{color:var(--dim);text-transform:uppercase;letter-spacing:.08em;font-size:19px}
+.card.brandcard{background:var(--brand-solid);border-color:var(--brand-solid);color:#fff}
+.card.brandcard h4{color:#fff}
+.card.brandcard p,.card.brandcard li{color:rgba(255,255,255,.92)}
+.card ul{list-style:none;margin:4px 0 0}
+.card ul li{position:relative;padding-left:24px;font-size:24px;line-height:1.3;margin-bottom:8px}
+.card ul li::before{content:"";position:absolute;left:0;top:11px;width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.55}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.compare .card{padding:24px 26px}
+.card.gold .k{color:var(--gold-deep)}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 24px}
+.stat .v{font-family:var(--serif);font-size:60px;font-weight:700;line-height:1;color:var(--brand-deep)}
+.stat .v.t{color:var(--tiffany-deep)}
+.stat .v.g{color:var(--gold-deep)}
+.stat .l{font-size:24px;color:var(--dim);margin-top:12px;line-height:1.3}
+
+/* ── таблица ── */
+table{width:100%;border-collapse:collapse;font-size:26px;background:var(--card);
+  border:1px solid var(--line);border-radius:16px;overflow:hidden}
+th{background:var(--surface);text-align:left;font-size:20px;font-weight:800;letter-spacing:.05em;
+  text-transform:uppercase;color:var(--dim);padding:12px 15px;border-bottom:1px solid var(--line)}
+td{padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.36}
+tr:last-child td{border-bottom:none}
+td.ok{color:var(--tiffany-deep);font-weight:700;white-space:nowrap}
+td.work{color:var(--gold-deep);font-weight:700;white-space:nowrap}
+td b{font-weight:800}
+
+/* ── полоса нагрузки (пропорциональные сегменты) ── */
+.loadstrip{display:flex;height:38px;border-radius:12px;overflow:hidden;margin-top:16px;
+  border:1px solid var(--line)}
+.loadstrip div{display:grid;place-items:center;color:#fff;font-weight:800;font-size:24px}
+.loadstrip .s1{background:var(--brand-solid)}
+.loadstrip .s2{background:var(--tiffany-solid)}
+.loadstrip .s3{background:var(--gold-deep)}
+
+/* ── bench bar ── */
+.bench{display:grid;grid-template-columns:265px 1fr 92px;gap:18px;align-items:center;padding:13px 0}
+.bench-label{font-size:25px;font-weight:700}
+.bench-track{height:28px;background:var(--surface);border-radius:7px;overflow:hidden}
+.bench-fill{height:100%;border-radius:7px;background:var(--brand)}
+.bench-fill.t{background:var(--tiffany)}
+.bench-val{font-size:27px;font-weight:800;text-align:right}
+.bench-sub{grid-column:1/-1;font-size:22px;color:var(--dim);margin-top:-4px;padding-left:283px}
+
+/* ── схема денежного потока ── */
+.flow{display:flex;align-items:stretch;gap:12px}
+.flow-node{flex:1;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 16px;text-align:center}
+.flow-node .t{font-weight:800;font-size:26px;margin-bottom:8px}
+.flow-node .d{font-size:23px;color:var(--dim);line-height:1.3}
+.flow-node.brand{background:var(--brand-solid);border-color:var(--brand-solid);color:#fff}
+.flow-node.brand .d{color:#fff}
+.flow-node.tiffany{background:var(--tiffany-solid);border-color:var(--tiffany-solid);color:#fff}
+.flow-node.tiffany .d{color:#fff}
+.flow-arrow{display:grid;place-items:center;color:var(--dim);font-size:30px;flex:none}
+
+/* ── таймлайн ── */
+.timeline{list-style:none;position:relative;padding-left:26px}
+.timeline::before{content:"";position:absolute;left:5px;top:8px;bottom:8px;width:2px;background:var(--brand);opacity:.3}
+.timeline li{position:relative;padding:0 0 13px 22px}
+.timeline.tight li{padding-bottom:8px}
+.timeline li::before{content:"";position:absolute;left:-25px;top:7px;width:12px;height:12px;border-radius:50%;
+  background:var(--bg);border:2px solid var(--brand)}
+.timeline .when{font-size:20px;font-weight:800;letter-spacing:.05em;color:var(--brand-deep);text-transform:uppercase}
+.timeline .what{font-size:25px;line-height:1.3;margin-top:3px}
+
+/* ── цитата ── */
+.quote{background:var(--sand);border-radius:20px;padding:28px 32px;font-family:var(--serif);
+  font-size:36px;line-height:1.32;color:var(--on-sand)}
+.quote.small{font-size:32px;padding:26px 30px}
+.quote em{font-style:normal;color:var(--brand-deep)}
+.accent{color:var(--brand-deep);font-weight:700}
+h2 .accent{font-weight:700}
+.lead .accent,.sub .accent,li .accent,p .accent{color:var(--brand-deep);font-weight:700}
+
+/* ── титул ── */
+.title-slide{justify-content:center;align-items:flex-start}
+.title-slide h1{font-size:96px;max-width:1040px}
+.title-meta{display:flex;gap:26px;margin-top:34px;flex-wrap:wrap}
+.title-meta div{font-size:14px;color:var(--dim)}
+.title-meta b{display:block;font-size:15px;color:var(--ink);font-weight:800;margin-top:2px}
+.brandmark{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.2em;font-size:14px;color:var(--brand-deep)}
+
+/* ── HUD ── */
+#hud{position:fixed;left:0;right:0;bottom:0;height:46px;display:flex;align-items:center;gap:14px;
+  padding:0 20px;font-size:14px;color:var(--dim);z-index:30;pointer-events:none}
+#hud .brandmark{margin-right:auto}
+#themechip{font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  padding:3px 9px;border-radius:999px;background:var(--surface);color:var(--dim)}
+body.dark #themechip{background:var(--t-surface);color:var(--t-dim)}
+/* ── навигация по разделам: работает с любого слайда ── */
+#navlinks{display:flex;align-items:center;gap:8px;pointer-events:auto}
+.navbtn{font-family:var(--sans);font-size:14px;line-height:1.2;color:var(--dim);
+  background:var(--surface);border:1px solid var(--line);border-radius:999px;
+  padding:4px 11px;cursor:pointer;white-space:nowrap}
+.navbtn:hover{color:var(--brand-deep);border-color:var(--brand);background:var(--card)}
+.navbtn:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+body.dark .navbtn{background:var(--t-surface);border-color:var(--t-line);color:var(--t-dim)}
+body.dark .navbtn:hover{color:var(--t-brand);border-color:var(--t-brand);background:var(--t-card)}
+
+/* ── айдентика: логотип и иконка ── */
+.hud-logo{display:block}
+.hud-logo svg{height:20px;width:auto;display:block}
+.deck-logo{display:flex;align-items:center;gap:20px;margin-bottom:26px}
+.deck-logo .icon svg{width:62px;height:62px;display:block}
+.deck-logo .word svg{height:40px;width:auto;display:block}
+.lg-light{display:block}
+.lg-dark{display:none}
+body.dark .lg-light{display:none}
+body.dark .lg-dark{display:block}
+.slide.accent .lg-light{display:none}
+.slide.accent .lg-dark{display:block}
+body.dark .slide.accent .lg-light{display:block}
+body.dark .slide.accent .lg-dark{display:none}
+
+/* ── выделенный блок «Юридическая конструкция и бухгалтерия» ── */
+.slide.legal{box-shadow:inset 7px 0 0 var(--brand)}
+.slide.legal .eyebrow{color:var(--brand-deep);display:inline-block;
+  border-bottom:2px solid var(--brand);padding-bottom:6px}
+
+#progress{position:fixed;left:0;bottom:0;height:3px;background:var(--brand);z-index:31;transition:width .25s ease}
+#notes{position:fixed;left:0;right:0;bottom:46px;background:rgba(26,26,26,.96);color:#f3ebf0;
+  padding:16px 24px;font-size:14.5px;line-height:1.5;z-index:32;display:none;max-height:32vh;overflow:auto}
+#notes.show{display:block}
+#notes b{color:#ff9dc0}
+
+/* ── оглавление ── */
+#toc{position:fixed;inset:0;background:rgba(248,245,240,.97);z-index:40;display:none;padding:44px 60px;overflow:auto}
+#toc.show{display:block}
+#toc h3{font-family:var(--serif);font-size:30px;margin-bottom:18px}
+#toc ol{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:8px 26px}
+#toc li{font-size:14.5px;padding:7px 10px;border-radius:9px;cursor:pointer;color:var(--body);transition:background .15s}
+#toc li:hover{background:var(--surface)}
+#toc li .n{color:var(--brand-deep);font-weight:800;margin-right:8px;font-size:12px}
+#toc li.sec{font-weight:800;color:var(--ink);margin-top:10px;cursor:default}
+#toc li.sec:hover{background:none}
+#toc .hint{margin-top:22px;font-size:13px;color:var(--dim)}
+
+/* ── печать ── */
+@media print{
+  @page{size:297mm 167mm;margin:0}
+  html,body{overflow:visible;background:#fff;height:auto}
+  #stage{position:static;display:block}
+  #deck{width:auto;height:auto;transform:none!important}
+  .slide{display:flex!important;opacity:1!important;position:relative;inset:auto;
+    width:297mm;height:167mm;page-break-after:always;break-after:page;
+    padding:13mm 16mm 14mm;animation:none}
+  .slide:last-child{page-break-after:auto}
+  #hud,#progress,#toc,#notes{display:none!important}
 }
-
-/* comparison */
-.columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: clamp(18px, 2.5vw, 30px); width: 100%; max-width: 1100px; margin-top: 28px; }
-.col-card { display: flex; flex-direction: column; background: var(--card);
-    border: 1px solid var(--stroke); border-radius: var(--radius); padding: 28px 28px 22px;
-    transition: border-color .2s, box-shadow .2s; }
-.col-card:hover { border-color: var(--primary); box-shadow: var(--shadow); }
-.col-card h3 { margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid var(--stroke); }
-.col-card h3::before { content: "— "; color: var(--muted); font-weight: 600; opacity: .6; }
-.col-card li { list-style: none; display: flex; align-items: flex-start; gap: 12px;
-    padding: 10px 0; font-size: clamp(14px, 1.7vw, 17px); line-height: 1.45; }
-.col-card li::before { content: "✕"; flex-shrink: 0; width: 22px; height: 22px; border-radius: 50%;
-    display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700;
-    background: rgba(255,59,48,.12); color: #FF3B30; margin-top: 2px; }
-.col-card:nth-child(2) li::before { content: "✓"; background: rgba(52,199,89,.14); color: var(--graph-3); }
-.col-card:nth-child(2) h3::before { content: "→ "; color: var(--primary); opacity: 1; }
-
-/* table */
-.table-wrap { width: 100%; max-width: 980px; margin-top: 26px; overflow: auto; }
-table { width: 100%; border-collapse: separate; border-spacing: 0 8px;
-    font-size: clamp(14px, 1.6vw, 16px); }
-th { padding: 12px 20px; text-align: left; font-weight: 700; font-size: clamp(11px, 1.3vw, 13px);
-    text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
-td { padding: 15px 20px; background: var(--card); border: 1px solid var(--stroke); }
-tr td:first-child { border-radius: var(--radius-sm) 0 0 var(--radius-sm); font-weight: 600; }
-tr td:last-child { border-radius: 0 var(--radius-sm) var(--radius-sm) 0; color: var(--muted); }
-tr:hover td { border-color: var(--primary); }
-/* highlighted column (e.g. "us" column in a comparison table) */
-th.hl { color: var(--primary); }
-th.hl, td.hl { background: var(--accent-soft); }
-tr td.hl { color: var(--primary); font-weight: 700; }
-tr:hover td.hl { border-color: var(--primary); }
-
-/* chart */
-.chart-wrap { display: flex; align-items: flex-end; gap: clamp(14px, 2vw, 26px);
-    width: 100%; max-width: 980px; height: 320px; margin-top: 28px; padding: 0 8px; }
-.bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 10px; height: 100%; }
-.bar { width: min(56px, 70%); border-radius: 8px 8px 3px 3px;
-    background: linear-gradient(180deg, var(--graph-0), var(--graph-1)); transition: height .8s cubic-bezier(.22,1,.36,1); }
-.bar-2 { background: linear-gradient(180deg, var(--graph-2), var(--graph-3)); }
-.bar-3 { background: linear-gradient(180deg, var(--graph-1), var(--graph-4)); }
-.bar-label { font-size: clamp(12px, 1.4vw, 14px); color: var(--muted); font-weight: 600; }
-.bar-value { font-size: clamp(15px, 1.8vw, 19px); color: var(--text); font-weight: 800;
-    letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
-.chart-note { margin-top: var(--s-6); font-size: clamp(14px, 1.6vw, 17px);
-    color: var(--muted); font-weight: 500; text-align: center; max-width: 900px; line-height: 1.4; }
-
-/* process / steps */
-.steps { display: flex; flex-direction: column; gap: 14px; width: 100%; max-width: 920px;
-    margin-top: 26px; position: relative; }
-.step-card { display: flex; align-items: center; gap: 22px; padding: 20px 26px;
-    background: var(--card); border: 1px solid var(--stroke); border-radius: var(--radius);
-    transition: border-color .2s, box-shadow .2s, transform .2s; position: relative; }
-.step-card:hover { border-color: var(--primary); box-shadow: var(--shadow-hover); transform: translateX(4px); }
-.step-num { flex-shrink: 0; width: 46px; height: 46px; border-radius: 13px; display: flex;
-    align-items: center; justify-content: center; font-weight: 800; font-size: 17px; color: var(--on-primary);
-    background: linear-gradient(135deg, var(--primary), var(--graph-1));
-    box-shadow: 0 4px 14px color-mix(in srgb, var(--primary) 40%, transparent); }
-.step-text { font-size: clamp(15px, 1.8vw, 18px); line-height: 1.45; font-weight: 500; text-align: left; }
-.step-arrow { position: absolute; right: 22px; color: var(--muted); opacity: .5; font-size: 20px; }
-
-/* timeline */
-.timeline { display: flex; gap: 0; width: 100%; max-width: 1100px; margin-top: 30px;
-    position: relative; justify-content: space-between; }
-.timeline::before { content: ""; position: absolute; top: 22px; left: 6%; right: 6%; height: 3px;
-    background: var(--accent-soft); border-radius: 2px; }
-.tl-item { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 14px;
-    text-align: center; padding: 0 10px; }
-.tl-dot { width: 46px; height: 46px; border-radius: 50%; display: flex; align-items: center;
-    justify-content: center; font-weight: 800; font-size: 15px; color: var(--on-primary);
-    background: linear-gradient(135deg, var(--primary), var(--graph-1));
-    box-shadow: 0 0 0 6px var(--accent-soft); z-index: 1; }
-.tl-card { width: 100%; background: var(--card); border: 1px solid var(--stroke);
-    border-radius: var(--radius); padding: 18px 16px; transition: border-color .2s, box-shadow .2s; }
-.tl-card:hover { border-color: var(--primary); box-shadow: var(--shadow); }
-.tl-card strong { display: block; font-size: clamp(14px, 1.6vw, 17px); margin-bottom: 4px; }
-.tl-card span { font-size: clamp(12px, 1.4vw, 14px); color: var(--muted); line-height: 1.4; display: block; }
-
-/* image showcase */
-.showcase { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 3vw, 40px);
-    width: 100%; max-width: 1100px; margin-top: 26px; align-items: center; }
-.showcase-media { aspect-ratio: 16/10; border-radius: var(--radius); overflow: hidden;
-    background: linear-gradient(135deg, var(--accent-soft), color-mix(in srgb, var(--primary) 18%, var(--card)));
-    border: 1px solid var(--stroke); display: flex; align-items: center; justify-content: center;
-    font-size: 56px; box-shadow: var(--shadow); }
-.showcase-media img { width: 100%; height: 100%; object-fit: cover; }
-.showcase-body h2 { text-align: left; margin-bottom: 16px; }
-.showcase-body p { font-size: clamp(15px, 1.8vw, 18px); color: var(--muted); line-height: 1.55; }
-
-/* kpi row */
-.kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 18px; width: 100%; max-width: 1100px; margin-top: 28px; }
-.kpi-card { padding: 24px 20px; background: var(--card); border: 1px solid var(--stroke);
-    border-radius: var(--radius); text-align: center; transition: transform .25s, box-shadow .25s; }
-.kpi-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
-.kpi-value { font-size: clamp(30px, 4vw, 52px); font-weight: 800; letter-spacing: -.03em;
-    color: var(--primary); line-height: 1.1; }
-.kpi-label { font-size: clamp(13px, 1.5vw, 15px); color: var(--muted); margin-top: 6px; }
-
-/* centered header */
-.centered-header .subtitle-panel { margin: 22px auto 0; max-width: 760px; padding: 16px 28px;
-    background: var(--accent-soft); border-radius: var(--radius-sm); font-size: clamp(15px, 1.8vw, 18px);
-    color: var(--text); line-height: 1.5; }
-
-/* closing */
-.slide.closing h1 { margin-bottom: 0; }
-.slide.closing .subtitle { margin-top: 20px; }
-
-/* badges (optional) */
-.badges { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 22px; }
-.badge { padding: 8px 16px; border-radius: 100px; background: var(--card);
-    border: 1px solid var(--stroke); font-size: clamp(12px, 1.4vw, 14px); font-weight: 600;
-    color: var(--muted); }
-
-/* ===== quote — крупный assertion-вывод ===== */
-.quote-slide { text-align: center; max-width: 980px; }
-.quote-mark { font-family: var(--font-display); font-size: clamp(64px, 9vw, 120px); line-height: .6;
-    color: var(--primary); display: block; margin-bottom: var(--s-5); opacity: .9; }
-.quote-text { font-family: var(--font-display); font-size: clamp(28px, 4vw, 48px); font-weight: 800;
-    letter-spacing: -.02em; line-height: 1.18; color: var(--text); max-width: 900px; margin: 0 auto; }
-.quote-attrib { margin-top: var(--s-5); color: var(--muted); font-size: clamp(15px, 1.7vw, 18px);
-    font-weight: 500; }
-.quote-attrib::before { content: "— "; }
-
-/* ===== big-number — гигантский hero-показатель ===== */
-.hero-num { text-align: center; }
-.hero-num .hero-value { font-family: var(--font-mono); font-size: clamp(96px, 20vw, 220px);
-    font-weight: 800; line-height: .9; letter-spacing: -.04em;
-    background: linear-gradient(135deg, var(--text), var(--muted));
-    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
-.hero-num .hero-value--accent {
-    background: linear-gradient(135deg, var(--primary), var(--graph-1));
-    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
-.hero-num .hero-label { margin-top: var(--s-4); font-size: clamp(20px, 2.6vw, 30px);
-    font-weight: 600; color: var(--muted); }
-.hero-num .hero-sub { margin-top: var(--s-2); font-size: clamp(14px, 1.6vw, 18px);
-    color: var(--muted); opacity: .75; max-width: 640px; margin-left: auto; margin-right: auto; }
-
-/* ===== feature — сетка возможностей (иконка+заголовок+текст) ===== */
-.feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: clamp(16px, 2vw, 24px); width: 100%; max-width: 1120px; margin-top: var(--s-6); }
-.feature-card { display: flex; flex-direction: column; gap: var(--s-3); padding: clamp(22px, 2.6vw, 32px);
-    background: var(--card); border: 1px solid var(--stroke); border-radius: var(--radius); text-align: left;
-    transition: border-color .2s, box-shadow .2s, transform .25s; }
-.feature-card:hover { border-color: var(--primary); box-shadow: var(--shadow-hover); transform: translateY(-4px); }
-.feature-icon { width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center;
-    justify-content: center; color: var(--primary); background: var(--accent-soft); }
-.feature-icon svg { width: 22px; height: 22px; display: block; }
-.feature-card h3 { font-size: clamp(17px, 2vw, 22px); font-weight: 700; }
-.feature-card p { font-size: clamp(14px, 1.6vw, 16px); color: var(--muted); line-height: 1.5; }
-
-/* ===== logos — сетка партнёров/брендов ===== */
-.logo-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(14px, 2vw, 24px);
-    width: 100%; max-width: 1000px; margin-top: var(--s-6); }
-.logo-tile { min-width: 150px; padding: clamp(16px, 2vw, 24px) clamp(20px, 2.5vw, 32px);
-    background: var(--card); border: 1px solid var(--stroke); border-radius: var(--radius);
-    display: flex; align-items: center; justify-content: center; font-weight: 700;
-    font-size: clamp(14px, 1.8vw, 18px); color: var(--muted);
-    transition: border-color .2s, color .2s, transform .25s; text-align: center; }
-.logo-tile:hover { border-color: var(--primary); color: var(--text); transform: translateY(-3px); }
-.logo-note { margin-top: var(--s-4); font-size: clamp(12px, 1.4vw, 14px); color: var(--muted); opacity: .8; text-align: center; }
-
-/* ===== table-of-contents — оглавление/агенда ===== */
-.toc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: clamp(14px, 2vw, 22px); width: 100%; max-width: 1000px; margin-top: var(--s-6); }
-.toc-item { display: flex; gap: var(--s-4); align-items: baseline; padding: var(--s-4) var(--s-5);
-    background: var(--card); border: 1px solid var(--stroke); border-radius: var(--radius-sm);
-    transition: border-color .2s, transform .2s; }
-.toc-item:hover { border-color: var(--primary); transform: translateX(4px); }
-.toc-num { font-family: var(--font-mono); font-weight: 800; font-size: clamp(16px, 1.9vw, 22px);
-    color: var(--primary); min-width: 2ch; }
-.toc-title { font-size: clamp(16px, 1.9vw, 20px); font-weight: 700; }
-.toc-desc { font-size: clamp(13px, 1.5vw, 15px); color: var(--muted); margin-top: 2px; }
-
-/* ===== feature list — слева текст, справа ключевые пункты с галочками ===== */
-.hero .feature-list { list-style: none; display: flex; flex-direction: column; gap: var(--s-3);
-    margin-top: var(--s-5); text-align: left; max-width: 720px; margin-left: auto; margin-right: auto; }
-.feature-list li { display: flex; align-items: center; gap: var(--s-3); padding: var(--s-3) var(--s-4);
-    background: var(--card); border: 1px solid var(--stroke); border-radius: var(--radius-sm);
-    font-size: clamp(15px, 1.8vw, 18px); font-weight: 500; }
-.feature-list li::before { content: ""; flex-shrink: 0; width: 22px; height: 22px; border-radius: 50%;
-    background: var(--graph-3); color: var(--background);
-    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'><path d='M20 6L9 17l-5-5'/></svg>");
-    background-size: 12px; background-position: center; background-repeat: no-repeat; }
-
-/* progress bar */
-.progress { position: fixed; top: 0; left: 0; height: 3px; background: linear-gradient(90deg, var(--primary), var(--graph-1));
-    z-index: 60; transition: width .35s cubic-bezier(.22,1,.36,1); }
-
-/* nav hint */
-.nav-hint { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
-    color: var(--muted); opacity: .55; font-size: 12px; letter-spacing: .04em;
-    user-select: none; pointer-events: none; white-space: nowrap; }
-
-@media (max-width: 820px) {
-    .showcase { grid-template-columns: 1fr; }
-    .timeline { flex-direction: column; gap: 16px; }
-    .timeline::before { display: none; }
-    .bullet-list li { align-items: flex-start; }
-}
-/* ===== Design-system: typographic helpers ===== */
-/* eyebrow / kicker — маленький капс-лейбл над заголовком */
-.eyebrow, .kicker { display: inline-block; font-family: var(--font-display);
-    font-size: var(--eyebrow-size); font-weight: 700; letter-spacing: var(--eyebrow-track);
-    text-transform: uppercase; text-align: center; color: var(--muted);
-    margin-bottom: var(--s-3); }
-.eyebrow--accent { color: var(--primary); }
-/* mono numbers for metrics/timeline labels */
-.mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
-/* hairline divider */
-.hairline { border: 0; border-top: var(--hairline); margin: var(--s-5) auto; width: 100%; }
-
-/* duotone image tint — Stripe/Duolingo editorial look
-   Обёртка: <div class="duotone" style="background: var(--duotone-a)"><img ...></div>
-   Фото/моно тонируется двумя брендовыми тонами через blend. */
-.duotone { position: relative; overflow: hidden; }
-.duotone img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.12); mix-blend-mode: multiply; opacity: .94; }
-.duotone::after { content: ""; position: absolute; inset: 0;
-    background: linear-gradient(120deg, var(--duotone-a), var(--duotone-b));
-    mix-blend-mode: screen; opacity: .55; pointer-events: none; }
-
-/* index numerals (editorial / swiss) — большой серийный номер */
-.index-num { position: absolute; top: var(--s-4); right: var(--s-6); font-family: var(--font-mono);
-    font-size: clamp(56px, 7vw, 96px); font-weight: 800; color: var(--stroke); opacity: .55; line-height: 1; }
-
-/* ===== design-system: aesthetic moods (data-mood) =====
-   Каждый mood переопределяет характер шаблона ПОВЕРХ темы через токены.
-   Применяется к блоку .deck (атрибут data-mood выбрал build_html по темы/mood). */
-
-/* SWISS — International Typographic: острая сетка, хайр-лайны, жёсткие радиусы, красный акцент */
-.deck[data-mood="swiss"] {
-    --radius: 6px; --radius-sm: 2px; --radius-lg: 6px;
-    --eyebrow-track: .12em;
-    --shadow: none; --shadow-hover: 0 4px 20px rgba(0,0,0,.08);
-    --font-display: var(--font);
-}
-.deck[data-mood="swiss"] h1, .deck[data-mood="swiss"] h2, .deck[data-mood="swiss"] h3 { letter-spacing: -.015em; }
-.deck[data-mood="swiss"] .metric-value, .deck[data-mood="swiss"] .kpi-value { letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
-.deck[data-mood="swiss"] .bullet-list li, .deck[data-mood="swiss"] .col-card,
-.deck[data-mood="swiss"] .step-card, .deck[data-mood="swiss"] .tl-card,
-.deck[data-mood="swiss"] .kpi-card { border-width: 1px; border-radius: var(--radius); box-shadow: none; }
-
-/* EDITORIAL / DUOTONE — журнальная полоса: сериф-дисплей, воздух, даутон, индекс-номера */
-.deck[data-mood="editorial"] {
-    --radius: 4px; --radius-sm: 2px; --radius-lg: 6px;
-    --shadow: var(--shadow-soft); --shadow-hover: 0 12px 32px rgba(0,0,0,.12);
-    --eyebrow-track: .08em;
-}
-.deck[data-mood="editorial"] h1, .deck[data-mood="editorial"] h2 { letter-spacing: -.005em; font-family: var(--font-display); }
-.deck[data-mood="editorial"] .slide-head { top: var(--s-5); left: var(--s-6); right: var(--s-6); }
-
-/* FLAT / UI-KIT — Linear-бенто: мягкие крупные радиусы, почти без теней, тонкие линии */
-.deck[data-mood="flat"] {
-    --radius: 20px; --radius-sm: 14px; --radius-lg: 28px;
-    --shadow: none; --shadow-hover: 0 8px 24px rgba(0,0,0,.07);
-    --eyebrow-track: .16em;
-}
-.deck[data-mood="flat"] .bullet-list li, .deck[data-mood="flat"] .col-card,
-.deck[data-mood="flat"] .step-card, .deck[data-mood="flat"] .tl-card,
-.deck[data-mood="flat"] .kpi-card { box-shadow: none; }
-.deck[data-mood="flat"] .metric-icon { border-radius: var(--radius-sm); }
-
-/* GLASS — glassmorphism: полупрозрачные карточки над градиентным фоном */
-.deck[data-mood="glass"] {
-    --radius: 24px; --radius-sm: 16px; --radius-lg: 32px;
-    --shadow: 0 8px 32px rgba(0,0,0,.14), inset 0 1px 0 rgba(255,255,255,.18);
-    --shadow-hover: 0 16px 48px rgba(0,0,0,.2), inset 0 1px 0 rgba(255,255,255,.2);
-}
-.deck[data-mood="glass"] .metric-card, .deck[data-mood="glass"] .col-card,
-.deck[data-mood="glass"] .step-card, .deck[data-mood="glass"] .tl-card,
-.deck[data-mood="glass"] .kpi-card, .deck[data-mood="glass"] .bullet-list li {
-    background: color-mix(in srgb, var(--card) 68%, transparent);
-    -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
-    border: 1px solid color-mix(in srgb, var(--stroke) 55%, transparent);
-}
-
-/* DARK CONSOLE — developer: тёмный фон, неоновые акценты, моно-числа */
-.deck[data-mood="dark"] {
-    --radius: 16px; --radius-sm: 10px; --radius-lg: 22px;
-    --eyebrow-track: .14em;
-    --font-display: var(--font);
-}
-.deck[data-mood="dark"] .metric-value, .deck[data-mood="dark"] .kpi-value { font-family: var(--font-mono); letter-spacing: -.02em; }
-.deck[data-mood="dark"] .step-num, .deck[data-mood="dark"] .tl-dot { color: var(--background);
-    box-shadow: 0 0 0 6px color-mix(in srgb, var(--primary) 14%, transparent); }
-
-/* Готовые комбинации шрифт-семейств для важных mood
-   (display назначается из темы как --font-display и/или --font). */
 </style>
 </head>
 <body>
-<div class="progress" id="progress"></div>
-<div class="deck" id="deck" data-mood="dark">
+<div id="stage"><div id="deck">
+<section class="slide title-slide" data-section="" data-title="LOVII: от идеи до текущей реализации" data-notes="Открыть тезис: не продаю идею — рассказываю путь. Сразу честно: где споткнулись." data-toc="sec" data-anchor="home"><div class="deck-logo"><span class="icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+    <defs>
+                        <style>
+                            .ico-1 { fill: #ffffff; }
+                            .ico-1, .ico-2, .ico-3, .ico-4, .ico-5, .ico-6 { stroke-width: 0px; }
+                            .ico-7, .ico-8 { fill: none; stroke: #2b2b2b; stroke-miterlimit: 10; }
+                            .ico-3 { fill: #7e90c2; }
+                            .ico-4 { fill: #2b2b2b; }
+                            .ico-5 { fill: #ffffff; }
+                            .ico-6 { fill: #f64a8a; fill-rule: evenodd; }
+                            .ico-8 { stroke-width: 15px; }
+                        </style>
+                    </defs>
+    <path class="ico-1" d="m3.16,54.61C3.16,24.45,27.61,0,57.77,0h402.77c30.16,0,54.61,24.45,54.61,54.61v402.77c0,30.16-24.45,54.61-54.61,54.61H57.77c-30.16,0-54.61-24.45-54.61-54.61V54.61Z"/>
+    <g>
+        <g>
+            <path class="ico-4" d="m375.24,125.78c1.08.83,9.61,8.02,3.7,11.14-3.09,1.63-8.52,2.25-10.57,2.74-4.33,1.05-10.18,2.83-12.59,5.81,1.74-14.57-3.36-26.52-3.36-26.52,5.51-.71,15.28.85,22.82,6.83Z"/>
+            <path class="ico-3" d="m299.19,71.8c72.36,0,51.53,71.8,53.66,233.56-3.58,73.96-63.53,100.5-101.42,103.02-41.11,1.51-73.38-17.24-73.38-17.24h-73.02c-4.02,0-5.92-4.94-2.94-7.64,6.51-5.88,16.1-14.35,27.19-24.07l86.54,1.01c20,0,35.04-4.17,46.24-10.7,45.71-7.94,60.95-26.89,63.01-67.19-.68-60.12-76.3-52.71-76.3-52.71.3-7.06.18-15.73,0-25.33-.2-10.53-.47-22.2-.32-34.11.58-46.87,7.61-97.58,50.74-98.6Zm8.58,53.76c0-2.94-2.38-5.33-5.33-5.33s-5.33,2.39-5.33,5.33,2.39,5.33,5.33,5.33,5.33-2.39,5.33-5.33Z"/>
+            <path class="ico-5" d="m325.07,282.55c-2.06,40.3-17.3,59.25-63.01,67.19,33.83-19.73,32.61-61.05,26.95-74.53-7.54-17.94-38.21-22.55-54.4-6.98-1.32,1.11-7.65,6.54-16.95,14.55l-.1-.12v-78.15h31.21c.18,9.6.3,18.27,0,25.33,0,0,75.62-7.41,76.3,52.71Z"/>
+            <path class="ico-4" d="m279.05,439.83s33.07-3.79,28.98,10.9c-4.09,14.7-27.95,7.19-45.68,9.01-17.73,1.83-39.11,1.97-39.05-10.83.07-12.81,37.49-8.9,37.49-8.9l-3.4-30.74,23.38-.8-1.72,31.36Z"/>
+            <path class="ico-3" d="m289.01,275.21c5.66,13.48,6.88,54.8-26.95,74.53-11.2,6.53-26.24,10.7-46.24,10.7l-86.54-1.01c12.88-11.29,27.8-24.27,42.29-36.83,17.4-15.08,34.18-29.57,46.09-39.82,9.3-8.01,15.63-13.44,16.95-14.55,16.19-15.57,46.86-10.96,54.4,6.98Z"/>
+            <path class="ico-5" d="m248.77,204.51h-31.21v38.71h-112.78c-2.74-58.97,17.48-68.53,26.09-70.09,16.77-3.03,80.29-2.73,117.58-2.73-.15,11.91.12,23.58.32,34.11Z"/>
+            <path class="ico-5" d="m217.56,282.66l.1.12c-11.91,10.25-28.69,24.74-46.09,39.82,0,0-13.06-.09-40.96-.09-18.51,0-16.37-49.44-16.34-79.29h103.29v39.44Z"/>
+        </g>
+        <g>
+            <path class="ico-8" d="m129.27,359.43h.01l86.54,1.01c20,0,35.04-4.17,46.24-10.7,33.83-19.73,32.61-61.05,26.95-74.53-7.54-17.94-38.21-22.55-54.4-6.98-1.32,1.11-7.65,6.54-16.95,14.55-11.91,10.25-28.69,24.74-46.09,39.82-14.49,12.56-29.41,25.54-42.29,36.83-11.09,9.72-20.68,18.19-27.19,24.07-2.98,2.7-1.08,7.64,2.94,7.64h73.02s32.27,18.75,73.38,17.24c37.89-2.52,97.84-29.06,101.42-103.02-2.13-161.76,18.7-233.56-53.66-233.56-43.13,1.02-50.16,51.73-50.74,98.6-.15,11.91.12,23.58.32,34.11.18,9.6.3,18.27,0,25.33,0,0,75.62-7.41,76.3,52.71-2.06,40.3-17.3,59.25-63.01,67.19"/>
+            <circle class="ico-8" cx="302.44" cy="125.56" r="5.33"/>
+            <path class="ico-7" d="m352.42,118.95c5.51-.71,15.28.85,22.82,6.83,1.08.83,9.61,8.02,3.7,11.14-3.09,1.63-8.52,2.25-10.57,2.74-4.33,1.05-10.18,2.83-12.59,5.81,1.74-14.57-3.36-26.52-3.36-26.52Z"/>
+            <path class="ico-8" d="m248.45,170.4c-37.29,0-100.81-.3-117.58,2.73-8.61,1.56-28.83,11.12-26.09,70.09h112.69"/>
+            <polyline class="ico-8" points="248.77 204.51 217.56 204.51 217.56 243.22 217.56 282.66"/>
+            <path class="ico-8" d="m114.27,243.22c-.03,29.85-2.17,79.29,16.34,79.29,27.9,0,40.96.09,40.96.09"/>
+        </g>
+    </g>
+    <g>
+        <path class="ico-4" d="m204.41,218.06c-4.05-6.63-9.49-11.91-16.3-15.84-6.81-3.93-14.38-5.9-22.69-5.9s-15.83,1.97-22.66,5.9c-6.83,3.93-12.28,9.21-16.33,15.84-4.05,6.63-6.08,13.97-6.08,22.04s2.03,15.42,6.08,22.04c4.05,6.63,9.5,11.92,16.33,15.87,6.83,3.95,14.39,5.93,22.66,5.93s15.88-1.98,22.69-5.93c6.81-3.95,12.25-9.24,16.3-15.87,4.05-6.63,6.08-13.97,6.08-22.04s-2.03-15.41-6.08-22.04Z"/>
+        <path class="ico-6" d="m187.92,223.98c-5.58-5.58-14.62-5.58-20.2,0l-2.31,2.31-2.31-2.31c-5.58-5.58-14.62-5.58-20.2,0-4.91,4.91-5.5,12.5-1.76,18.06,4.63,5.66,10.69,11.91,24.42,24.5l22.36-22.36c5.58-5.58,5.58-14.62,0-20.2Z"/>
+    </g>
+</svg></span><span class="word lg-light"><svg  xmlns="http://www.w3.org/2000/svg" viewBox="700 0 1580 512">
+                    <defs>
+                        <style>
+                            .lgl-1 { fill: #ffffff; }
+                            .lgl-1, .lgl-2, .lgl-3, .lgl-4, .lgl-5, .lgl-6 { stroke-width: 0px; }
+                            .lgl-7, .lgl-8 { fill: none; stroke: #2b2b2b; stroke-miterlimit: 10; }
+                            .lgl-3 { fill: #7e90c2; }
+                            .lgl-4 { fill: #2b2b2b; }
+                            .lgl-5 { fill: #ffffff; }
+                            .lgl-6 { fill: #f64a8a; fill-rule: evenodd; }
+                            .lgl-8 { stroke-width: 15px; }
+                        </style>
+                    </defs>
+                    <path class="lgl-1" d="m3.16,54.61C3.16,24.45,27.61,0,57.77,0h402.77c30.16,0,54.61,24.45,54.61,54.61v402.77c0,30.16-24.45,54.61-54.61,54.61H57.77c-30.16,0-54.61-24.45-54.61-54.61V54.61Z" fill="#ffffff" style="fill: rgb(255, 255, 255);"/>
+                    <g>
+                        <g>
+                            <path class="lgl-4" d="m375.24,125.78c1.08.83,9.61,8.02,3.7,11.14-3.09,1.63-8.52,2.25-10.57,2.74-4.33,1.05-10.18,2.83-12.59,5.81,1.74-14.57-3.36-26.52-3.36-26.52,5.51-.71,15.28.85,22.82,6.83Z" fill="#2b2b2b" style="fill: rgb(43, 43, 43);"/>
+                            <path class="lgl-3" d="m299.19,71.8c72.36,0,51.53,71.8,53.66,233.56-3.58,73.96-63.53,100.5-101.42,103.02-41.11,1.51-73.38-17.24-73.38-17.24h-73.02c-4.02,0-5.92-4.94-2.94-7.64,6.51-5.88,16.1-14.35,27.19-24.07l86.54,1.01c20,0,35.04-4.17,46.24-10.7,45.71-7.94,60.95-26.89,63.01-67.19-.68-60.12-76.3-52.71-76.3-52.71.3-7.06.18-15.73,0-25.33-.2-10.53-.47-22.2-.32-34.11.58-46.87,7.61-97.58,50.74-98.6Zm8.58,53.76c0-2.94-2.38-5.33-5.33-5.33s-5.33,2.39-5.33,5.33,2.39,5.33,5.33,5.33,5.33-2.39,5.33-5.33Z" fill="#7e90c2" style="fill: rgb(126, 144, 194);"/>
+                            <path class="lgl-5" d="m325.07,282.55c-2.06,40.3-17.3,59.25-63.01,67.19,33.83-19.73,32.61-61.05,26.95-74.53-7.54-17.94-38.21-22.55-54.4-6.98-1.32,1.11-7.65,6.54-16.95,14.55l-.1-.12v-78.15h31.21c.18,9.6.3,18.27,0,25.33,0,0,75.62-7.41,76.3,52.71Z" fill="#ffffff" style="fill: rgb(255, 255, 255);"/>
+                            <path class="lgl-4" d="m279.05,439.83s33.07-3.79,28.98,10.9c-4.09,14.7-27.95,7.19-45.68,9.01-17.73,1.83-39.11,1.97-39.05-10.83.07-12.81,37.49-8.9,37.49-8.9l-3.4-30.74,23.38-.8-1.72,31.36Z" fill="#2b2b2b" style="fill: rgb(43, 43, 43);"/>
+                            <path class="lgl-3" d="m289.01,275.21c5.66,13.48,6.88,54.8-26.95,74.53-11.2,6.53-26.24,10.7-46.24,10.7l-86.54-1.01c12.88-11.29,27.8-24.27,42.29-36.83,17.4-15.08,34.18-29.57,46.09-39.82,9.3-8.01,15.63-13.44,16.95-14.55,16.19-15.57,46.86-10.96,54.4,6.98Z" fill="#7e90c2" style="fill: rgb(126, 144, 194);"/>
+                            <path class="lgl-5" d="m248.77,204.51h-31.21v38.71h-112.78c-2.74-58.97,17.48-68.53,26.09-70.09,16.77-3.03,80.29-2.73,117.58-2.73-.15,11.91.12,23.58.32,34.11Z" fill="#ffffff" style="fill: rgb(255, 255, 255);"/>
+                            <path class="lgl-5" d="m217.56,282.66l.1.12c-11.91,10.25-28.69,24.74-46.09,39.82,0,0-13.06-.09-40.96-.09-18.51,0-16.37-49.44-16.34-79.29h103.29v39.44Z" fill="#ffffff" style="fill: rgb(255, 255, 255);"/>
+                        </g>
+                        <g>
+                            <path class="lgl-8" d="m129.27,359.43h.01l86.54,1.01c20,0,35.04-4.17,46.24-10.7,33.83-19.73,32.61-61.05,26.95-74.53-7.54-17.94-38.21-22.55-54.4-6.98-1.32,1.11-7.65,6.54-16.95,14.55-11.91,10.25-28.69,24.74-46.09,39.82-14.49,12.56-29.41,25.54-42.29,36.83-11.09,9.72-20.68,18.19-27.19,24.07-2.98,2.7-1.08,7.64,2.94,7.64h73.02s32.27,18.75,73.38,17.24c37.89-2.52,97.84-29.06,101.42-103.02-2.13-161.76,18.7-233.56-53.66-233.56-43.13,1.02-50.16,51.73-50.74,98.6-.15,11.91.12,23.58.32,34.11.18,9.6.3,18.27,0,25.33,0,0,75.62-7.41,76.3,52.71-2.06,40.3-17.3,59.25-63.01,67.19" stroke="#2b2b2b" style="stroke: rgb(43, 43, 43);"/>
+                            <circle class="lgl-8" cx="302.44" cy="125.56" r="5.33" stroke="#2b2b2b" style="stroke: rgb(43, 43, 43);"/>
+                            <path class="lgl-7" d="m352.42,118.95c5.51-.71,15.28.85,22.82,6.83,1.08.83,9.61,8.02,3.7,11.14-3.09,1.63-8.52,2.25-10.57,2.74-4.33,1.05-10.18,2.83-12.59,5.81,1.74-14.57-3.36-26.52-3.36-26.52Z" stroke="#2b2b2b" style="stroke: rgb(43, 43, 43);"/>
+                            <path class="lgl-8" d="m248.45,170.4c-37.29,0-100.81-.3-117.58,2.73-8.61,1.56-28.83,11.12-26.09,70.09h112.69" stroke="#2b2b2b" style="stroke: rgb(43, 43, 43);"/>
+                            <polyline class="lgl-8" points="248.77 204.51 217.56 204.51 217.56 243.22 217.56 282.66" stroke="#2b2b2b" style="stroke: rgb(43, 43, 43);"/>
+                            <path class="lgl-8" d="m114.27,243.22c-.03,29.85-2.17,79.29,16.34,79.29,27.9,0,40.96.09,40.96.09" stroke="#2b2b2b" style="stroke: rgb(43, 43, 43);"/>
+                        </g>
+                    </g>
+                    <g>
+                        <path class="lgl-2" d="m993.44,433.89h-119c-3.5-13-9.84-31.12-19-54.38-9.17-23.25-19.09-47.12-29.75-71.62-10.67-24.5-19.84-45.41-27.5-62.75l-11.75-26-11.75,26c-7.84,17.17-17,38-27.5,62.5s-20.34,48.34-29.5,71.5c-9.17,23.17-15.5,41.42-19,54.75h-119.5l153.5-350.75,105.75-3.5,155,354.25Z" fill="#2b2b2b" style="fill: rgb(43, 43, 43);"/>
+                        <path class="lgl-2" d="m1527.93,432.64c-19-.33-38-.5-57-.5-14.34,0-28.59.09-42.75.25V82.64h207c22.5,0,41.83,4.29,58,12.88,16.16,8.59,28.83,19.62,38,33.12,9.16,13.5,14.21,24.88,15.12,34.12.91,9.25,1.38,15.38,1.38,18.38,0,12.34-2.75,24.25-8.25,35.75-6.67,14.5-17.84,26.84-33.5,37,24.66,13.5,38.83,27.92,42.5,43.25,3.66,15.34,5.5,26.5,5.5,33.5,0,17-5,34.09-15,51.25-8.34,13.34-19.25,23.67-32.75,31-13.5,7.34-28,12.46-43.5,15.38-15.5,2.92-30.63,4.42-45.38,4.5-14.75.09-29.54.12-44.38.12l-45-.25Zm104.62-216.25c4.75-5.16,7.12-11.16,7.12-18s-2.38-12.58-7.12-17.75c-4.75-5.16-11.88-7.75-21.38-7.75h-80.25v51.25h80.25c9.5,0,16.62-2.58,21.38-7.75Zm-.12,118.75c4.83-5,7.25-9.16,7.25-12.5v-5.25c0-6-2.29-11.46-6.88-16.38-4.59-4.91-11.79-7.38-21.62-7.38h-80.25v49h80.25c9.33,0,16.41-2.5,21.25-7.5Z" fill="#2b2b2b" style="fill: rgb(43, 43, 43);"/>
+                        <path class="lgl-2" d="m2150.93,433.39h-112l6.25-181.75-179.25,181.75h-76.5V83.14l105.75-4.5v173.5l150-169h105.75v350.25Z" fill="#2b2b2b" style="fill: rgb(43, 43, 43);"/>
+                        <path class="lgl-2" d="m1358.56,165.89c-16.42-26.83-38.42-48.21-66-64.12-27.59-15.91-58.21-23.88-91.87-23.88s-64.09,7.96-91.75,23.88c-27.67,15.92-49.71,37.29-66.12,64.12-16.42,26.84-24.62,56.59-24.62,89.25s8.21,62.42,24.62,89.25c16.41,26.84,38.46,48.25,66.12,64.25,27.66,16,58.25,24,91.75,24s64.29-8,91.87-24c27.58-16,49.58-37.41,66-64.25,16.41-26.83,24.62-56.58,24.62-89.25s-8.21-62.41-24.62-89.25Zm-66.74,105.74l-90.54,90.54c-55.58-51-80.14-76.32-98.88-99.22-15.12-22.49-12.74-53.24,7.15-73.12,22.59-22.59,59.21-22.59,81.8,0l9.34,9.34,9.34-9.34c22.59-22.59,59.21-22.59,81.8,0,22.59,22.59,22.59,59.21,0,81.8Z" fill="#2b2b2b" style="fill: rgb(43, 43, 43);"/>
+                    </g>
+                    <g>
+                        <path class="lgl-4" d="m204.41,218.06c-4.05-6.63-9.49-11.91-16.3-15.84-6.81-3.93-14.38-5.9-22.69-5.9s-15.83,1.97-22.66,5.9c-6.83,3.93-12.28,9.21-16.33,15.84-4.05,6.63-6.08,13.97-6.08,22.04s2.03,15.42,6.08,22.04c4.05,6.63,9.5,11.92,16.33,15.87,6.83,3.95,14.39,5.93,22.66,5.93s15.88-1.98,22.69-5.93c6.81-3.95,12.25-9.24,16.3-15.87,4.05-6.63,6.08-13.97,6.08-22.04s-2.03-15.41-6.08-22.04Z" fill="#2b2b2b" style="fill: rgb(43, 43, 43);"/>
+                        <path class="lgl-6" d="m187.92,223.98c-5.58-5.58-14.62-5.58-20.2,0l-2.31,2.31-2.31-2.31c-5.58-5.58-14.62-5.58-20.2,0-4.91,4.91-5.5,12.5-1.76,18.06,4.63,5.66,10.69,11.91,24.42,24.5l22.36-22.36c5.58-5.58,5.58-14.62,0-20.2Z" fill="#f64a8a" style="fill: rgb(246, 74, 138);"/>
+                    </g>
+                </svg></span><span class="word lg-dark"><svg  xmlns="http://www.w3.org/2000/svg" viewBox="700 0 1580 512">
+                    <defs>
+                        <style>
+                            .lgd-1 { fill: #ffffff; }
+                            .lgd-1, .lgd-2, .lgd-3, .lgd-4, .lgd-5, .lgd-6 { stroke-width: 0px; }
+                            .lgd-7, .lgd-8 { fill: none; stroke: #2b2b2b; stroke-miterlimit: 10; }
+                            .lgd-3 { fill: #7e90c2; }
+                            .lgd-4 { fill: #2b2b2b; }
+                            .lgd-5 { fill: #ffffff; }
+                            .lgd-6 { fill: #f64a8a; fill-rule: evenodd; }
+                            .lgd-8 { stroke-width: 15px; }
+                        </style>
+                    </defs>
+                    <path class="lgd-1" d="m3.16,54.61C3.16,24.45,27.61,0,57.77,0h402.77c30.16,0,54.61,24.45,54.61,54.61v402.77c0,30.16-24.45,54.61-54.61,54.61H57.77c-30.16,0-54.61-24.45-54.61-54.61V54.61Z" fill="#ffffff" style="fill: rgb(255, 255, 255);"/>
+                    <g>
+                        <g>
+                            <path class="lgd-4" d="m375.24,125.78c1.08.83,9.61,8.02,3.7,11.14-3.09,1.63-8.52,2.25-10.57,2.74-4.33,1.05-10.18,2.83-12.59,5.81,1.74-14.57-3.36-26.52-3.36-26.52,5.51-.71,15.28.85,22.82,6.83Z" fill="#2b2b2b" style="fill: rgb(43, 43, 43);"/>
+                            <path class="lgd-3" d="m299.19,71.8c72.36,0,51.53,71.8,53.66,233.56-3.58,73.96-63.53,100.5-101.42,103.02-41.11,1.51-73.38-17.24-73.38-17.24h-73.02c-4.02,0-5.92-4.94-2.94-7.64,6.51-5.88,16.1-14.35,27.19-24.07l86.54,1.01c20,0,35.04-4.17,46.24-10.7,45.71-7.94,60.95-26.89,63.01-67.19-.68-60.12-76.3-52.71-76.3-52.71.3-7.06.18-15.73,0-25.33-.2-10.53-.47-22.2-.32-34.11.58-46.87,7.61-97.58,50.74-98.6Zm8.58,53.76c0-2.94-2.38-5.33-5.33-5.33s-5.33,2.39-5.33,5.33,2.39,5.33,5.33,5.33,5.33-2.39,5.33-5.33Z" fill="#7e90c2" style="fill: rgb(126, 144, 194);"/>
+                            <path class="lgd-5" d="m325.07,282.55c-2.06,40.3-17.3,59.25-63.01,67.19,33.83-19.73,32.61-61.05,26.95-74.53-7.54-17.94-38.21-22.55-54.4-6.98-1.32,1.11-7.65,6.54-16.95,14.55l-.1-.12v-78.15h31.21c.18,9.6.3,18.27,0,25.33,0,0,75.62-7.41,76.3,52.71Z" fill="#ffffff" style="fill: rgb(255, 255, 255);"/>
+                            <path class="lgd-4" d="m279.05,439.83s33.07-3.79,28.98,10.9c-4.09,14.7-27.95,7.19-45.68,9.01-17.73,1.83-39.11,1.97-39.05-10.83.07-12.81,37.49-8.9,37.49-8.9l-3.4-30.74,23.38-.8-1.72,31.36Z" fill="#2b2b2b" style="fill: rgb(43, 43, 43);"/>
+                            <path class="lgd-3" d="m289.01,275.21c5.66,13.48,6.88,54.8-26.95,74.53-11.2,6.53-26.24,10.7-46.24,10.7l-86.54-1.01c12.88-11.29,27.8-24.27,42.29-36.83,17.4-15.08,34.18-29.57,46.09-39.82,9.3-8.01,15.63-13.44,16.95-14.55,16.19-15.57,46.86-10.96,54.4,6.98Z" fill="#7e90c2" style="fill: rgb(126, 144, 194);"/>
+                            <path class="lgd-5" d="m248.77,204.51h-31.21v38.71h-112.78c-2.74-58.97,17.48-68.53,26.09-70.09,16.77-3.03,80.29-2.73,117.58-2.73-.15,11.91.12,23.58.32,34.11Z" fill="#ffffff" style="fill: rgb(255, 255, 255);"/>
+                            <path class="lgd-5" d="m217.56,282.66l.1.12c-11.91,10.25-28.69,24.74-46.09,39.82,0,0-13.06-.09-40.96-.09-18.51,0-16.37-49.44-16.34-79.29h103.29v39.44Z" fill="#ffffff" style="fill: rgb(255, 255, 255);"/>
+                        </g>
+                        <g>
+                            <path class="lgd-8" d="m129.27,359.43h.01l86.54,1.01c20,0,35.04-4.17,46.24-10.7,33.83-19.73,32.61-61.05,26.95-74.53-7.54-17.94-38.21-22.55-54.4-6.98-1.32,1.11-7.65,6.54-16.95,14.55-11.91,10.25-28.69,24.74-46.09,39.82-14.49,12.56-29.41,25.54-42.29,36.83-11.09,9.72-20.68,18.19-27.19,24.07-2.98,2.7-1.08,7.64,2.94,7.64h73.02s32.27,18.75,73.38,17.24c37.89-2.52,97.84-29.06,101.42-103.02-2.13-161.76,18.7-233.56-53.66-233.56-43.13,1.02-50.16,51.73-50.74,98.6-.15,11.91.12,23.58.32,34.11.18,9.6.3,18.27,0,25.33,0,0,75.62-7.41,76.3,52.71-2.06,40.3-17.3,59.25-63.01,67.19" stroke="#2b2b2b" style="stroke: rgb(43, 43, 43);"/>
+                            <circle class="lgd-8" cx="302.44" cy="125.56" r="5.33" stroke="#2b2b2b" style="stroke: rgb(43, 43, 43);"/>
+                            <path class="lgd-7" d="m352.42,118.95c5.51-.71,15.28.85,22.82,6.83,1.08.83,9.61,8.02,3.7,11.14-3.09,1.63-8.52,2.25-10.57,2.74-4.33,1.05-10.18,2.83-12.59,5.81,1.74-14.57-3.36-26.52-3.36-26.52Z" stroke="#2b2b2b" style="stroke: rgb(43, 43, 43);"/>
+                            <path class="lgd-8" d="m248.45,170.4c-37.29,0-100.81-.3-117.58,2.73-8.61,1.56-28.83,11.12-26.09,70.09h112.69" stroke="#2b2b2b" style="stroke: rgb(43, 43, 43);"/>
+                            <polyline class="lgd-8" points="248.77 204.51 217.56 204.51 217.56 243.22 217.56 282.66" stroke="#2b2b2b" style="stroke: rgb(43, 43, 43);"/>
+                            <path class="lgd-8" d="m114.27,243.22c-.03,29.85-2.17,79.29,16.34,79.29,27.9,0,40.96.09,40.96.09" stroke="#2b2b2b" style="stroke: rgb(43, 43, 43);"/>
+                        </g>
+                    </g>
+                    <g>
+                        <path class="lgd-2" d="m993.44,433.89h-119c-3.5-13-9.84-31.12-19-54.38-9.17-23.25-19.09-47.12-29.75-71.62-10.67-24.5-19.84-45.41-27.5-62.75l-11.75-26-11.75,26c-7.84,17.17-17,38-27.5,62.5s-20.34,48.34-29.5,71.5c-9.17,23.17-15.5,41.42-19,54.75h-119.5l153.5-350.75,105.75-3.5,155,354.25Z" fill="#ffffff" style="fill: rgb(255, 255, 255);"/>
+                        <path class="lgd-2" d="m1527.93,432.64c-19-.33-38-.5-57-.5-14.34,0-28.59.09-42.75.25V82.64h207c22.5,0,41.83,4.29,58,12.88,16.16,8.59,28.83,19.62,38,33.12,9.16,13.5,14.21,24.88,15.12,34.12.91,9.25,1.38,15.38,1.38,18.38,0,12.34-2.75,24.25-8.25,35.75-6.67,14.5-17.84,26.84-33.5,37,24.66,13.5,38.83,27.92,42.5,43.25,3.66,15.34,5.5,26.5,5.5,33.5,0,17-5,34.09-15,51.25-8.34,13.34-19.25,23.67-32.75,31-13.5,7.34-28,12.46-43.5,15.38-15.5,2.92-30.63,4.42-45.38,4.5-14.75.09-29.54.12-44.38.12l-45-.25Zm104.62-216.25c4.75-5.16,7.12-11.16,7.12-18s-2.38-12.58-7.12-17.75c-4.75-5.16-11.88-7.75-21.38-7.75h-80.25v51.25h80.25c9.5,0,16.62-2.58,21.38-7.75Zm-.12,118.75c4.83-5,7.25-9.16,7.25-12.5v-5.25c0-6-2.29-11.46-6.88-16.38-4.59-4.91-11.79-7.38-21.62-7.38h-80.25v49h80.25c9.33,0,16.41-2.5,21.25-7.5Z" fill="#ffffff" style="fill: rgb(255, 255, 255);"/>
+                        <path class="lgd-2" d="m2150.93,433.39h-112l6.25-181.75-179.25,181.75h-76.5V83.14l105.75-4.5v173.5l150-169h105.75v350.25Z" fill="#ffffff" style="fill: rgb(255, 255, 255);"/>
+                        <path class="lgd-2" d="m1358.56,165.89c-16.42-26.83-38.42-48.21-66-64.12-27.59-15.91-58.21-23.88-91.87-23.88s-64.09,7.96-91.75,23.88c-27.67,15.92-49.71,37.29-66.12,64.12-16.42,26.84-24.62,56.59-24.62,89.25s8.21,62.42,24.62,89.25c16.41,26.84,38.46,48.25,66.12,64.25,27.66,16,58.25,24,91.75,24s64.29-8,91.87-24c27.58-16,49.58-37.41,66-64.25,16.41-26.83,24.62-56.58,24.62-89.25s-8.21-62.41-24.62-89.25Zm-66.74,105.74l-90.54,90.54c-55.58-51-80.14-76.32-98.88-99.22-15.12-22.49-12.74-53.24,7.15-73.12,22.59-22.59,59.21-22.59,81.8,0l9.34,9.34,9.34-9.34c22.59-22.59,59.21-22.59,81.8,0,22.59,22.59,22.59,59.21,0,81.8Z" fill="#ffffff" style="fill: rgb(255, 255, 255);"/>
+                    </g>
+                    <g>
+                        <path class="lgd-4" d="m204.41,218.06c-4.05-6.63-9.49-11.91-16.3-15.84-6.81-3.93-14.38-5.9-22.69-5.9s-15.83,1.97-22.66,5.9c-6.83,3.93-12.28,9.21-16.33,15.84-4.05,6.63-6.08,13.97-6.08,22.04s2.03,15.42,6.08,22.04c4.05,6.63,9.5,11.92,16.33,15.87,6.83,3.95,14.39,5.93,22.66,5.93s15.88-1.98,22.69-5.93c6.81-3.95,12.25-9.24,16.3-15.87,4.05-6.63,6.08-13.97,6.08-22.04s-2.03-15.41-6.08-22.04Z" fill="#2b2b2b" style="fill: rgb(43, 43, 43);"/>
+                        <path class="lgd-6" d="m187.92,223.98c-5.58-5.58-14.62-5.58-20.2,0l-2.31,2.31-2.31-2.31c-5.58-5.58-14.62-5.58-20.2,0-4.91,4.91-5.5,12.5-1.76,18.06,4.63,5.66,10.69,11.91,24.42,24.5l22.36-22.36c5.58-5.58,5.58-14.62,0-20.2Z" fill="#f64a8a" style="fill: rgb(246, 74, 138);"/>
+                    </g>
+                </svg></span></div>
+<div class="brandmark">ПЛАТФОРМА ЛОКАЛЬНОЙ ЭКОНОМИКИ РАЙОНА</div>
+<h1>От идеи до текущей реализации</h1>
+<p class="lead" style="margin-top:18px">Что за проект, какую задачу он решает, как устроена юридическая конструкция и что уже работает сегодня. Разбор для тех, кто слышит о LOVII впервые.</p>
+<div class="title-meta">
+  <div>Формат<b>Лекция · ядро 89 минут + Q&amp;A</b></div>
+  <div>Срез<b>17 декабря 2026</b></div>
+  <div>Управление<b>← → · пробел · F — показ · O — оглавление · P — PDF</b></div>
+</div>
+</section><section class="slide" data-section="Как пользоваться" data-title="Как пользоваться этим документом" data-notes="Не читать вслух. Сказать, что в конце есть блоки для подачи на регистрацию — если аудитория государственная." data-toc="item" data-anchor=""><div class="head"><div class="eyebrow">Как пользоваться</div><h2>Как пользоваться этим документом</h2></div><div class="body">
+<ul class="big">
+<li><b>Ядро лекции — разделы 1–6.</b> Контекст, проблема, решение, юридика, экономика, планы.</li>
+<li><b>Разделы 1–3 — вход для тех, кто вне проекта.</b> Словарь терминов и метод подсчёта.</li>
+<li><b>Раздел 4 — юридическая конструкция и бухгалтерия.</b> Переход к нему — кнопкой внизу с любого слайда.</li>
+<li><b>Приложения А, Б и В.</b> Цифры одним экраном, тексты для подачи на регистрацию и техническая часть — её можно пропустить.</li>
+</ul>
+</div></section><section class="slide" data-section="" data-title="Содержание" data-notes="Пробежаться по содержанию за 30 секунд, не задерживаясь." data-toc="item" data-anchor=""><div class="head"><h2>Содержание</h2></div><div class="body">
+<div class="grid2" style="gap:10px 30px">
+<div>
+<p style="font-size:24px;line-height:1.7">
+<b>1.</b> О проекте: контекст, словарь, метод<br>
+<b>2.</b> Контекст рынка и проблема<br>
+<b>3.</b> Что такое LOVII<br>
+<b>4.</b> Юридическая конструкция и бухгалтерия<br>
+<b>5.</b> Экономика и партнёрская модель<br>
+<b>6.</b> Что работает и что дальше
+</p>
+</div>
+<div>
+<p style="font-size:24px;line-height:1.7">
+<b>А.</b> Приложение А — цифры одним экраном<br>
+<b>Б.</b> Приложение Б — блоки для подачи на регистрацию<br>
+<b>Источники</b> — первоисточники по разделу 2<br>
+<b>В.</b> Приложение В — техническая часть (можно пропустить)<br>
+<b>Q&amp;A</b> — заготовки ответов
+</p>
+</div>
+</div>
+<div class="rule"></div>
+<p class="sub">Переход к разделу 4, экономике, приложениям и источникам — кнопками в нижней панели, с любого слайда.</p>
+</div></section><section class="slide" data-section="1. О проекте" data-title="LOVII: платформа локальной экономики района" data-notes="Четыре утверждения вместо длинного описания. Для человека вне проекта этого достаточно, чтобы задавать целевые вопросы." data-toc="item" data-anchor=""><div class="head"><div class="eyebrow">1. О проекте</div><h2>LOVII: платформа локальной экономики района</h2></div><div class="body">
+<div class="grid2" style="gap:14px 26px">
+  <div class="card"><h4>Для кого</h4><p>Покупатель района, торговая точка и партнёр — трое участников одной экономики.</p></div>
+  <div class="card"><h4>Какую задачу решает</h4><p>Даёт соседним точкам цифровой канал заказа и общий кошелёк лояльности, жителям — один каталог района.</p></div>
+  <div class="card"><h4>Где мы сейчас</h4><p>Пилот в Санкт-Петербурге: платёжный контур работает на проде, леджер сходится до копейки.</p></div>
+  <div class="card"><h4>На чём живём</h4><p>Лицензионное ПО по агентской схеме: 90% чека — точке, ~10% — платформе.</p></div>
+</div>
+</div></section><section class="slide" data-section="1. О проекте" data-title="О чём этот рассказ" data-notes="Ключевая рамка: это рассказ о пути, а не о愿景. Честность про грабли задаёт тон." data-toc="item" data-anchor=""><div class="head"><div class="eyebrow">1. О проекте</div><h2>О чём этот рассказ</h2></div><div class="body">
+<p class="lead">«LOVII — платформа, которая превращает район в один маркетплейс. Пекарни, кофейни, магазины, химчистки, салоны и курьерские службы — в одном приложении, с общей программой лояльности.</p>
+<p class="lead" style="margin-top:14px">Я расскажу не про идею, а про путь: от первого документа до работающего кода, который сегодня живёт на стендах. И честно — где мы споткнулись».</p>
+</div></section><section class="slide" data-section="1. О проекте" data-title="Кто мы: оператор платформы и партнёрская сеть" data-notes="Для юристов и бухгалтеров это ключевой слайд: кто и на каком юрлице работает." data-toc="item" data-anchor=""><div class="head"><div class="eyebrow">1. О проекте</div><h2>Кто мы: оператор платформы и партнёрская сеть</h2></div><div class="body">
+<div class="grid2" style="gap:14px 26px">
+  <div class="card"><h4>Оператор</h4><p>ООО «Авангард», Санкт-Петербург<br><b>ИНН 7810831408 · ОГРН 1117847256746</b></p></div>
+  <div class="card"><h4>Фаундер</h4><p>Продукт, юридическая модель, тарифы и решения — за одним человеком.</p></div>
+  <div class="card"><h4>Партнёрская сеть</h4><p>Представители и амбассадоры работают в городах и получают 40% и 20% пула.</p></div>
+  <div class="card"><h4>География пилота</h4><p>Санкт-Петербург. Порог города по модели — от 10 000 жителей (внутренняя цель).</p></div>
+</div>
+<p class="tiny" style="margin-top:14px">Реквизиты — футер сайта lovii.ru · репозиторий bestdeejay-design/lovii</p>
+</div></section><section class="slide" data-section="1. О проекте" data-title="Что уже работает сегодня — коротко" data-notes="Три цифры вместо перечисления. Показывает: за этим стоит работающий контур, а не презентация." data-toc="item" data-anchor=""><div class="head"><div class="eyebrow">1. О проекте</div><h2>Что уже работает сегодня — коротко</h2></div><div class="body">
+<div class="grid3">
+  <div class="stat"><div class="v">04.10</div><div class="l">2026 — первый боевой платёж принят, леджер Σ=0</div></div>
+  <div class="stat"><div class="v t">2 182</div><div class="l">зелёных теста в ядре платформы</div></div>
+  <div class="stat"><div class="v g">90 / 10</div><div class="l">сплит чека: точка / платформа</div></div>
+</div>
+<p class="sub" style="margin-top:22px">Это не концепт: работают платежи, чек агента, лояльность и выплаты. Чего ещё нет — говорим честно в разделе 6.</p>
+</div></section><section class="slide" data-section="1. О проекте" data-title="Три цифры, которые всё объясняют" data-notes="Для инвесторов — сплит. Для технической аудитории — коммиты и тесты. Для школьников — одна цифра." data-toc="item" data-anchor=""><div class="head"><div class="eyebrow">1. О проекте</div><h2>Три цифры, которые всё объясняют</h2></div><div class="body">
+<div class="grid3">
+  <div class="stat"><div class="v">90%</div><div class="l">чека уходит торговой точке, ~10% — платформе. У федеральных агрегаторов — 20–45%</div></div>
+  <div class="stat"><div class="v t">3 450</div><div class="l">коммитов в основных репозиториях за полгода разработки</div></div>
+  <div class="stat"><div class="v g">2 182</div><div class="l">зелёных теста в ядре платформы на декабрь 2026</div></div>
+</div>
+<p class="sub" style="margin-top:22px">Выбирать 2–3 под аудиторию. Не выносить все три — тогда ни одна не сработает.</p>
+</div></section><section class="slide" data-section="1. О проекте" data-title="Словарь: термины, которые дальше используются · 1/2" data-notes="Словарь — для тех, кто вне контекста. Не читать все термины вслух: держать на экране, когда в зале возникает вопрос." data-toc="item" data-anchor=""><div class="head"><div class="eyebrow">1. О проекте</div><h2>Словарь: термины, которые дальше используются · 1/2</h2></div><div class="body">
+<ul class="small tight">
+<li><b>Агент</b> — лицо, которое действует от имени и за счёт принципала (гл. 52 ГК РФ).</li>
+<li><b>Номинальный счёт</b> — счёт для расчётов по агентскому договору (ст. 860.1 ГК РФ).</li>
+<li><b>Эквайринг</b> — приём безналичной оплаты и зачисление средств торговой точке.</li>
+<li><b>54-ФЗ</b> — закон о ККТ и фискальных данных: чек формирует касса.</li>
+<li><b>103-ФЗ</b> — закон о платёжном агентстве: кто принимает чужие деньги и отвечает за ПОД/ФТ.</li>
+<li><b>ОФД</b> — оператор фискальных данных: передаёт чеки в ФНС.</li>
+</ul>
+</div></section><section class="slide" data-section="1. О проекте" data-title="Словарь: термины, которые дальше используются · 2/2" data-notes="Вторая половина словаря. eCPM и City Franchise — термины, которые дальше встречаются в разделе 5." data-toc="item" data-anchor=""><div class="head"><div class="eyebrow">1. О проекте</div><h2>Словарь: термины, которые дальше используются · 2/2</h2></div><div class="body">
+<ul class="small tight">
+<li><b>ЭДО</b> — электронный документооборот: счета и акты без бумаги.</li>
+<li><b>161-ФЗ</b> — закон о национальной платёжной системе; основа номинального счёта.</li>
+<li><b>Маркетплейс</b> — площадка, где заказ оформляет площадка, а товар выставляет продавец.</li>
+<li><b>eCPM</b> — эффективная цена 1000 показов: сколько рекламодатель платит за 1000 просмотров.</li>
+<li><b>City Franchise</b> — модель LOVII: город как отдельный экземпляр платформы (white-label).</li>
+<li><b>Франшиза</b> — партнёр работает по готовой модели и платит за её использование.</li>
+</ul>
+</div></section><section class="slide" data-section="1. О проекте" data-title="Как мы считали: источники, метод и границы" data-notes="Академический вход: показываем, на чём стоят цифры. Это вызывает доверие у юристов и бухгалтеров." data-toc="item" data-anchor=""><div class="head"><div class="eyebrow">1. О проекте</div><h2>Как мы считали: источники, метод и границы</h2></div><div class="body">
+<div class="grid3">
+  <div class="card"><h4>Публичные данные</h4><p>Росстат, МЭР и реестр МСП, НАФИ, Data Insight × ФРиО и Mindbox, Ромир, официальные страницы партнёров.</p></div>
+  <div class="card"><h4>Полевой опыт партнёров</h4><p>Нагрузка на точку, стоимость подключения, промо и eCPM — это оценка практиков, а не опубликованный тариф.</p></div>
+  <div class="card"><h4>Границы метода</h4><p>Разные базы не смешиваем в одну цифру. Оценки помечаем прямо: «отраслевая оценка», «полевой опыт».</p></div>
+</div>
+<p class="sub" style="margin-top:18px">Отдельно — слайд «Чего мы НЕ нашли»: там то, что нам не удалось подтвердить первоисточником.</p>
+</div></section><section class="slide vcenter accent" data-section="2. Контекст рынка и проблема" data-title="Проблема: точка рядом — но заказать у неё нельзя" data-notes="Ключевой сдвиг: мы НЕ про невидимость точки. Покупатель её знает. Мы про отсутствие канала заказа." data-toc="item" data-anchor=""><div class="head"><div class="eyebrow">2. Контекст рынка и проблема</div><h2>Проблема: точка рядом — но заказать у неё нельзя</h2></div><div class="body">
+<div class="quote small">Покупатель <em>знает</em> про пекарню через дорогу — это не проблема обнаружения. Проблема в другом: между «я знаю про эту точку» и «я могу в ней заказать» — пустота.</div>
+<ul class="small" style="margin-top:20px">
+<li><b class="accent">Пустота не в голове покупателя — она в устройстве точки.</b> У неё нет ни витрины, ни приёма заказа, ни кнопки «Оплатить».</li>
+<li>Заполнить пустоту может только тот, кто принёс канал заказа. Сегодня это агрегатор.</li>
+<li><b class="accent">А там, где агрегаторов нет, пустота остаётся полной</b> — и это ниша LOVII.</li>
+</ul>
+</div></section><section class="slide" data-section="2. Контекст рынка и проблема" data-title="Что нужно покупателю, чтобы заказать" data-notes="Пять шагов против пяти «нет». Показывать пальцем: вот что нужно человеку, вот чего нет у точки. Это и есть пустота." data-toc="item" data-anchor=""><div class="head"><div class="eyebrow">2. Контекст рынка и проблема</div><h2>Что нужно покупателю, чтобы заказать</h2></div><div class="body">
+<div class="grid2" style="gap:20px 30px">
+<div class="card">
+<h4>Пять шагов покупателя</h4>
+<ul style="margin-top:10px">
+<li>Найти точку в каталоге</li>
+<li>Открыть позиции и цены</li>
+<li>Выбрать способ и время</li>
+<li>Оплатить</li>
+<li>Получить чек</li>
+</ul>
+</div>
+<div class="card plain">
+<h4>Что есть у точки</h4>
+<ul style="margin-top:10px">
+<li>Витрины — <b>нет</b></li>
+<li>Каталога онлайн — <b>нет</b></li>
+<li>Приёма заказа — <b>нет</b></li>
+<li>Онлайн-оплаты — <b>нет</b></li>
+<li>Фискализации — <b>нет</b></li>
+</ul>
+</div>
+</div>
+<p class="sub" style="margin-top:18px">Средняя выручка микроточки — ~22 млн ₽/мес: кофейня с чеком 350–500 ₽, у которой нет бюджета ни на сайт, ни на рекламу. 51% ищут организацию через поиск, <b class="accent">9% — на сайте самой организации</b>, 6% — в соцсетях (НАФИ, 2024).</p>
+</div></section><section class="slide" data-section="2. Контекст рынка и проблема" data-title="Заказ уходит туда, где есть доставка и витрина" data-notes="Каналы, которые не масштабируются, теряют. Канал, который масштабируется, выигрывает. Отсюда 74% идут в агрегатор — не от любви, а потому что другого нет." data-toc="item" data-anchor=""><div class="head"><div class="eyebrow">2. Контекст рынка и проблема</div><h2>Заказ уходит туда, где есть доставка и витрина</h2></div><div class="body">
+<div class="bench"><span class="bench-label">Агрегатор</span><div class="bench-track"><div class="bench-fill" style="width:98%"></div></div><span class="bench-val">49%</span></div>
+<div class="bench"><span class="bench-label">Телефон</span><div class="bench-track"><div class="bench-fill" style="width:84%"></div></div><span class="bench-val">42%</span></div>
+<div class="bench"><span class="bench-label">Соцсети</span><div class="bench-track"><div class="bench-fill" style="width:28%"></div></div><span class="bench-val">14%</span></div>
+<div class="bench"><span class="bench-label">Своя доставка</span><div class="bench-track"><div class="bench-fill t" style="width:58%"></div></div><span class="bench-val">29%</span></div>
+<p class="sub" style="margin-top:16px">Доля ресторанов, у которых есть соответствующий канал. Два года назад: телефон 53%, соцсети 26%. Из планирующих запустить доставку <b class="accent">74% пойдут в агрегатор</b>. Зоны агрегатора: 3 км пешком, 10 км на авто.<br><span style="font-size:22px">Data Insight × ФРиО, телефонный опрос июль 2025, N=2300</span></p>
+</div></section><section class="slide vcenter" data-section="2. Контекст рынка и проблема" data-title="Это не выбор покупателя — это отсутствие альтернативы у точки" data-notes="Это ключевой слайд переформулировки. Покупатель не выбирает качество — он выбирает возможность." data-toc="item" data-anchor=""><div class="head"><div class="eyebrow">2. Контекст рынка и проблема</div><h2>Это не выбор покупателя — это отсутствие альтернативы у точки</h2></div><div class="body">
+<div class="quote small">Покупатель не выбирает между пекарней и супермаркетом. Он выбирает между <em>«заказать»</em> и <em>«не заказать»</em>. Если заказать нельзя — он идёт туда, где можно.</div>
+<ul class="small" style="margin-top:20px">
+<li>Агрегатор даёт точке сразу все пять шагов: витрину, каталог, приём заказа, оплату, доставку.</li>
+<li>Поэтому 49% заведений работают с агрегатором, а 74% планирующих запустить доставку пойдут именно туда.</li>
+<li><b class="accent">«Сеть доставки» — это не про логистику. Это право быть видимым в чужой витрине.</b></li>
+<li>Точка, которая не в сети, заказа не получает в принципе.</li>
+</ul>
+</div></section><section class="slide accent" data-section="2. Контекст рынка и проблема" data-title="А где агрегаторов нет — там пустота" data-notes="Ключевой слайд ниши. Цифры Росстата за 2024. Честно: это не «все малые города без агрегаторов» (см. следующий слайд), а масштаб зоны, куда агрегаторы с курьерами не доходят." data-toc="item" data-anchor=""><div class="head"><div class="eyebrow">2. Контекст рынка и проблема</div><h2>А где агрегаторов нет — там пустота</h2></div><div class="body">
+<div class="grid4">
+<div class="stat"><div class="v">803</div><div class="l">города меньше 50 000 — <b>72% городов</b> страны</div></div>
+<div class="stat"><div class="v t">15,8 млн</div><div class="l">живут в них — 10,8% населения РФ</div></div>
+<div class="stat"><div class="v g">463</div><div class="l">города меньше 20 000 — 41% городов, 5,1 млн жителей</div></div>
+<div class="stat"><div class="v">13 702</div><div class="l">сельских поселения до 10 000 из 13 993 — 86% сельского населения</div></div>
+</div>
+<p class="sub" style="margin-top:18px">Вход в доставку — <b class="accent">от 50 000 жителей и доход от 50 000 ₽</b> (Т‑Банк, 2026): курьеры работают только в городах присутствия. Между прилавком и клиентом там нет ни витрины, ни заказа, ни цен онлайн.</p>
+</div></section><section class="slide" data-section="2. Контекст рынка и проблема" data-title="Даже там, где витрина есть, — её половина" data-notes="Ответ на честный контраргумент «ну в малых городах Яндекс Еда есть». Она есть как маркетплейс, но без курьеров, кассы, чека и лояльности — и доставку обеспечивает сама точка." data-toc="item" data-anchor=""><div class="head"><div class="eyebrow">2. Контекст рынка и проблема</div><h2>Даже там, где витрина есть, — её половина</h2></div><div class="body">
+<div class="grid2" style="gap:18px 24px">
+<div class="card plain">
+<h4>Что есть в 600 малых городах</h4>
+<ul style="margin-top:10px">
+<li>Витрина Яндекс Еды — как маркетплейс</li>
+<li>Заказы принимаются</li>
+<li>Но <b>доставку обеспечивает сама точка</b></li>
+<li>Курьеров сервиса там нет</li>
+</ul>
+</div>
+<div class="card brandcard">
+<h4>Чего там всё равно нет</h4>
+<ul style="margin-top:10px">
+<li>Облачной кассы и фискализации</li>
+<li>Онлайн-эквайринга</li>
+<li>Единого чека агента</li>
+<li>Программы лояльности</li>
+<li>Своего курьера у точки</li>
+</ul>
+</div>
+</div>
+<div class="quote small" style="margin-top:18px">Витрина без контура — половина решения: точке всё равно нужны курьер, термосумки, развозка. <em>LOVII даёт полный контур.</em></div>
+</div></section><section class="slide" data-section="2. Контекст рынка и проблема" data-title="Комиссия агрегатора: публичные ставки и полная нагрузка на точку" data-notes="Разница 46% → 18,3% — в 2,5 раза (слайд «Юнит-экономика чека», раздел 5). При марже кофейни «работать в минус, но присутствовать». Микробизнес платит за чужую переговорную позицию." data-toc="item" data-anchor=""><div class="head"><div class="eyebrow">2. Контекст рынка и проблема</div><h2>Комиссия агрегатора: публичные ставки и полная нагрузка на точку</h2></div><div class="body">
+<div class="grid3">
+  <div class="card"><div class="k">29,17%</div><p><b>Комиссия агрегатора</b>, курьёрами сервиса; с НДС — <b>35,6%</b></p></div>
+  <div class="card"><div class="k">16,67%</div><p><b>Комиссия агрегатора</b>, своя доставка или самовывоз; с НДС — <b>20,3%</b></p></div>
+  <div class="card gold"><div class="k">~42%</div><p><b>Полная нагрузка на точку</b> с продвижением — отраслевая оценка</p></div>
+</div>
+<p class="sub" style="margin-top:18px">Ставки комиссии — «Порядок вознаграждения» Яндекс Еды с 01.12.2025: публичные ставки агрегатора. Крупные сети договариваются лучше (18–26%).<br>
+<b class="accent">Две разные базы:</b> публичные ставки комиссии — здесь; полная нагрузка на точку (комиссия + доставка + промо) по полевому опыту партнёров — в разделе 5. В одну цифру их не смешиваем.</p>
+</div></section><section class="slide" data-section="2. Контекст рынка и проблема" data-title="«Сделать самим» — тоже не вариант" data-notes="Закрывает возражение «а мы сами сделаем». Тарифы реальные, 2025–2026: Эвотор, АТОЛ Онлайн, 2can, Точка. При выручке 22 млн ₽/мес и марже 30% годовая прибыль — около 8 млн ₽." data-toc="item" data-anchor=""><div class="head"><div class="eyebrow">2. Контекст рынка и проблема</div><h2>«Сделать самим» — тоже не вариант</h2></div><div class="body">
+<ul class="small">
+<li><b>Облачная касса</b> — 1 300–3 300 ₽/мес</li>
+<li><b>Фискальный накопитель</b> — 8 500–11 000 ₽ за 15 мес. · 13 000–15 000 ₽ за 36 мес.</li>
+<li><b>ОФД + лицензия на ПО кассы</b> — ~450 ₽/мес · 5 000 ₽/год</li>
+<li><b>Эквайринг + фискализация</b> — 1,5% карта / 0,4–0,7% СБП · пакет 2,5–3,0% и 2 300–3 300 ₽/мес</li>
+<li><b>Своё приложение</b> · сайт-витрина — <b>от 300 тыс. ₽ до 3–7 млн ₽</b>, 2–6 месяцев · сайт 10–80 тыс. ₽</li>
+</ul>
+<div class="quote small" style="margin-top:16px">Вход «в своё» — от 0,5 до 2 млн ₽ <em>и пять законов</em>: 54-ФЗ, 103-ФЗ, 152-ФЗ, 161-ФЗ, 115-ФЗ.</div>
+</div></section><section class="slide" data-section="2. Контекст рынка и проблема" data-title="Лояльности нет — и это следствие, а не отдельная беда" data-notes="Связка с юридикой: программа возможна только там, где есть общий чек. Агентская модель — условие кросс-лояльности, а не опция рядом с ней." data-toc="item" data-anchor=""><div class="head"><div class="eyebrow">2. Контекст рынка и проблема</div><h2>Лояльности нет — и это следствие, а не отдельная беда</h2></div><div class="body">
+<div class="grid2">
+<div class="card"><h4>Фрагментация у клиента</h4><p style="font-size:26px;margin-top:6px">Медиана — <b>5 разных программ лояльности</b><br>30% — 6–9 программ, 8% — одна</p><p class="tiny" style="margin-top:10px">Data Insight × Mindbox, 2024, n=1203</p></div>
+<div class="card"><h4>Лояльность решает</h4><p style="font-size:26px;margin-top:6px">72% — в программах магазинов<br>68% учитывают при выборе<br><b class="accent">77% — программа решает повторную покупку</b></p><p class="tiny" style="margin-top:10px">НАФИ 2025 · Data Insight 2024</p></div>
+</div>
+<div class="quote small" style="margin-top:16px">Заказ уходит в агрегатор — у точки нет истории клиента. Программа даёт <em>5–15%</em> выручки, но своей у точки нет.</div>
+</div></section><section class="slide" data-section="2. Контекст рынка и проблема" data-title="Деньги, рабочие места и знание о том, что рядом продают" data-notes="Закрывает тему города и муниципалитетов: это не только про кофейню, это про рабочие места, налоги и вообще про счётность экономики." data-toc="item" data-anchor=""><div class="head"><div class="eyebrow">2. Контекст рынка и проблема</div><h2>Деньги, рабочие места и знание о том, что рядом продают</h2></div><div class="body">
+<div class="grid3">
+<div class="stat"><div class="v">231,9 трлн ₽</div><div class="l">оборот розницы РФ, 2024 (+3,5%). Общепит — 15,4 трлн ₽ (+18,7%)</div></div>
+<div class="stat"><div class="v t">30,8%</div><div class="l">оборота розницы — на МСП и ИП. В общепите — <b class="accent">57,1%</b> (малые+микро 46,1% + ИП 11,0%)</div></div>
+<div class="stat"><div class="v g">39%</div><div class="l">всех занятых в МСП — в торговле и HoReCa. Это каждый пятый работник малого бизнеса</div></div>
+</div>
+<p class="sub" style="margin-top:18px">Росстат, 2024. Агрегатор — федеральная юрисдикция: маржа, логистика, клиент и налог остаются вне района. А там, где цифровых каналов нет вообще, экономика работает «в тетрадке»: без чеков, без аналитики, без повторной покупки.</p>
+</div></section><section class="slide" data-section="2. Контекст рынка и проблема" data-title="Цепочка: как связаны все беды" data-notes="Синтезирующий слайд: отвечает на вопрос «а почему нельзя просто сделать сайт или программу лояльности». Полная формулировка: разорвать цепочку в одном месте нельзя — сначала кнопка «Оплатить» в 300 метрах от дома, потом общие баллы на весь район." data-toc="item" data-anchor=""><div class="head"><div class="eyebrow">2. Контекст рынка и проблема</div><h2>Цепочка: как связаны все беды</h2></div><div class="body">
+<div class="flow" style="margin-bottom:12px">
+<div class="flow-node"><div class="t">Канала заказа нет</div><div class="d">нет ни одного из пяти шагов</div></div>
+<div class="flow-arrow">→</div>
+<div class="flow-node"><div class="t">Единственный канал — агрегатор</div><div class="d">или ничего, если его нет</div></div>
+<div class="flow-arrow">→</div>
+<div class="flow-node"><div class="t">Отдаём 20–45%</div><div class="d">а без него — отдаём и сам заказ</div></div>
+</div>
+<div class="flow" style="margin-bottom:12px">
+<div class="flow-node"><div class="t">У точки нет клиента</div><div class="d">нет истории, нет CRM</div></div>
+<div class="flow-arrow">→</div>
+<div class="flow-node"><div class="t">Клиенту нет награды</div><div class="d">5 несвязанных программ</div></div>
+<div class="flow-arrow">→</div>
+<div class="flow-node"><div class="t">Район теряет деньги</div><div class="d">маржа, налоги, рабочие места</div></div>
+</div>
+<div class="quote small" style="margin-top:14px">Нужен продукт, закрывающий цепочку: <em>«Оплатить», потом баллы на весь район.</em></div>
+</div></section><section class="slide" data-section="2. Контекст рынка и проблема" data-title="Случай: «тётя Валя»" data-notes="Живой кейс из мастер-брифа (16.2). Главный слайд для B2C и школьников." data-toc="item" data-anchor=""><div class="head"><div class="eyebrow">2. Контекст рынка и проблема</div><h2>Случай: «тётя Валя»</h2></div><div class="body">
+<div class="quote small">«Хозяйка пекарни двадцать лет печёт хлеб в одном районе. Она уже пробовала "модное приложение" — оно принесло только комиссию и разочарование.</div>
+<div class="quote small" style="margin-top:14px">Разговор меняется, когда вместо списка функций звучит простой вопрос: <em>"Тётя Валя, а вы знаете, что баллы, которые люди получают в кофейне через дорогу, они смогут потратить у вас?"</em>».</div>
+<p class="sub" style="margin-top:18px">Это те же самые соседи. LOVII просто даёт репутации цифровое продолжение — без вложений и без риска.</p>
+</div></section><section class="slide" data-section="2. Контекст рынка и проблема" data-title="Чего мы НЕ нашли — честно" data-notes="Честный слайд-защита: если в зале спросят «а откуда цифра?», этот список показывает, что мы различаем данные и допущения." data-toc="item" data-anchor=""><div class="head"><div class="eyebrow">2. Контекст рынка и проблема</div><h2>Чего мы НЕ нашли — честно</h2></div><div class="body">
+<ul class="small tight">
+<li>Доля малых городов в совокупном обороте розницы РФ.</li>
+<li>Цифровой канал у точек без агрегаторов: директ, чат, доска объявлений.</li>
+<li>Планы агрегаторов по расширению в города до 50–100 тыс.</li>
+<li>Доля партнёров-агрегаторов, которые микро- или малый бизнес.</li>
+<li>Сроки подключения точки к агрегатору — в открытых источниках не подтверждены.</li>
+<li>Доля МСП без цифровой витрины вообще.</li>
+<li>Отток выручки локального бизнеса в федеральные агрегаторы, в рублях.</li>
+<li>Влияние ухода точек в агрегаторы на рабочие места.</li>
+<li>Эффект лояльности на средний чек в услугах и HoReCa — есть только для ритейла.</li>
+<li>«90% покупателей не знают о точках у дома» — из иностранных работ, к РФ неприменимо. <b>В лекции нельзя.</b></li>
+</ul>
+</div></section><section class="slide" data-section="3. Что такое LOVII" data-title="Идея: инфраструктура, а не посредник" data-notes="Четыре адресата продукта: клиент, точка, город, платформа. Не читать все карточки — назвать адресатов." data-toc="item" data-anchor=""><div class="head"><div class="eyebrow">3. Что такое LOVII</div><h2>Идея: инфраструктура, а не посредник</h2></div><div class="body">
+<div class="grid2">
+<div class="card"><h4>LOVII — это ПО по лицензии</h4><p>Не владеет товаром. Не перепродаёт. Не хранит деньги клиентов. Доход — лицензионное вознаграждение и абонентская плата, а не маржа с товаров.</p></div>
+<div class="card"><h4>Клиенту</h4><p>Одна витрина района, единая карта лояльности LOVII PAY (номер с префиксом 9643 = идентификатор в системе), доставка 15–30 минут, кэшбэк баллами.</p></div>
+<div class="card"><h4>Торговой точке</h4><p>Готовый канал продаж из коробки: витрина, заказы, касса, эквайринг, ККТ, CRM, аналитика, доставка, реклама. Онбординг ~5 минут по QR.</p></div>
+<div class="card"><h4>Городу</h4><p>Деньги остаются в районе. Появляются рабочие места курьеров, представителей, амбассадоров. Масштабирование — City Franchise.</p></div>
+</div>
+</div></section><section class="slide" data-section="3. Что такое LOVII" data-title="Масштабирование: один город = один экземпляр" data-notes="City Franchise — главный механизм масштаба. Показать, что ядро переиспользуется." data-toc="item" data-anchor=""><div class="head"><div class="eyebrow">3. Что такое LOVII</div><h2>Масштабирование: один город = один экземпляр</h2></div><div class="body">
+<div class="flow">
+  <div class="flow-node"><div class="t">Город №1</div><div class="d">свой каталог<br>своя аудитория<br>своя команда</div></div>
+  <div class="flow-arrow">→</div>
+  <div class="flow-node"><div class="t">Город №2</div><div class="d">white-label<br>гео-изоляция<br>адаптация ~2 недели</div></div>
+  <div class="flow-arrow">→</div>
+  <div class="flow-node"><div class="t">Город №N</div><div class="d">ядро не переписывается<br>масштаб без новой разработки</div></div>
+</div>
+<p class="sub" style="margin-top:24px">Цель на 2026–2027: 3–5 новых городов. Целевая метрика на горизонте: 50+ городов-франчайзи, 7 000+ точек, 3 млн MAU.</p>
+</div></section><section class="slide" data-section="3. Что такое LOVII" data-title="Чего LOVII сознательно НЕ делает" data-notes="Проговорить вслух: мы НЕ суперапп и НЕ МЛМ. Для аудитории партнёров это важно." data-toc="item" data-anchor=""><div class="head"><div class="eyebrow">3. Что такое LOVII</div><h2>Чего LOVII сознательно НЕ делает</h2></div><div class="body">
+<div class="grid2" style="gap:12px 30px">
+<ul class="small">
+<li>Своя доставка и флот курьеров</li>
+<li>Суперапп на 20+ сервисов</li>
+<li>Перепродажа товаров и маржа с оборота</li>
+<li>Свой банк, карты, кредиты</li>
+</ul>
+<ul class="small">
+<li>Собственная картография</li>
+<li>Прямая борьба с федеральными агрегаторами за их же продавцов</li>
+<li>Хранение денег клиентов вне номинального счёта</li>
+<li>Классический многоуровневый МЛМ</li>
+</ul>
+</div>
+<div class="quote small" style="margin-top:22px">Список «не делаем» — это не скромность, а защита продукта: он не расползается и не создаёт юридических рисков.</div>
+</div></section><section class="slide" data-section="3. Что такое LOVII" data-title="Пять решений, которых нет на рынке" data-notes="Это ядро раздела про инновационность. Пять пунктов, каждый — с «а что такого» и ответом." data-toc="item" data-anchor=""><div class="head"><div class="eyebrow">3. Что такое LOVII</div><h2>Пять решений, которых нет на рынке</h2></div><div class="body">
+<ol class="num">
+<li><b>Агентская модель как продуктовая деталь.</b> Не «юридическая обвязка», а причина, из которой следует и цена, и отсутствие ККТ у точки.</li>
+<li><b>Кросс-районная лояльность.</b> Баллы привязаны к территории, а не к бренду: единые на весь район, с конвертером и офлайном.</li>
+<li><b>City Franchise как архитектурный принцип.</b> White-label и гео-изоляция заложены в ядро — город тиражируется, а не пишется заново.</li>
+<li><b>Анти-МЛМ-сплит 40/40/20 в 2 уровня.</b> Прозрачность вместо пирамиды как продуктовое решение, а не как обещание.</li>
+<li><b>Compliance by design.</b> 54-ФЗ, 103-ФЗ, 152-ФЗ, 161-ФЗ, 115-ФЗ заложены в архитектуру — юрист не нужен микробизнесу.</li>
+</ol>
+</div></section><section class="slide accent" data-section="3. Что такое LOVII" data-title="Порог входа: агрегаторы — 50 000, LOVII — 10 000" data-notes="Порог 10 000 — наша внутренняя цель по модели City Franchise (в ROADMAP: «франчайзи — города от 10 000 жителей»); публично на сайте эта цифра пока не заявлена, проверь перед внешним показом." data-toc="item" data-anchor=""><div class="head"><div class="eyebrow">3. Что такое LOVII</div><h2>Порог входа: агрегаторы — 50 000, LOVII — 10 000</h2></div><div class="body">
+<ul class="small">
+<li><b>Федеральные агрегаторы</b> — <b>от 50 000</b> жителей и доход от 50 000 ₽. Витрина + курьеры, всё остальное — платформа и точка</li>
+<li><b>Сети доставки</b> — от 100 000+ жителей. Курьерский сервис по подписке</li>
+<li><b>LOVII · City Franchise</b> — <b class="accent">от 10 000</b> жителей<br><span class="tiny" style="color:var(--gold-deep)">внутренняя цель по франшизе City Franchise</span><br>Витрина, касса, эквайринг, чек агента, курьеры-партнёры, лояльность — при нагрузке 0–10%</li>
+</ul>
+<p class="sub" style="margin-top:16px">Города до 100 000: 949 городов, 22,4 млн человек — пятая часть населения страны, где у точки нет цифрового канала заказа. <b class="accent">Мы приходим туда, куда федеральные сервисы не доходят.</b></p>
+</div></section><section class="slide accent" data-section="3. Что такое LOVII" data-title="Юридическая конструкция → продукт" data-notes="Самый сильный слайд раздела. Проговорить цепочку вслух, слева направо." data-toc="item" data-anchor=""><div class="head"><div class="eyebrow">3. Что такое LOVII</div><h2>Юридическая конструкция <span class="accent">→ продукт</span></h2></div><div class="body">
+<div class="flow">
+  <div class="flow-node brand"><div class="t">Агентская модель</div><div class="d">гл. 52 ГК РФ</div></div>
+  <div class="flow-arrow">→</div>
+  <div class="flow-node"><div class="t">Точке не нужна своя ККТ</div><div class="d">порог входа падает</div></div>
+  <div class="flow-arrow">→</div>
+  <div class="flow-node"><div class="t">В район приходит в разы больше точек</div><div class="d">плотность сети</div></div>
+</div>
+<div class="flow" style="margin-top:14px">
+  <div class="flow-node tiffany"><div class="t">Баллы становятся общими</div><div class="d">появляется смысл кросс-обмена</div></div>
+  <div class="flow-arrow">→</div>
+  <div class="flow-node"><div class="t">Кросс-лояльность работает</div><div class="d">уникальная механика</div></div>
+  <div class="flow-arrow">→</div>
+  <div class="flow-node"><div class="t">Нагрузка 10%</div><div class="d">устойчивая экономика</div></div>
+</div>
+<div class="quote small" style="margin-top:22px">Мы не «добавили лояльность к маркетплейсу». Мы выбрали конструкцию, <em>в которой лояльность вообще возможна</em>.</div>
+</div></section><section class="slide legal" data-section="4. Юридическая конструкция и бухгалтерия" data-title="Три варианта — и почему выбран третий" data-notes="Самый плотный слайд. Таблицу не читать — рассказать про третий столбец. Ключ: порог входа падает, поэтому в район приходит в разы больше точек." data-toc="item" data-anchor="legal"><div class="head"><div class="eyebrow">4. Юридическая конструкция и бухгалтерия</div><h2>Три варианта — и почему выбран третий</h2></div><div class="body">
+<table>
+<thead><tr><th style="width:24%">Модель</th><th>Вход для точки</th><th>Регуляторный риск</th><th>Лояльность</th></tr></thead>
+<tbody>
+<tr><td><b>Платёжный агент</b> · 103-ФЗ</td><td>Низкий</td><td><b>Высокий:</b> чужие деньги, ПОД/ФТ</td><td>Возможна</td></tr>
+<tr><td><b>Чистый SaaS</b></td><td><b>500 тыс.–2 млн ₽</b> + юрист</td><td>Низкий</td><td><b>Невозможна</b> — своя программа у точки</td></tr>
+<tr style="background:var(--sand)"><td><b>Агентская схема</b> · гл. 52 ГК РФ <span style="color:var(--brand-deep)">← выбрано</span></td><td><b>Низкий:</b> точке не нужна своя ККТ</td><td>Низкий: номинальный счёт</td><td><b>Единая по району</b></td></tr>
+</tbody>
+</table>
+</div></section><section class="slide legal" data-section="4. Юридическая конструкция и бухгалтерия" data-title="Как двигаются деньги" data-notes="Ключевая схема всей лекции. Вести пальцем по цепочке: покупатель → номинальный счёт → расщепление банком → 90/10." data-toc="item" data-anchor=""><div class="head"><div class="eyebrow">4. Юридическая конструкция и бухгалтерия</div><h2>Как <span class="accent">двигаются деньги</span></h2></div><div class="body">
+<div class="flow">
+  <div class="flow-node"><div class="t">Покупатель</div><div class="d">оплата картой / СБП</div></div>
+  <div class="flow-arrow">→</div>
+  <div class="flow-node brand"><div class="t">Номинальный счёт</div><div class="d">ООО «Авангард»<br>ст. 860.1 ГК РФ, 161-ФЗ</div></div>
+  <div class="flow-arrow">→</div>
+  <div class="flow-node"><div class="t">Т-Банк «Мультирасчёты»</div><div class="d">автоматическое расщепление</div></div>
+</div>
+<div class="grid2" style="margin-top:18px">
+<div class="card" style="background:var(--tiffany-solid);border-color:var(--tiffany-solid);color:#fff">
+<h4 style="color:#fff">90% — торговой точке</h4><p style="color:rgba(255,255,255,.88)">Принципал. Точка всегда получает 90% — фиксировано.</p></div>
+<div class="card" style="background:var(--brand-solid);border-color:var(--brand-solid);color:#fff">
+<h4 style="color:#fff">~10% — платформе</h4><p style="color:rgba(255,255,255,.88)">Агентское вознаграждение минус эквайринг банка (0,7% СБП / 3,16% карта).</p></div>
+</div>
+<p class="sub" style="margin-top:16px">Платформа физически не держит деньги клиентов → нет статуса платёжного агента по 103-ФЗ.</p>
+</div></section><section class="slide legal" data-section="4. Юридическая конструкция и бухгалтерия" data-title="Чек: фискализация силами Агента" data-notes="Честно проговорить про открытый юридический вопрос — это добавляет доверия." data-toc="item" data-anchor=""><div class="head"><div class="eyebrow">4. Юридическая конструкция и бухгалтерия</div><h2>Чек: фискализация силами Агента</h2></div><div class="body">
+<ul class="big">
+<li><b>Облачная ККТ агента</b> (54-ФЗ) формирует электронный чек: в чеке — признак агента и ИНН точки-поставщика.</li>
+<li><b>Точка не настраивает</b> свой эквайринг и ККТ: разница между «0 ₽ и 5 минут» и «500 тыс. ₽ и юрист».</li>
+<li><b>Налог платформы</b> — только с агентского вознаграждения, а не с оборота точки.</li>
+<li><b>Требования банка</b> по квалификации счёта — открытый вопрос, закрывается письменным подтверждением.</li>
+</ul>
+</div></section><section class="slide legal" data-section="4. Юридическая конструкция и бухгалтерия" data-title="Тарифы для торговых точек" data-notes="Для аудитории МСП это ключевой слайд. Для инвесторов — про снижение take rate на лидерах." data-toc="item" data-anchor=""><div class="head"><div class="eyebrow">4. Юридическая конструкция и бухгалтерия</div><h2>Тарифы для торговых точек</h2></div><div class="body">
+<table>
+<thead><tr><th style="width:26%">Тариф</th><th>Абонплата</th><th>Комиссия</th><th style="width:38%">Для кого</th></tr></thead>
+<tbody>
+<tr><td><b>Лови Старт</b></td><td>0 ₽/мес</td><td>0% <span style="color:var(--dim)">(до 30 000 ₽ выручки)</span></td><td>Новая точка, тест гипотезы. Вход без риска</td></tr>
+<tr><td><b>Лови Базовый</b></td><td>0 ₽/мес</td><td>10%</td><td>Стабильная точка без роста</td></tr>
+<tr><td><b>Лови Про</b></td><td>2 990 ₽/мес</td><td>4–7%</td><td>Зрелая точка с высоким оборотом</td></tr>
+</tbody>
+</table>
+<p class="sub" style="margin-top:18px">Принцип: нагрузка падает для лидеров, но не поднимается для всех. Старт — бесплатный, поэтому подключиться можно без риска.</p>
+</div></section><section class="slide legal" data-section="4. Юридическая конструкция и бухгалтерия" data-title="Лояльность: единые баллы на весь район" data-notes="Сердце продукта. Фраза-якорь: «баллы привязаны не к бренду, а к территории»." data-toc="item" data-anchor=""><div class="head"><div class="eyebrow">4. Юридическая конструкция и бухгалтерия</div><h2>Лояльность: единые баллы на весь район</h2></div><div class="body">
+<div class="grid3">
+<div class="card"><div class="k">1 = 1 ₽</div><p>Баллы не сгорают. Едины для всех точек района.</p></div>
+<div class="card tiffany"><div class="k">QR</div><p>Офлайн-оплата по QR — работает без интернета на кассе.</p></div>
+<div class="card gold"><div class="k">СБП</div><p>Вывод баллов через СБП — без комиссии и бумаг.</p></div>
+</div>
+<p class="sub" style="margin-top:20px">Плюс конвертер между точками: клиент тратит баллы, полученные в кофейне, в пекарне через дорогу. Именно это превращает набор разрозненных программ в одну сетевую.</p>
+</div></section><section class="slide legal" data-section="4. Юридическая конструкция и бухгалтерия" data-title="Распределение дохода: 40 / 40 / 20" data-notes="Если спросят про МЛМ — этот слайд закрывает вопрос заранее." data-toc="item" data-anchor=""><div class="head"><div class="eyebrow">4. Юридическая конструкция и бухгалтерия</div><h2>Распределение дохода: 40 / 40 / 20</h2></div><div class="body">
+<div class="grid3">
+<div class="card"><div class="k">40%</div><p>Компания</p></div>
+<div class="card tiffany"><div class="k">40%</div><p>Представитель</p></div>
+<div class="card gold"><div class="k">20%</div><p>Амбассадор</p></div>
+</div>
+<ul class="small" style="margin-top:20px">
+<li><b>Всего 2 уровня, без каскада.</b> Статусы «Мэр» и «Губернатор» дают привилегии и узнаваемость, а не дополнительные проценты.</li>
+<li>Это сознательный отказ от классической пирамиды: снимает главный регуляторный и репутационный риск партнёрских моделей.</li>
+</ul>
+</div></section><section class="slide legal" data-section="4. Юридическая конструкция и бухгалтерия" data-title="Что остаётся на точке, а что делает платформа" data-notes="Главный слайд для бухгалтера: что исчезает из его задачи при подключении к LOVII." data-toc="item" data-anchor=""><div class="head"><div class="eyebrow">4. Юридическая конструкция и бухгалтерия</div><h2>Что остаётся на точке, а что делает платформа</h2></div><div class="body">
+<table>
+<thead><tr><th style="width:26%">Элемент</th><th style="width:34%">Было у точки</th><th>Стало с LOVII</th></tr></thead>
+<tbody>
+<tr><td><b>Касса и фискализация</b></td><td>Своя ККТ, ФН, ОФД, лицензия на ПО</td><td>Фискализация силами Агента, 54-ФЗ закрыт на платформе</td></tr>
+<tr><td><b>Эквайринг</b></td><td>Свой договор и терминал</td><td>Номинальный счёт Агента, расщепляет банк</td></tr>
+<tr><td><b>Чек</b></td><td>Нет либо на бумаге</td><td>Электронный чек агента с ИНН точки-поставщика</td></tr>
+<tr><td><b>Лояльность</b></td><td>Своя программа на точке</td><td>Единые баллы на весь район</td></tr>
+</tbody>
+</table>
+</div></section><section class="slide legal" data-section="4. Юридическая конструкция и бухгалтерия" data-title="Юридические риски и как они закрыты" data-notes="Спокойно и по фактам. Открытый вопрос проговариваем сами — это лучше, чем его найдёт юрист в зале." data-toc="item" data-anchor=""><div class="head"><div class="eyebrow">4. Юридическая конструкция и бухгалтерия</div><h2>Юридические риски и как они закрыты</h2></div><div class="body">
+<div class="grid2" style="gap:14px 24px">
+  <div class="card"><h4>ПДн · 152-ФЗ</h4><p>Хранение ПДн в РФ, договорная база, оферта, минимизация данных</p></div>
+  <div class="card"><h4>Чужие деньги · 103-ФЗ, 115-ФЗ</h4><p>Нет статуса платёжного агента: расчёты идут через номинальный счёт агента и банк</p></div>
+  <div class="card"><h4>Партнёрская сеть</h4><p>Два уровня без каскада, сплит 40/40/20, публичные тарифы</p></div>
+  <div class="card plain"><h4>Открытый вопрос</h4><p>Письменное подтверждение банка по счёту — до масштабирования пилота</p></div>
+</div>
+</div></section><section class="slide legal" data-section="4. Юридическая конструкция и бухгалтерия" data-title="Связка с подачей на регистрацию" data-notes="Если аудитория государственная — сразу прыгать в Приложение Б по клавише O." data-toc="item" data-anchor=""><div class="head"><div class="eyebrow">4. Юридическая конструкция и бухгалтерия</div><h2>Связка с подачей на регистрацию</h2></div><div class="body">
+<p class="lead">Набор решений — в готовом виде в <b>Приложении Б</b>.</p>
+<div class="grid2" style="margin-top:20px">
+<div class="card"><h4>Б.1 Инновационность и исследовательская составляющая</h4><p>1 271 символ — лимит 1500: пять решений + база (финмодель v2.3, FACT_MAP §12, ROADMAP).</p></div>
+<div class="card"><h4>Б.2 Примеры реализации</h4><p>Результаты внедрения, оценки партнёра и государства, 5 ссылок на публикации.</p></div>
+<div class="card"><h4>Б.3 Суверенитет и импортозамещение</h4><p>1 463 символа. Четыре направления замещения, ПДн в РФ, compliance by design.</p></div>
+<div class="card"><h4>Б.4 и Б.5 Эффекты</h4><p>Экономический и социальный (1 132), долгосрочный (1 324) — оба в пределах 1500.</p></div>
+</div>
+</div></section><section class="slide vcenter legal" data-section="4. Юридическая конструкция и бухгалтерия" data-title="Это МЛМ?" data-notes="Держиться спокойно: не защищаться, а объяснять конструкцию." data-toc="item" data-anchor=""><div class="head"><div class="eyebrow">4. Юридическая конструкция и бухгалтерия</div><h2>Это МЛМ?</h2></div><div class="body">
+<div class="quote small">Нет, и это сознательное решение. Распределение — 2 уровня без каскада: Компания 40% / Представитель 40% / Амбассадор 20%.</div>
+<ul class="small" style="margin-top:18px">
+<li>Статусы «Мэр» и «Губернатор» дают привилегии и узнаваемость, а не дополнительные проценты.</li>
+<li>Классическая пирамида — это то, что убивает такие проекты на проверке.</li>
+</ul>
+</div></section><section class="slide" data-section="5. Экономика и партнёрская модель" data-title="Стоимость подключения точки к агрегатору" data-notes="Три цифры владельца. Подчеркнуть: это другая база, чем публичные ставки комиссии из раздела 2." data-toc="item" data-anchor="econ"><div class="head"><div class="eyebrow">5. Экономика и партнёрская модель</div><h2>Стоимость подключения точки к агрегатору</h2></div><div class="body">
+<div class="grid3">
+  <div class="card"><div class="k">35%</div><p><b>Комиссия агрегатора</b> в регионах</p></div>
+  <div class="card"><div class="k">42%</div><p><b>Комиссия агрегатора</b> в столичных регионах</p></div>
+  <div class="card gold"><div class="k">+15%</div><p><b>Доставка сверху</b> — не менее 15% от чека</p></div>
+</div>
+<div class="loadstrip">
+  <div class="s1" style="flex:35">35%</div>
+  <div class="s2" style="flex:42">42%</div>
+  <div class="s3" style="flex:15">+15%</div>
+</div>
+<div class="grid2" style="margin-top:14px">
+  <div class="card plain"><h4>Промо — отдельная статья</h4><p>Рекламный аукцион агрегатора: CPM-ставка продавца 130–600 ₽ за 1000 показов. Влияет на ротацию точек.</p></div>
+  <div class="card plain"><h4>eCPM</h4><p>Цена 1000 показов: точка, с которой агрегатор зарабатывает больше за 1000 просмотров.</p></div>
+</div>
+<p class="tiny" style="margin-top:8px">Полоса: комиссия в регионах · в столице · доставка сверху. Источник: оценка по полевому опыту партнёров.</p>
+</div></section><section class="slide" data-section="5. Экономика и партнёрская модель" data-title="Юнит-экономика чека: сколько стоит канал заказа" data-notes="Юнит-экономика — аргумент для партнёра: прямой канал выгоднее агрегаторского почти на треть." data-toc="item" data-anchor=""><div class="head"><div class="eyebrow">5. Экономика и партнёрская модель</div><h2>Юнит-экономика чека: сколько стоит канал заказа</h2></div><div class="body">
+<div class="flow">
+  <div class="flow-node"><div class="t">46%</div><div class="d">маржа чека<br>1500 ₽ в зале</div></div>
+  <div class="flow-arrow">→</div>
+  <div class="flow-node tiffany"><div class="t">32%</div><div class="d">свой прямой канал</div></div>
+  <div class="flow-arrow">→</div>
+  <div class="flow-node brand"><div class="t">18,3%</div><div class="d">через агрегатор</div></div>
+</div>
+<p class="sub" style="margin-top:20px">Свой канал стоит точке 32% против 18,3% у агрегатора — разница 13,7 п. п. Отсюда ставка платформы: удержать нагрузку на 10%, а не конкурировать на 25%.</p>
+<p class="tiny" style="margin-top:10px">Отраслевая оценка. Чек 1500 ₽ в зале.</p>
+</div></section><section class="slide" data-section="5. Экономика и партнёрская модель" data-title="Федеральные агрегаторы — не враг" data-notes="Снимает агрессию в зале и показывает зрелость позиции." data-toc="item" data-anchor=""><div class="head"><div class="eyebrow">5. Экономика и партнёрская модель</div><h2>Федеральные агрегаторы — не враг</h2></div><div class="body">
+<div class="quote">«Мы не собираемся воевать с Яндексом. Мы делаем так, чтобы <em>районному бизнесу агрегатор был не нужен</em>».</div>
+<ul class="small" style="margin-top:22px">
+<li>Если рядом появится сильный федеральный игрок — это хорошо для клиента.</li>
+<li>Значит, наша задача — удержать нагрузку на 10%, а не конкурировать на 25%.</li>
+<li>И — прийти туда, куда федеральные сервисы не доходят.</li>
+</ul>
+</div></section><section class="slide" data-section="5. Экономика и партнёрская модель" data-title="Кто зарабатывает и как: роли и сплит" data-notes="Вопросы юристов про МЛМ закрываются тут же — двумя уровнями без каскада." data-toc="item" data-anchor=""><div class="head"><div class="eyebrow">5. Экономика и партнёрская модель</div><h2>Кто зарабатывает и как: роли и сплит</h2></div><div class="body">
+<div class="grid3">
+  <div class="card"><div class="k">40%</div><p>Компания — оператор платформы</p></div>
+  <div class="card tiffany"><div class="k">40%</div><p>Представитель — приводит точки и ведёт их</p></div>
+  <div class="card gold"><div class="k">20%</div><p>Амбассадор — обучение и мотивация сети</p></div>
+</div>
+<ul class="small" style="margin-top:18px">
+<li><b>Два уровня, без каскада.</b> Статусы «Мэр» и «Губернатор» дают привилегии и узнаваемость, а не дополнительные проценты.</li>
+<li><b>City Franchise</b> — город как отдельный экземпляр платформы; порог входа — от 10 000 жителей (внутренняя цель по франшизе).</li>
+</ul>
+</div></section><section class="slide" data-section="5. Экономика и партнёрская модель" data-title="Дорожная карта: 7 майлстоунов" data-notes="Порядок не по времени, а по ценности: сначала доказать модель, потом тиражировать, потом масштабировать." data-toc="item" data-anchor=""><div class="head"><div class="eyebrow">5. Экономика и партнёрская модель</div><h2>Дорожная карта: 7 майлстоунов</h2></div><div class="body">
+<ol class="timeline tight">
+<li><div class="when">Q4 2026 – Q1 2027</div><div class="what"><b>M1</b> — живой пилот города №1 с легальным финансовым ядром</div></li>
+<li><div class="when">Q1 2027</div><div class="what"><b>M2</b> — City Franchise: тиражируемый white-label экземпляр города</div></li>
+<li><div class="when">Q2 2027</div><div class="what"><b>M3</b> — программа лояльности и кросс-лояльность</div></li>
+<li><div class="when">Q3 2027</div><div class="what"><b>M4</b> — партнёрская сеть и реферальная экономика</div></li>
+<li><div class="when">Q4 2027</div><div class="what"><b>M5</b> — рекламная сеть и монетизация локации</div></li>
+<li><div class="when">Q1 2028</div><div class="what"><b>M6</b> — зрелость: API, white-label-виджет, AI, HR</div></li>
+<li><div class="when">2028</div><div class="what"><b>M7</b> — федеральная сеть: 30–50 городов, 7 000+ точек, 3 млн MAU</div></li>
+</ol>
+</div></section><section class="slide" data-section="6. Что работает и что дальше" data-title="Что реально работает сегодня" data-notes="Честный статус. Акцент: «в доработке» — это декабрь, декабрьские волны ещё не в проде." data-toc="item" data-anchor=""><div class="head"><div class="eyebrow">6. Что работает и что дальше</div><h2>Что реально работает сегодня</h2></div><div class="body">
+<ul class="small tight">
+<li><b>Платёжный контур</b> — <b>работает, прод</b>: боевой платёж 04.10.2026, PaymentId 9375401199, CONFIRMED, леджер Σ=0</li>
+<li><b>Витрина и заказ</b> — работает: каталог, корзина, доставка и самовывоз, промокоды, заявки МСП</li>
+<li><b>Лояльность</b> — работает: PAY-кошелёк, кэшбэк, пул 40/40/20, вывод через СБП</li>
+<li><b>Кабинет МСП</b> — в доработке: каталог, заказы, персонал, multi-point, зоны — волны декабря</li>
+<li><b>Курьер</b> — работает: диспетчер, смены, верификация, точки, баллы и выплаты</li>
+<li><b>Представитель</b> — работает: доход, команда, ранги, подписка, выплаты</li>
+<li><b>Инфраструктура</b> — работает: дев, staging с auto-деплоем, прод — read-only</li>
+</ul>
+</div></section><section class="slide" data-section="6. Что работает и что дальше" data-title="Цифры реальности" data-notes="Цифры — быстро, не задерживаясь. Потом сразу слайд с честной частью." data-toc="item" data-anchor=""><div class="head"><div class="eyebrow">6. Что работает и что дальше</div><h2>Цифры реальности</h2></div><div class="body">
+<div class="grid3">
+<div class="stat"><div class="v">3 450</div><div class="l">коммитов: core 1 509, app 1 193, b2b 454, admin 295</div></div>
+<div class="stat"><div class="v t">240 000</div><div class="l">строк кода: 142 400 PHP в ядре + 97 900 .vue/.ts в клиенте</div></div>
+<div class="stat"><div class="v g">2 182</div><div class="l">зелёных теста в ядре (+10 предсуществующих падений — долг)</div></div>
+</div>
+<div class="grid3" style="margin-top:16px">
+<div class="stat"><div class="v">~270</div><div class="l">закрытых задач в трекерах (core 61, app 100, b2b 30, admin 12)</div></div>
+<div class="stat"><div class="v t">76</div><div class="l">маршрутов в клиенте · 210 .vue + 326 .ts · 196 spec-файлов</div></div>
+<div class="stat"><div class="v g">24 / 1 / 3</div><div class="l">аудит дев-стенда: PASS / DEFECT / DEBT</div></div>
+</div>
+</div></section><section class="slide" data-section="6. Что работает и что дальше" data-title="Честная часть" data-notes="Самый честный слайд. Не извиняться — констатировать. Разница между «сделано» и «план» и есть доверие." data-toc="item" data-anchor=""><div class="head"><div class="eyebrow">6. Что работает и что дальше</div><h2>Честная часть</h2></div><div class="body">
+<ul class="big">
+<li><b>Живой пилот (M1) ещё не проведён.</b> ≥50 ТСП, ≥2 000 клиентов, ≥500 заказов/мес, NPS ≥40 — это план.</li>
+<li><b>Все 7 майлстоунов M1–M7 — «запланировано»:</b> M1 пилот → M2 City Franchise → M3 лояльность → M4 сеть → M5 реклама → M6 зрелость → M7 сеть 30–50 городов.</li>
+<li><b>10 падающих тестов в ядре</b> — известный долг, не регресс. Плюс редактор полигонов и scheduler-шум.</li>
+<li><b>Прод отставал от staging на ~195 коммитов</b> (сентябрь) — из-за блокировки аккаунта GitHub; релиз 26.11 закрыл.</li>
+</ul>
+</div></section><section class="slide" data-section="6. Что работает и что дальше" data-title="Ближайшее: M1 — живой пилот города №1" data-notes="Планы с критериями — это и есть зрелость. Не говорить «мы всё сделаем», говорить «вот критерии приёмки»." data-toc="item" data-anchor=""><div class="head"><div class="eyebrow">6. Что работает и что дальше</div><h2>Ближайшее: M1 — живой пилот города №1</h2></div><div class="body">
+<ul class="big">
+<li><b>Реальные торговые точки, реальные клиенты, реальные чеки.</b> Цель — Q4 2026 / Q1 2027.</li>
+<li><b>Критерии приёмки:</b> ≥50 ТСП, ≥2 000 клиентов, ≥500 заказов/мес, NPS ≥ 40, GMV ≥ 7,2 млн ₽/мес.</li>
+<li><b>Закрыть юридический разрыв:</b> письменное подтверждение Т‑Банка по счёту — до масштабирования пилота.</li>
+<li><b>Закрыть долг и кабинеты МСП:</b> 10 падающих тестов, редактор полигонов, scheduler-шум; прототипы декабря — до прода.</li>
+</ul>
+</div></section><section class="slide vcenter accent" data-section="6. Что работает и что дальше" data-title="Финальная мысль" data-notes="Финал лекции. Последнюю фразу — медленно и в зал, не с экрана." data-toc="item" data-anchor=""><div class="head"><div class="eyebrow">6. Что работает и что дальше</div><h2>Финальная мысль</h2></div><div class="body">
+<div class="quote">«LOVII начинался с простой мысли: у жителя района должно быть <em>одно приложение</em>, а у хозяина пекарни — цифровая инфраструктура, которую он может позволить себе.</div>
+<div class="quote small" style="margin-top:14px">Полгода назад это была идея и папка с документами. Сегодня — ~3 450 коммитов, принятый боевой платёж и расщепление чека, которое сходится до копейки. Дальше — город за городом.</div>
+<div class="quote small" style="margin-top:14px">Но главное, что я понял за этот год: <em>платформа — это не код. Платформа — это то, насколько честно ты объясняешь человеку, зачем она ему</em>».</div>
+</div></section><section class="slide" data-section="Приложение А · цифры одним экраном" data-title="Цифры одним экраном" data-notes="Раздаточный слайд. Можно держать открытым во время Q&amp;A." data-toc="item" data-anchor="app"><div class="head"><div class="eyebrow">Приложение А · цифры одним экраном</div><h2>Цифры одним экраном</h2></div><div class="body">
+<ul class="small tight">
+<li><b>Нагрузка на точку</b> — 0–10% (LOVII) против 20–45% (федеральные агрегаторы)</li>
+<li><b>Сплит чека</b> — 90% точке / ~10% платформе; эквайринг 0,7% СБП, 3,16% карта</li>
+<li><b>Тариф «Лови Старт»</b> — 0 ₽/мес, 0% комиссии (до 30 000 ₽ выручки)</li>
+<li><b>Онбординг точки / города</b> — ~5 минут по QR · ~2 недели на город</li>
+<li><b>Баллы</b> — 1 балл = 1 ₽, не сгорают, вывод через СБП</li>
+<li><b>Домены</b> — Компания 40% / Представитель 40% / Амбассадор 20%</li>
+<li><b>Код</b> — ~3 450 коммитов · ~240 000 строк · 2 182 зелёных теста · ~270 закрытых задач</li>
+<li><b>Целевые метрики</b> — 50+ городов, 7 000+ точек, 3 млн MAU, GMV ≥ 7 млрд ₽/мес</li>
+<li><b>Контакты</b> — app.lovii.ru · lovii.ru · axiiom.ru · hello@lovii.ru · @loviiru</li>
+</ul>
+</div></section><section class="slide" data-section="Приложение Б · для регистрации" data-title="Б.1 Инновационность — 1/2" data-notes="Часть 1 блока Б.1: что именно предложено — юридическая конструкция и лояльность. Полный текст — в файле тезисов." data-toc="item" data-anchor=""><div class="head"><div class="eyebrow">Приложение Б · для регистрации</div><h2>Б.1 Инновационность — 1/2</h2></div><div class="body">
+<div class="card">
+<p class="tiny" style="margin-bottom:10px">Блок Б.1 · 1 271 символ · лимит 1500 · для регистрации</p>
+<p style="font-size:23px;line-height:1.45">Инновационность LOVII — пять решений без аналогов в e-commerce МСП. <b>1)</b> агентская модель (гл. 52 ГК РФ): приём на номинальный счёт (ст. 860.1, 161-ФЗ) и фискализация силами Агента — платформа выходит из-под 103-ФЗ без ККТ и эквайринга на точке. <b>2)</b> кросс-районная лояльность: единые баллы (1 = 1 ₽, не сгорают, вывод через СБП), конвертер между точками, офлайн-оплата по QR.</p>
+</div>
+</div></section><section class="slide" data-section="Приложение Б · для регистрации" data-title="Б.1 Инновационность — 2/2" data-notes="Часть 2 блока Б.1: решения 3–5, исследовательская база и эффект." data-toc="item" data-anchor=""><div class="head"><div class="eyebrow">Приложение Б · для регистрации</div><h2>Б.1 Инновационность — 2/2</h2></div><div class="body">
+<div class="card">
+<p class="tiny" style="margin-bottom:10px">Блок Б.1 · продолжение · для регистрации</p>
+<p style="font-size:23px;line-height:1.45"><b>3)</b> франшиза City Franchise с white-label и гео-изоляцией: каждый город — отдельный экземпляр экосистемы со своим каталогом, аудиторией и командой. <b>4)</b> анти-МЛМ-сплит 40/40/20 (Компания/Представитель/Амбассадор) в 2 уровня без каскада. <b>5)</b> исследовательская база: финмодель v2.3, юр. архитектура (FACT_MAP §12), ROADMAP из 7 майлстоунов, 2 182 теста ядра, дизайн-система как канон. Эффект: нагрузка на точку падает с 20–45% до ~10%.</p>
+</div>
+</div></section><section class="slide" data-section="Приложение Б · для регистрации" data-title="Б.2 Примеры реализации — 1/2" data-notes="Часть 1 блока Б.2: что показать по внедрению." data-toc="item" data-anchor=""><div class="head"><div class="eyebrow">Приложение Б · для регистрации</div><h2>Б.2 Примеры реализации — 1/2</h2></div><div class="body">
+<div class="card">
+<p class="tiny" style="margin-bottom:10px">Блок Б.2 · результаты внедрения · справочно, для регистрации</p>
+<p style="font-size:23px;line-height:1.45">Стенды app/api/b2b/admin в CI/CD с автотестами. Договор с Т‑Банк на «Мультирасчёты» (№МР-08.26/АКС_01), анкета МПС заполнена. Первый боевой платёж 04.10.2026 — PaymentId 9375401199, CONFIRMED, вебхуки 200, леджер Σ=0. Публичный кейс витрины LOVII PIZZA на ядре платформы.</p>
+</div>
+</div></section><section class="slide" data-section="Приложение Б · для регистрации" data-title="Б.2 Примеры реализации — 2/2" data-notes="Если спросят про СМИ — честно: публикаций в СМИ пока нет, все ссылки ведут на собственные ресурсы проекта. Блок стоит дополнить PR-публикациями после запуска M1." data-toc="item" data-anchor=""><div class="head"><div class="eyebrow">Приложение Б · для регистрации</div><h2>Б.2 Примеры реализации — 2/2</h2></div><div class="body">
+<div class="card">
+<p class="tiny" style="margin-bottom:10px">Блок Б.2 · оценки и публикации · справочно, для регистрации</p>
+<p style="font-size:23px;line-height:1.45">Т‑Банк как банковский партнёр — формализованная оценка: подтверждены агентская схема, номинальный счёт и мультисплит. Соответствие 54/103/152/161/115-ФЗ заложено в архитектуру, хранение ПДн в РФ. Внешних наград пока нет — стадия pre-MVP, подача на акселераторы после M1. 5 ссылок: lovii.ru · axiiom.ru/docs/lovii-design-system/ · axiiom.ru/docs/loviipizza-guide/ · axiiom.ru/blog/loyalty-program-roi/ · axiiom.ru (страница LOVII у разработчика).</p>
+</div>
+</div></section><section class="slide" data-section="Приложение Б · для регистрации" data-title="Б.3 Суверенитет — 1/2" data-notes="Часть 1 блока Б.3: три направления замещения." data-toc="item" data-anchor=""><div class="head"><div class="eyebrow">Приложение Б · для регистрации</div><h2>Б.3 Суверенитет — 1/2</h2></div><div class="body">
+<div class="card">
+<p class="tiny" style="margin-bottom:10px">Блок Б.3 · 1 463 символа · лимит 1500 · для регистрации</p>
+<p style="font-size:23px;line-height:1.45">LOVII — российская разработка (ООО «Авангард», СПб; ИНН 7810831408, ОГРН 1117847256746). <b>1)</b> Замена западных SaaS для МСП (Shopify, Square, Toast): витрина + касса + эквайринг + лояльность, онбординг по QR за ~5 минут, без вендорлока. <b>2)</b> Альтернатива иностранным агрегаторам (Delivery Hero / Glovo / Uber Eats): возврат оборота и клиентских данных в район. <b>3)</b> Замена западных SaaS лояльности (Antavo, Smile.io, LoyaltyLion, Yotpo) — своё решение с кросс-районной программой.</p>
+</div>
+</div></section><section class="slide" data-section="Приложение Б · для регистрации" data-title="Б.3 Суверенитет — 2/2" data-notes="Часть 2 блока Б.3: независимость от зарубежных провайдеров, суверенитет стека и эффект. Для государственной аудитории — слайд обязателен." data-toc="item" data-anchor=""><div class="head"><div class="eyebrow">Приложение Б · для регистрации</div><h2>Б.3 Суверенитет — 2/2</h2></div><div class="body">
+<div class="card">
+<p class="tiny" style="margin-bottom:10px">Блок Б.3 · продолжение · для регистрации</p>
+<p style="font-size:23px;line-height:1.45"><b>4)</b> Независимость от зарубежных платёжных провайдеров и ККТ: приём через российского банковского партнёра Т‑Банк («Мультирасчёты»), фискализация через российскую облачную ККТ. <b>Суверенитет:</b> стек — отечественные и открытые компоненты; ПДн в РФ (152-ФЗ); открытый API и white-label-виджет; compliance by design (54-ФЗ, 103-ФЗ, 152-ФЗ, 161-ФЗ, 115-ФЗ). <b>Эффект:</b> в Европе это закрывает связка Shopify + шлюзы, в России — одна платформа с российской юрисдикцией, банком и ККТ.</p>
+</div>
+</div></section><section class="slide" data-section="Приложение Б · для регистрации" data-title="Б.4 Эффект — 1/2" data-notes="Часть 1 блока Б.4: экономика — нагрузка, оборот, чек, онбординг." data-toc="item" data-anchor=""><div class="head"><div class="eyebrow">Приложение Б · для регистрации</div><h2>Б.4 Эффект — 1/2</h2></div><div class="body">
+<div class="card">
+<p class="tiny" style="margin-bottom:10px">Блок Б.4 · 1 132 символа — в пределах 1500 · справочно, для регистрации</p>
+<p style="font-size:23px;line-height:1.4">Экономический эффект: нагрузка на точку падает с 20–45% до ~10%. Возврат оборота и клиентских данных в район. Рост среднего чека за счёт кросс-лояльности. Онбординг за ~5 минут.</p>
+</div>
+</div></section><section class="slide" data-section="Приложение Б · для регистрации" data-title="Б.4 Эффект — 2/2" data-notes="Часть 2 блока Б.4: рабочие места, цифровая грамотность, доступность. Блок целиком — 1 132 символа, в пределах 1500." data-toc="item" data-anchor=""><div class="head"><div class="eyebrow">Приложение Б · для регистрации</div><h2>Б.4 Эффект — 2/2</h2></div><div class="body">
+<div class="card">
+<p class="tiny" style="margin-bottom:10px">Блок Б.4 · продолжение · справочно, для регистрации</p>
+<p style="font-size:23px;line-height:1.4">Социальный эффект: сохранение рабочих мест, рост цифровой грамотности МСП, доступность для людей с инвалидностью (PWA на любых устройствах, офлайн по QR).</p>
+</div>
+</div></section><section class="slide" data-section="Приложение Б · для регистрации" data-title="Б.5 Долгосрочный эффект — 1/2" data-notes="Часть 1 блока Б.5: устойчивость модели и клиентский актив." data-toc="item" data-anchor=""><div class="head"><div class="eyebrow">Приложение Б · для регистрации</div><h2>Б.5 Долгосрочный эффект — 1/2</h2></div><div class="body">
+<div class="card">
+<p class="tiny" style="margin-bottom:10px">Блок Б.5 · 1 324 символа — в пределах 1500 · справочно, для регистрации</p>
+<p style="font-size:23px;line-height:1.4">SaaS-модель с регулярным доходом → устойчивость 7–10+ лет без разовой субсидии; баллы не сгорают → долгосрочный клиентский актив.</p>
+</div>
+</div></section><section class="slide" data-section="Приложение Б · для регистрации" data-title="Б.5 Долгосрочный эффект — 2/2" data-notes="Часть 2 блока Б.5: масштабирование и мультипликативный эффект. Блок целиком — 1 324 символа, в пределах 1500." data-toc="item" data-anchor=""><div class="head"><div class="eyebrow">Приложение Б · для регистрации</div><h2>Б.5 Долгосрочный эффект — 2/2</h2></div><div class="body">
+<div class="card">
+<p class="tiny" style="margin-bottom:10px">Блок Б.5 · продолжение · справочно, для регистрации</p>
+<p style="font-size:23px;line-height:1.4">Масштабирование через гео-изоляцию и white-label. Мультипликативный эффект: смежные отрасли, возврат денег в район, новые рабочие места, цифровая грамотность, снижение оттока населения.</p>
+</div>
+</div></section><section class="slide" data-section="Источники" data-title="Источники раздела «Проблема» · 1/2" data-notes="Держать под рукой, если попросят источник. Полный список — в файле тезисов." data-toc="item" data-anchor="sources"><div class="head"><div class="eyebrow">Источники</div><h2>Источники раздела «Проблема» · 1/2</h2></div><div class="body">
+<ul class="small tight">
+<li>49% заведений — агрегатор; телефон 42% (было 53%); соцсети 14%; своя доставка 29%; N=2300<br><span class="tiny" style="color:var(--dim)">Data Insight × ФРиО, сентябрь 2025 · datainsight.ru/DI_Restaurant_Delivery_2025</span></li>
+<li>Ставки 29,17% / 16,67% без НДС; зоны 3 и 10 км; абонплаты нет<br><span class="tiny" style="color:var(--dim)">Официальный партнёр Яндекс Еды · yandex-eda-partner.ru/komissiya/</span></li>
+<li>63% ищут через геосервисы; 92% пришли в заведение с карты (Ромир, n=1600)<br><span class="tiny" style="color:var(--dim)">ТАСС, 2025 · tass.ru/ekonomika/23935761</span></li>
+<li>51% ищут через поиск, 9% — на сайте организации; 72% в программах лояльности<br><span class="tiny" style="color:var(--dim)">НАФИ, 2024–2025 · nafi.ru</span></li>
+</ul>
+</div></section><section class="slide" data-section="Источники" data-title="Источники раздела «Проблема» · 2/2" data-notes="Если спросят про «42%» — честно: это отраслевая оценка, не официальный тариф." data-toc="item" data-anchor=""><div class="head"><div class="eyebrow">Источники</div><h2>Источники раздела «Проблема» · 2/2</h2></div><div class="body">
+<ul class="small tight">
+<li>Медиана 5 программ лояльности; 68% / 77% / эффект 5–15%<br><span class="tiny" style="color:var(--dim)">Data Insight × Mindbox, 2024 · datainsight.ru/sites/default/files/DI_loyalty_programs_2024.pdf</span></li>
+<li>6,83 млн МСП; 29,3 млн занятых (39%); 21,7% ВВП; оборот &gt;29 трлн ₽<br><span class="tiny" style="color:var(--dim)">МЭР, доклад о состоянии МСП; реестр МСП · mbnso.ru · xn--90aifddrld7a.xn--p1ai</span></li>
+<li>Розница 231,9 трлн ₽; общепит 15,4 трлн ₽; МСП 30,8% и 57,1%<br><span class="tiny" style="color:var(--dim)">Росстат, 2024 · rosstat.gov.ru</span></li>
+<li>Тарифы касс, ФН, ОФД, эквайринга; стоимость приложения и сайта<br><span class="tiny" style="color:var(--dim)">Эвотор · АТОЛ Онлайн · 2can · Точка · отраслевые разборы 2025</span></li>
+</ul>
+<p class="sub" style="margin-top:14px">Оговорка: нагрузка ~42% и юнит-экономика чека — отраслевые оценки, требуют пометки «по отраслевым оценкам». Остальное — первоисточники.</p>
+</div></section><section class="slide" data-section="Приложение В · техническая часть" data-title="Приложение В — техническая часть: кому интересно устройство" data-notes="Указатель. Не читать — просто обозначить, что блок можно пролистать." data-toc="item" data-anchor=""><div class="head"><div class="eyebrow">Приложение В · техническая часть</div><h2>Приложение В — техническая часть: кому интересно устройство</h2></div><div class="body">
+<div class="grid2" style="gap:14px 26px">
+  <div class="card plain"><h4>Что внутри</h4><ul><li>Шесть репозиториев и одна база</li><li>Роли в одной системе · внешние интеграции</li><li>Хронология: 10 вех за полгода</li></ul></div>
+  <div class="card plain"><h4>Процесс</h4><ul><li>Кто и как это делает</li><li>Железные правила и порядок работы</li><li>Грабли, прод и уроки одной строкой</li></ul></div>
+</div>
+<p class="sub" style="margin-top:20px">Блок можно пропустить на лекции: он нужен тем, кому интересно, как это устроено внутри. Все цифры — на 17.12.2026.</p>
+</div></section><section class="slide" data-section="Приложение В · техническая часть" data-title="Шесть репозиториев — одна система" data-notes="Техническая аудитория — ваш основной зал. Дальше два слайда — как это связано." data-toc="item" data-anchor=""><div class="head"><div class="eyebrow">Приложение В · техническая часть</div><h2>Шесть репозиториев — одна система</h2></div><div class="body">
+<ul class="small tight">
+<li><b>lovii-core</b> — ядро API: таблицы, миграции, инфраструктура. Laravel 13 / PHP 8.5, PostgreSQL + PostGIS, Redis, Horizon</li>
+<li><b>lovii-app</b> — мобильный клиент покупателя (PWA). Vue 3 + TypeScript + Vite + Pinia</li>
+<li><b>lovii-b2b</b> — кабинет партнёров и торговых точек. Laravel + Filament v5</li>
+<li><b>lovii-admin</b> — суперадминка оператора. Filament v5 + Shield RBAC</li>
+<li><b>lovii-cabinets</b> — новый контур кабинетов (декабрь)</li>
+<li><b>lovii-design</b> / <b>lovii-demo</b> — дизайн-система «Лови» и демо-витрина. CSS-токены, статика</li>
+</ul>
+</div></section><section class="slide" data-section="Приложение В · техническая часть" data-title="Одна база, разделение по схемам" data-notes="Принцип: одна точка ответственности за деньги. Если расчёт живёт в трёх местах — он разъедется." data-toc="item" data-anchor=""><div class="head"><div class="eyebrow">Приложение В · техническая часть</div><h2>Одна база, разделение по схемам</h2></div><div class="body">
+<div class="flow">
+  <div class="flow-node"><div class="t">lovii-app</div><div class="d">PWA покупателя</div></div>
+  <div class="flow-node"><div class="t">lovii-b2b</div><div class="d">кабинеты точек</div></div>
+  <div class="flow-node"><div class="t">lovii-admin</div><div class="d">суперадминка</div></div>
+  <div class="flow-arrow">→</div>
+  <div class="flow-node brand"><div class="t">lovii-core</div><div class="d">единственная точка бизнес-логики и расчётов</div></div>
+</div>
+<div class="grid3" style="margin-top:18px">
+<div class="card"><h4>PostgreSQL</h4><p>Одна база, схемы <code>lovii_b2b</code>, <code>lovii_admin</code> и др.</p></div>
+<div class="card"><h4>Фронт → только API</h4><p>Логика не дублируется в клиентах — иначе расходится.</p></div>
+<div class="card"><h4>Event-driven</h4><p>Horizon, очереди, вебхуки: расщепление, чеки, пуши.</p></div>
+</div>
+</div></section><section class="slide" data-section="Приложение В · техническая часть" data-title="Роли в одной системе" data-notes="Шесть ролей — это и есть продуктовая глубина. Один человек может быть сразу покупателем, курьером, точкой и представителем (у нас это user 1)." data-toc="item" data-anchor=""><div class="head"><div class="eyebrow">Приложение В · техническая часть</div><h2>Роли в одной системе</h2></div><div class="body">
+<div class="grid3" style="gap:14px">
+<div class="card"><h4>Покупатель</h4><p>Каталог, заказ, оплата, баллы, кэшбэк, чаевые, промокоды</p></div>
+<div class="card"><h4>Торговая точка</h4><p>Каталог, заказы, отчёты, настройки, персонал, зоны и радиусы</p></div>
+<div class="card"><h4>Курьер</h4><p>Смены, верификация комплектом, точки, баллы и выплаты</p></div>
+<div class="card"><h4>Представитель</h4><p>Доход, команда, статусы и ранги, подписка, рефералы</p></div>
+<div class="card"><h4>Амбассадор</h4><p>Обучение и мотивация партнёрской сети</p></div>
+<div class="card"><h4>Оператор</h4><p>Тарифы, роялти, мониторинг, модерация, интеграции</p></div>
+</div>
+<p class="sub" style="margin-top:16px">5 табов: Главная, Поиск, Корзина, Профиль, Настройки. Роль переключается из профиля.</p>
+</div></section><section class="slide" data-section="Приложение В · техническая часть" data-title="Внешние интеграции" data-notes="Подчеркнуть: всё расчётное — российское и банковское. Ничего зарубежного в денежном контуре нет." data-toc="item" data-anchor=""><div class="head"><div class="eyebrow">Приложение В · техническая часть</div><h2>Внешние интеграции</h2></div><div class="body">
+<div class="grid2" style="gap:14px 24px">
+<div class="card"><h4>Т-Банк «Мультирасчёты»</h4><p>Приём платежей и мультисплит. Боевой контур + мок-стенд <code>tbank-mock</code>.</p></div>
+<div class="card"><h4>Облачная ККТ + ОФД</h4><p>Фискализация силами Агента (54-ФЗ): Атол Онлайн, Бизнес.Ру, CloudKassir.</p></div>
+<div class="card"><h4>FCM / WebPush</h4><p>Токены к устройствам, персональные push-темы, адресные уведомления.</p></div>
+<div class="card"><h4>MAX / Telegram / VK</h4><p>OTP-каналы и статусы заказов. Боты — отдельные на каждый стенд.</p></div>
+<div class="card"><h4>Геокодинг</h4><p>Server-side resolve / reverse / suggest, PostGIS для геозон.</p></div>
+<div class="card"><h4>Логистика</h4><p>Яндекс.Go, Чибис, Igoods — партнёры, не свой флот.</p></div>
+</div>
+</div></section><section class="slide" data-section="Приложение В · техническая часть" data-title="От идеи до кода: 10 вех" data-notes="Читать выборочно: 20.06, 08.09, 20.09, 04.10, декабрь. Остальное — общий ритм. Полные 13 вех — в файле тезисов. Детали: юридическая схема (BRD, PRD, 12 доменов) — до июня 2026; причина «Unknown recipient» в OTP-каналах — адресация диалога, а не сеть; разрыв staging↔master закрыт 26–30.09; леджер сошёлся в ноль; инцидент 03.10 восстановлен, урок записан; в декабре — аудит стенда." data-toc="item" data-anchor=""><div class="head"><div class="eyebrow">Приложение В · техническая часть</div><h2>От идеи до кода: 10 вех</h2></div><div class="body">
+<div class="grid2" style="gap:8px 30px">
+<ol class="timeline">
+<li><div class="when">до июня 2026</div><div class="what">Замысел: BRD, PRD, 12 доменов, финмодель</div></li>
+<li><div class="when">20.06.2026</div><div class="what">Миграция <b>lovii-core</b>, CI: GitLab → GitHub Actions</div></li>
+<li><div class="when">05–06.09</div><div class="what">Staging для четырёх проектов, геокодинг в ядре</div></li>
+<li><div class="when">07–08.09</div><div class="what">OTP-каналы MAX, Telegram, VK</div></li>
+<li><div class="when">08.09</div><div class="what"><b>Т-Банк «Мультирасчёты», фаза 1</b> — платёжное ядро</div></li>
+</ol>
+<ol class="timeline">
+<li><div class="when">20.09</div><div class="what">Балловый контур MVP: кэшбэк, ledger, пул <b>40/40/20</b></div></li>
+<li><div class="when">26–30.09</div><div class="what">Волны «Кошелёк PAY» и «Чарджбэк-контур»</div></li>
+<li><div class="when">04.10</div><div class="what"><b>Первый боевой платёж:</b> 50,00 ₽, PaymentId 9375401199, CONFIRMED</div></li>
+<li><div class="when">03.10</div><div class="what">Инцидент: <code>docker compose up</code> порвал сети</div></li>
+<li><div class="when">ноябрь–декабрь</div><div class="what">Курьерская волна, релиз 26.11, мультизоны, кабинеты</div></li>
+</ol>
+</div>
+</div></section><section class="slide" data-section="Приложение В · техническая часть" data-title="Плотность шести месяцев" data-notes="Хронология в четырёх точках. Читается за 20 секунд, задаёт масштаб." data-toc="item" data-anchor=""><div class="head"><div class="eyebrow">Приложение В · техническая часть</div><h2>Плотность шести месяцев</h2></div><div class="body">
+<div class="grid4">
+<div class="stat"><div class="v">06.09</div><div class="l">первый день разработки в каноне</div></div>
+<div class="stat"><div class="v t">09.09</div><div class="l">платёжное ядро в тестовом контуре</div></div>
+<div class="stat"><div class="v g">04.10</div><div class="l">первый боевой платёж принят</div></div>
+<div class="stat"><div class="v">17.12</div><div class="l">последние коммиты в core, app, b2b</div></div>
+</div>
+<div class="quote small" style="margin-top:24px">Это не «сделали MVP и выложили» — это непрерывная линия: инфраструктура → платежи → лояльность → курьеры → кабинеты → зоны.</div>
+</div></section><section class="slide" data-section="Приложение В · техническая часть" data-title="Кто и как это делает" data-notes="Для школьников и разработчиков это самая интересная часть. Для инвесторов — сигнал зрелости процесса." data-toc="item" data-anchor=""><div class="head"><div class="eyebrow">Приложение В · техническая часть</div><h2>Кто и как это делает</h2></div><div class="body">
+<ul class="big tight">
+<li><b>Код пишут ИИ-агенты, решения принимает человек.</b> Координатор — декомпозиция и ревью, исполнители — код, ревьюер — не-автор.</li>
+<li><b>Бриф сабу — карточка из 5 пунктов:</b> роль и запреты, skills с file:line, контекст, цели, верификация.</li>
+<li><b>Конвейер не сжимается:</b> аудит → ресерч → слово владельца → SPEC → исполнитель → гейт до пуша → ревью не-автором → приёмка.</li>
+<li><b>Стоп-слово владельца</b> («не трогай») — полная заморозка. Зелёный CI ≠ принято: приёмку делает человек.</li>
+</ul>
+</div></section><section class="slide" data-section="Приложение В · техническая часть" data-title="Железные правила сессии" data-notes="Ключевая мысль: дисциплина, а не скорость. Проговорить вслух." data-toc="item" data-anchor=""><div class="head"><div class="eyebrow">Приложение В · техническая часть</div><h2>Железные правила сессии</h2></div><div class="body">
+<div class="grid2" style="gap:12px 24px">
+<ul class="small">
+<li>Координатор не кодит и не пушит — всё исполнение сабами.</li>
+<li>Бриф сабу = полная карточка, иначе красные прогоны CI.</li>
+<li>Тексты интерфейса — дословно слова владельца; непокрытые кейсы сдаются списком «нужны слова».</li>
+</ul>
+<ul class="small">
+<li>Все dev/work-ветки удаляются после мержа.</li>
+<li>Агентам запрещено писать в живую БД: фикстуры — через API, artisan, домен.</li>
+<li>Статус CI — только по явному запросу конкретного run. «Идёт» ≠ «зелёный».</li>
+</ul>
+</div>
+<div class="quote small" style="margin-top:20px">Самое ценное, что дала разработка с агентами, — не скорость, а <em>дисциплина</em>. Код пишет машина, а решения принимает человек.</div>
+</div></section><section class="slide" data-section="Приложение В · техническая часть" data-title="Порядок работы не сжимается" data-notes="Показать, что это конвейер, а не хаотичная работа." data-toc="item" data-anchor=""><div class="head"><div class="eyebrow">Приложение В · техническая часть</div><h2>Порядок работы не сжимается</h2></div><div class="body">
+<div class="flow">
+  <div class="flow-node"><div class="t">Аудит</div><div class="d">что сейчас</div></div>
+  <div class="flow-arrow">→</div>
+  <div class="flow-node"><div class="t">Ресерч / коллегия</div><div class="d">M и L-задачи</div></div>
+  <div class="flow-arrow">→</div>
+  <div class="flow-node"><div class="t">Слово владельца</div><div class="d">развилка</div></div>
+  <div class="flow-arrow">→</div>
+  <div class="flow-node"><div class="t">SPEC</div><div class="d">техническое решение</div></div>
+</div>
+<div class="flow" style="margin-top:14px">
+  <div class="flow-node"><div class="t">Исполнитель-саб</div><div class="d">код</div></div>
+  <div class="flow-arrow">→</div>
+  <div class="flow-node brand"><div class="t">Полный гейт</div><div class="d">до пуша</div></div>
+  <div class="flow-arrow">→</div>
+  <div class="flow-node"><div class="t">Ревью не-автором</div><div class="d">свежий взгляд</div></div>
+  <div class="flow-arrow">→</div>
+  <div class="flow-node tiffany"><div class="t">Приёмка владельца</div><div class="d">решение человека</div></div>
+</div>
+<p class="sub" style="margin-top:20px">«Очевидный однострочный фикс» идёт ровно тем же путём.</p>
+</div></section><section class="slide" data-section="Приложение В · техническая часть" data-title="Что ломалось — и что из этого вынесли" data-notes="Первые четыре грабли. Не задерживаться — по одной истории на слайд." data-toc="item" data-anchor=""><div class="head"><div class="eyebrow">Приложение В · техническая часть</div><h2>Что ломалось — и что из этого вынесли</h2></div><div class="body">
+<ul class="big tight">
+<li><b>GitHub-аккаунт заблокирован (сентябрь).</b> Прод отстал на ~195 коммитов. <b>Урок:</b> дублируй инфраструктуру заранее.</li>
+<li><b>CI-биллинг.</b> Checks падали за 6 секунд: past-due invoice, лимит $0. <b>Урок:</b> сначала читай лог целиком.</li>
+<li><b>Молчаливый сбой деплоя.</b> apply-test-fixes*.sh падали молча. <b>Урок:</b> молчаливый сбой хуже падения.</li>
+<li><b>Чужая распаковка на стенде.</b> tar старой ветки затирал D3-файлы. <b>Урок:</b> перед мержем — git status и ветка.</li>
+</ul>
+</div></section><section class="slide" data-section="Приложение В · техническая часть" data-title="Прод и слияния" data-notes="Прод-инцидент — для технической аудитории самый ценный пункт. Про маркеры слияния — стоит сказать, это в крови команды." data-toc="item" data-anchor=""><div class="head"><div class="eyebrow">Приложение В · техническая часть</div><h2>Прод и слияния</h2></div><div class="body">
+<ul class="big tight">
+<li><b><code>docker compose up</code> с дефолтным файлом</b> порвал сети redis/meili на проде (03.10). Данные уцелели. <b>Урок:</b> на прод — только прод-файл.</li>
+<li><b>Три разрыва в цепочке верификационного платежа МСП</b> — нашлись сквозным прогоном, а не чтением кода.</li>
+<li><b>Осиротевший <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code></b> при слиянии убивал целое CSS-правило. <b>Урок:</b> проверять все три маркера.</li>
+<li><b>10 незакоммиченных файлов на деве</b>, которых не делал автор задачи, — разобран в core#55.</li>
+</ul>
+</div></section><section class="slide" data-section="Приложение В · техническая часть" data-title="Уроки одной строкой" data-notes="Можно этот слайд использовать как раздаточный материал — по одному тезису на карточку." data-toc="item" data-anchor=""><div class="head"><div class="eyebrow">Приложение В · техническая часть</div><h2>Уроки одной строкой</h2></div><div class="body">
+<div class="grid2" style="gap:12px 24px">
+<div class="card"><h4>Инфраструктура</h4><p>Дублируй зависимости заранее.</p></div>
+<div class="card"><h4>Диагностика</h4><p>Сначала читай лог целиком.</p></div>
+<div class="card"><h4>Молчание</h4><p>Молчаливый сбой хуже падения.</p></div>
+<div class="card"><h4>Деплой</h4><p>На прод — только прод-файл.</p></div>
+<div class="card"><h4>Слияния</h4><p>Проверяй все три маркера.</p></div>
+<div class="card"><h4>Люди</h4><p>Перед мержем — git status и ветка.</p></div>
+</div>
+</div></section><section class="slide" data-section="Приложение В · техническая часть" data-title="Почему так вышло" data-notes="Финальный аккорд блока. Связка: грабли → регламент → канон." data-toc="item" data-anchor=""><div class="head"><div class="eyebrow">Приложение В · техническая часть</div><h2>Почему так вышло</h2></div><div class="body">
+<div class="quote small">«Это был год, в котором продукт-менеджмент, юрист, DevOps и разработка жили в одном человеке. Все эти грабли — не баги в коде, а следы решений, которые пришлось принимать быстро».</div>
+<ul class="small" style="margin-top:20px">
+<li>Каждый инцидент закрывался регламентом: что делать в следующий раз, чтобы не повториться.</li>
+<li>Канон — не дубль кода, а способ не тратить время на одни и те же грабли дважды.</li>
+<li>Правила записаны, а не удерживаются в голове: их можно передать следующему исполнителю.</li>
+</ul>
+</div></section><section class="slide vcenter" data-section="Q&amp;A" data-title="Вопрос: «Это же обычный маркетплейс, зачем?»" data-notes="Отвечать спокойно, без эмоций. Разница — в юридике и в цене. Слайд-таблица: слева «как у всех», справа «как у нас»." data-toc="item" data-anchor=""><div class="head"><div class="eyebrow">Q&amp;A</div><h2>Вопрос: «Это же обычный маркетплейс, <span class="accent">зачем?</span>»</h2></div><div class="body">
+<p class="lead" style="margin-bottom:20px">Нет. Это два разных устройства экономики.</p>
+<div class="compare">
+  <div class="card plain">
+    <h4>Маркетплейс</h4>
+    <ul>
+      <li>Площадка <b>владеет деньгами и товаром</b></li>
+      <li>Зарабатывает <b>на марже</b> с оборота</li>
+      <li>Становятся <b>платёжным агентом</b> по 103-ФЗ</li>
+      <li>Хранят чужие деньги, отвечают за ПОД/ФТ</li>
+    </ul>
+  </div>
+  <div class="card brandcard">
+    <h4>LOVII</h4>
+    <ul>
+      <li><b>Лицензионное ПО</b> и агент по главе 52 ГК РФ</li>
+      <li><b>Не владеет</b> товаром</li>
+      <li><b>Не хранит</b> деньги клиентов</li>
+      <li><b>Расщепляем чек</b> по договорённости</li>
+    </ul>
+  </div>
+</div>
+<p class="sub" style="margin-top:22px">Разница — в <span class="accent">10% против 20–45%</span> и в юридической чистоте.</p>
+</div></section><section class="slide vcenter" data-section="Q&amp;A" data-title="Вопрос: «Сколько уже заработано?»" data-notes="Самая частая провокация. Отвечать честно — это и есть доверие." data-toc="item" data-anchor=""><div class="head"><div class="eyebrow">Q&amp;A</div><h2>Вопрос: «Сколько уже заработано?»</h2></div><div class="body">
+<div class="quote small">Честно: платёжный контур принял первый боевой платёж 4 октября 2026, но полноценный пилот с реальными точками и клиентами (M1) ещё не проведён — он и есть главный незакрытый вопрос.</div>
+<p class="sub" style="margin-top:18px">Поэтому я не называю вам красивых цифр выручки. Называю то, что есть: работающий контур, 2 182 зелёных теста, аудит стенда с одним дефектом.</p>
+</div></section><section class="slide vcenter" data-section="Q&amp;A" data-title="Вопрос: «Почему агентская схема, а не 103-ФЗ?»" data-notes="Если спросят про санкционный риск — не пугаться, а перевести в плоскость дизайна системы." data-toc="item" data-anchor=""><div class="head"><div class="eyebrow">Q&amp;A</div><h2>Вопрос: «Почему агентская схема, а не 103-ФЗ?»</h2></div><div class="body">
+<div class="quote small">103-ФЗ означает: платформа хранит чужие деньги, отвечает за ПОД/ФТ, попадает под ужесточение и валютные санкционные риски.</div>
+<ul class="small" style="margin-top:18px">
+<li>Агентская схема выносит эту функцию на банка: деньги приходят на номинальный счёт, расщепляет Т‑Банк.</li>
+<li>Налог платформы — только с вознаграждения, а не с оборота.</li>
+<li>Чистая модель = меньше регуляторного риска на длинной дистанции.</li>
+</ul>
+</div></section><section class="slide vcenter" data-section="Q&amp;A" data-title="Вопрос: «Кто делал это — команда или нейросеть?»" data-notes="Отвечать прямо. Не прятаться за «команду» и не продавать агентов как магию." data-toc="item" data-anchor=""><div class="head"><div class="eyebrow">Q&amp;A</div><h2>Вопрос: «Кто делал это — команда или нейросеть?»</h2></div><div class="body">
+<div class="quote small">Код писали ИИ-агенты, решения принимал я. Это честный ответ и, на мой взгляд, интересный кейс: за полгода — ~3 450 коммитов, принятый боевой платёж, закрытый долг по чарджбэкам.</div>
+<p class="sub" style="margin-top:18px">Но решающие решения — юридическая модель, тарифы, сплит, отказ от супераппа — сделаны человеком. Без них ничего бы не было.</p>
+</div></section><section class="slide accent" data-section="Финал" data-title="Спасибо" data-notes="Оставить на экране во время Q&amp;A." data-toc="item" data-anchor=""><div class="body">
+<h1>Спасибо</h1>
+<p class="lead" style="margin-top:18px">LOVII — инфраструктура, которая делает так, что районному бизнесу не нужен федеральный агрегатор.</p>
+<div class="title-meta">
+  <div>Сайт<b>lovii.ru · app.lovii.ru</b></div>
+  <div>Почта<b>hello@lovii.ru</b></div>
+  <div>Каналы<b>@loviiru · vk.ru/loviiru</b></div>
+  <div>Вопросы<b>← → листать · O — оглавление · N — заметки · P — PDF</b></div>
+</div>
+</div></section>
+</div></div>
 
+<div id="progress"></div>
+<div id="hud">
+  <span class="brandmark"><span class="hud-logo lg-light"><svg  xmlns="http://www.w3.org/2000/svg" viewBox="700 0 1580 512">
+                    <defs>
+                        <style>
+                            .lgl-1 { fill: #ffffff; }
+                            .lgl-1, .lgl-2, .lgl-3, .lgl-4, .lgl-5, .lgl-6 { stroke-width: 0px; }
+                            .lgl-7, .lgl-8 { fill: none; stroke: #2b2b2b; stroke-miterlimit: 10; }
+                            .lgl-3 { fill: #7e90c2; }
+                            .lgl-4 { fill: #2b2b2b; }
+                            .lgl-5 { fill: #ffffff; }
+                            .lgl-6 { fill: #f64a8a; fill-rule: evenodd; }
+                            .lgl-8 { stroke-width: 15px; }
+                        </style>
+                    </defs>
+                    <path class="lgl-1" d="m3.16,54.61C3.16,24.45,27.61,0,57.77,0h402.77c30.16,0,54.61,24.45,54.61,54.61v402.77c0,30.16-24.45,54.61-54.61,54.61H57.77c-30.16,0-54.61-24.45-54.61-54.61V54.61Z" fill="#ffffff" style="fill: rgb(255, 255, 255);"/>
+                    <g>
+                        <g>
+                            <path class="lgl-4" d="m375.24,125.78c1.08.83,9.61,8.02,3.7,11.14-3.09,1.63-8.52,2.25-10.57,2.74-4.33,1.05-10.18,2.83-12.59,5.81,1.74-14.57-3.36-26.52-3.36-26.52,5.51-.71,15.28.85,22.82,6.83Z" fill="#2b2b2b" style="fill: rgb(43, 43, 43);"/>
+                            <path class="lgl-3" d="m299.19,71.8c72.36,0,51.53,71.8,53.66,233.56-3.58,73.96-63.53,100.5-101.42,103.02-41.11,1.51-73.38-17.24-73.38-17.24h-73.02c-4.02,0-5.92-4.94-2.94-7.64,6.51-5.88,16.1-14.35,27.19-24.07l86.54,1.01c20,0,35.04-4.17,46.24-10.7,45.71-7.94,60.95-26.89,63.01-67.19-.68-60.12-76.3-52.71-76.3-52.71.3-7.06.18-15.73,0-25.33-.2-10.53-.47-22.2-.32-34.11.58-46.87,7.61-97.58,50.74-98.6Zm8.58,53.76c0-2.94-2.38-5.33-5.33-5.33s-5.33,2.39-5.33,5.33,2.39,5.33,5.33,5.33,5.33-2.39,5.33-5.33Z" fill="#7e90c2" style="fill: rgb(126, 144, 194);"/>
+                            <path class="lgl-5" d="m325.07,282.55c-2.06,40.3-17.3,59.25-63.01,67.19,33.83-19.73,32.61-61.05,26.95-74.53-7.54-17.94-38.21-22.55-54.4-6.98-1.32,1.11-7.65,6.54-16.95,14.55l-.1-.12v-78.15h31.21c.18,9.6.3,18.27,0,25.33,0,0,75.62-7.41,76.3,52.71Z" fill="#ffffff" style="fill: rgb(255, 255, 255);"/>
+                            <path class="lgl-4" d="m279.05,439.83s33.07-3.79,28.98,10.9c-4.09,14.7-27.95,7.19-45.68,9.01-17.73,1.83-39.11,1.97-39.05-10.83.07-12.81,37.49-8.9,37.49-8.9l-3.4-30.74,23.38-.8-1.72,31.36Z" fill="#2b2b2b" style="fill: rgb(43, 43, 43);"/>
+                            <path class="lgl-3" d="m289.01,275.21c5.66,13.48,6.88,54.8-26.95,74.53-11.2,6.53-26.24,10.7-46.24,10.7l-86.54-1.01c12.88-11.29,27.8-24.27,42.29-36.83,17.4-15.08,34.18-29.57,46.09-39.82,9.3-8.01,15.63-13.44,16.95-14.55,16.19-15.57,46.86-10.96,54.4,6.98Z" fill="#7e90c2" style="fill: rgb(126, 144, 194);"/>
+                            <path class="lgl-5" d="m248.77,204.51h-31.21v38.71h-112.78c-2.74-58.97,17.48-68.53,26.09-70.09,16.77-3.03,80.29-2.73,117.58-2.73-.15,11.91.12,23.58.32,34.11Z" fill="#ffffff" style="fill: rgb(255, 255, 255);"/>
+                            <path class="lgl-5" d="m217.56,282.66l.1.12c-11.91,10.25-28.69,24.74-46.09,39.82,0,0-13.06-.09-40.96-.09-18.51,0-16.37-49.44-16.34-79.29h103.29v39.44Z" fill="#ffffff" style="fill: rgb(255, 255, 255);"/>
+                        </g>
+                        <g>
+                            <path class="lgl-8" d="m129.27,359.43h.01l86.54,1.01c20,0,35.04-4.17,46.24-10.7,33.83-19.73,32.61-61.05,26.95-74.53-7.54-17.94-38.21-22.55-54.4-6.98-1.32,1.11-7.65,6.54-16.95,14.55-11.91,10.25-28.69,24.74-46.09,39.82-14.49,12.56-29.41,25.54-42.29,36.83-11.09,9.72-20.68,18.19-27.19,24.07-2.98,2.7-1.08,7.64,2.94,7.64h73.02s32.27,18.75,73.38,17.24c37.89-2.52,97.84-29.06,101.42-103.02-2.13-161.76,18.7-233.56-53.66-233.56-43.13,1.02-50.16,51.73-50.74,98.6-.15,11.91.12,23.58.32,34.11.18,9.6.3,18.27,0,25.33,0,0,75.62-7.41,76.3,52.71-2.06,40.3-17.3,59.25-63.01,67.19" stroke="#2b2b2b" style="stroke: rgb(43, 43, 43);"/>
+                            <circle class="lgl-8" cx="302.44" cy="125.56" r="5.33" stroke="#2b2b2b" style="stroke: rgb(43, 43, 43);"/>
+                            <path class="lgl-7" d="m352.42,118.95c5.51-.71,15.28.85,22.82,6.83,1.08.83,9.61,8.02,3.7,11.14-3.09,1.63-8.52,2.25-10.57,2.74-4.33,1.05-10.18,2.83-12.59,5.81,1.74-14.57-3.36-26.52-3.36-26.52Z" stroke="#2b2b2b" style="stroke: rgb(43, 43, 43);"/>
+                            <path class="lgl-8" d="m248.45,170.4c-37.29,0-100.81-.3-117.58,2.73-8.61,1.56-28.83,11.12-26.09,70.09h112.69" stroke="#2b2b2b" style="stroke: rgb(43, 43, 43);"/>
+                            <polyline class="lgl-8" points="248.77 204.51 217.56 204.51 217.56 243.22 217.56 282.66" stroke="#2b2b2b" style="stroke: rgb(43, 43, 43);"/>
+                            <path class="lgl-8" d="m114.27,243.22c-.03,29.85-2.17,79.29,16.34,79.29,27.9,0,40.96.09,40.96.09" stroke="#2b2b2b" style="stroke: rgb(43, 43, 43);"/>
+                        </g>
+                    </g>
+                    <g>
+                        <path class="lgl-2" d="m993.44,433.89h-119c-3.5-13-9.84-31.12-19-54.38-9.17-23.25-19.09-47.12-29.75-71.62-10.67-24.5-19.84-45.41-27.5-62.75l-11.75-26-11.75,26c-7.84,17.17-17,38-27.5,62.5s-20.34,48.34-29.5,71.5c-9.17,23.17-15.5,41.42-19,54.75h-119.5l153.5-350.75,105.75-3.5,155,354.25Z" fill="#2b2b2b" style="fill: rgb(43, 43, 43);"/>
+                        <path class="lgl-2" d="m1527.93,432.64c-19-.33-38-.5-57-.5-14.34,0-28.59.09-42.75.25V82.64h207c22.5,0,41.83,4.29,58,12.88,16.16,8.59,28.83,19.62,38,33.12,9.16,13.5,14.21,24.88,15.12,34.12.91,9.25,1.38,15.38,1.38,18.38,0,12.34-2.75,24.25-8.25,35.75-6.67,14.5-17.84,26.84-33.5,37,24.66,13.5,38.83,27.92,42.5,43.25,3.66,15.34,5.5,26.5,5.5,33.5,0,17-5,34.09-15,51.25-8.34,13.34-19.25,23.67-32.75,31-13.5,7.34-28,12.46-43.5,15.38-15.5,2.92-30.63,4.42-45.38,4.5-14.75.09-29.54.12-44.38.12l-45-.25Zm104.62-216.25c4.75-5.16,7.12-11.16,7.12-18s-2.38-12.58-7.12-17.75c-4.75-5.16-11.88-7.75-21.38-7.75h-80.25v51.25h80.25c9.5,0,16.62-2.58,21.38-7.75Zm-.12,118.75c4.83-5,7.25-9.16,7.25-12.5v-5.25c0-6-2.29-11.46-6.88-16.38-4.59-4.91-11.79-7.38-21.62-7.38h-80.25v49h80.25c9.33,0,16.41-2.5,21.25-7.5Z" fill="#2b2b2b" style="fill: rgb(43, 43, 43);"/>
+                        <path class="lgl-2" d="m2150.93,433.39h-112l6.25-181.75-179.25,181.75h-76.5V83.14l105.75-4.5v173.5l150-169h105.75v350.25Z" fill="#2b2b2b" style="fill: rgb(43, 43, 43);"/>
+                        <path class="lgl-2" d="m1358.56,165.89c-16.42-26.83-38.42-48.21-66-64.12-27.59-15.91-58.21-23.88-91.87-23.88s-64.09,7.96-91.75,23.88c-27.67,15.92-49.71,37.29-66.12,64.12-16.42,26.84-24.62,56.59-24.62,89.25s8.21,62.42,24.62,89.25c16.41,26.84,38.46,48.25,66.12,64.25,27.66,16,58.25,24,91.75,24s64.29-8,91.87-24c27.58-16,49.58-37.41,66-64.25,16.41-26.83,24.62-56.58,24.62-89.25s-8.21-62.41-24.62-89.25Zm-66.74,105.74l-90.54,90.54c-55.58-51-80.14-76.32-98.88-99.22-15.12-22.49-12.74-53.24,7.15-73.12,22.59-22.59,59.21-22.59,81.8,0l9.34,9.34,9.34-9.34c22.59-22.59,59.21-22.59,81.8,0,22.59,22.59,22.59,59.21,0,81.8Z" fill="#2b2b2b" style="fill: rgb(43, 43, 43);"/>
+                    </g>
+                    <g>
+                        <path class="lgl-4" d="m204.41,218.06c-4.05-6.63-9.49-11.91-16.3-15.84-6.81-3.93-14.38-5.9-22.69-5.9s-15.83,1.97-22.66,5.9c-6.83,3.93-12.28,9.21-16.33,15.84-4.05,6.63-6.08,13.97-6.08,22.04s2.03,15.42,6.08,22.04c4.05,6.63,9.5,11.92,16.33,15.87,6.83,3.95,14.39,5.93,22.66,5.93s15.88-1.98,22.69-5.93c6.81-3.95,12.25-9.24,16.3-15.87,4.05-6.63,6.08-13.97,6.08-22.04s-2.03-15.41-6.08-22.04Z" fill="#2b2b2b" style="fill: rgb(43, 43, 43);"/>
+                        <path class="lgl-6" d="m187.92,223.98c-5.58-5.58-14.62-5.58-20.2,0l-2.31,2.31-2.31-2.31c-5.58-5.58-14.62-5.58-20.2,0-4.91,4.91-5.5,12.5-1.76,18.06,4.63,5.66,10.69,11.91,24.42,24.5l22.36-22.36c5.58-5.58,5.58-14.62,0-20.2Z" fill="#f64a8a" style="fill: rgb(246, 74, 138);"/>
+                    </g>
+                </svg></span><span class="hud-logo lg-dark"><svg  xmlns="http://www.w3.org/2000/svg" viewBox="700 0 1580 512">
+                    <defs>
+                        <style>
+                            .lgd-1 { fill: #ffffff; }
+                            .lgd-1, .lgd-2, .lgd-3, .lgd-4, .lgd-5, .lgd-6 { stroke-width: 0px; }
+                            .lgd-7, .lgd-8 { fill: none; stroke: #2b2b2b; stroke-miterlimit: 10; }
+                            .lgd-3 { fill: #7e90c2; }
+                            .lgd-4 { fill: #2b2b2b; }
+                            .lgd-5 { fill: #ffffff; }
+                            .lgd-6 { fill: #f64a8a; fill-rule: evenodd; }
+                            .lgd-8 { stroke-width: 15px; }
+                        </style>
+                    </defs>
+                    <path class="lgd-1" d="m3.16,54.61C3.16,24.45,27.61,0,57.77,0h402.77c30.16,0,54.61,24.45,54.61,54.61v402.77c0,30.16-24.45,54.61-54.61,54.61H57.77c-30.16,0-54.61-24.45-54.61-54.61V54.61Z" fill="#ffffff" style="fill: rgb(255, 255, 255);"/>
+                    <g>
+                        <g>
+                            <path class="lgd-4" d="m375.24,125.78c1.08.83,9.61,8.02,3.7,11.14-3.09,1.63-8.52,2.25-10.57,2.74-4.33,1.05-10.18,2.83-12.59,5.81,1.74-14.57-3.36-26.52-3.36-26.52,5.51-.71,15.28.85,22.82,6.83Z" fill="#2b2b2b" style="fill: rgb(43, 43, 43);"/>
+                            <path class="lgd-3" d="m299.19,71.8c72.36,0,51.53,71.8,53.66,233.56-3.58,73.96-63.53,100.5-101.42,103.02-41.11,1.51-73.38-17.24-73.38-17.24h-73.02c-4.02,0-5.92-4.94-2.94-7.64,6.51-5.88,16.1-14.35,27.19-24.07l86.54,1.01c20,0,35.04-4.17,46.24-10.7,45.71-7.94,60.95-26.89,63.01-67.19-.68-60.12-76.3-52.71-76.3-52.71.3-7.06.18-15.73,0-25.33-.2-10.53-.47-22.2-.32-34.11.58-46.87,7.61-97.58,50.74-98.6Zm8.58,53.76c0-2.94-2.38-5.33-5.33-5.33s-5.33,2.39-5.33,5.33,2.39,5.33,5.33,5.33,5.33-2.39,5.33-5.33Z" fill="#7e90c2" style="fill: rgb(126, 144, 194);"/>
+                            <path class="lgd-5" d="m325.07,282.55c-2.06,40.3-17.3,59.25-63.01,67.19,33.83-19.73,32.61-61.05,26.95-74.53-7.54-17.94-38.21-22.55-54.4-6.98-1.32,1.11-7.65,6.54-16.95,14.55l-.1-.12v-78.15h31.21c.18,9.6.3,18.27,0,25.33,0,0,75.62-7.41,76.3,52.71Z" fill="#ffffff" style="fill: rgb(255, 255, 255);"/>
+                            <path class="lgd-4" d="m279.05,439.83s33.07-3.79,28.98,10.9c-4.09,14.7-27.95,7.19-45.68,9.01-17.73,1.83-39.11,1.97-39.05-10.83.07-12.81,37.49-8.9,37.49-8.9l-3.4-30.74,23.38-.8-1.72,31.36Z" fill="#2b2b2b" style="fill: rgb(43, 43, 43);"/>
+                            <path class="lgd-3" d="m289.01,275.21c5.66,13.48,6.88,54.8-26.95,74.53-11.2,6.53-26.24,10.7-46.24,10.7l-86.54-1.01c12.88-11.29,27.8-24.27,42.29-36.83,17.4-15.08,34.18-29.57,46.09-39.82,9.3-8.01,15.63-13.44,16.95-14.55,16.19-15.57,46.86-10.96,54.4,6.98Z" fill="#7e90c2" style="fill: rgb(126, 144, 194);"/>
+                            <path class="lgd-5" d="m248.77,204.51h-31.21v38.71h-112.78c-2.74-58.97,17.48-68.53,26.09-70.09,16.77-3.03,80.29-2.73,117.58-2.73-.15,11.91.12,23.58.32,34.11Z" fill="#ffffff" style="fill: rgb(255, 255, 255);"/>
+                            <path class="lgd-5" d="m217.56,282.66l.1.12c-11.91,10.25-28.69,24.74-46.09,39.82,0,0-13.06-.09-40.96-.09-18.51,0-16.37-49.44-16.34-79.29h103.29v39.44Z" fill="#ffffff" style="fill: rgb(255, 255, 255);"/>
+                        </g>
+                        <g>
+                            <path class="lgd-8" d="m129.27,359.43h.01l86.54,1.01c20,0,35.04-4.17,46.24-10.7,33.83-19.73,32.61-61.05,26.95-74.53-7.54-17.94-38.21-22.55-54.4-6.98-1.32,1.11-7.65,6.54-16.95,14.55-11.91,10.25-28.69,24.74-46.09,39.82-14.49,12.56-29.41,25.54-42.29,36.83-11.09,9.72-20.68,18.19-27.19,24.07-2.98,2.7-1.08,7.64,2.94,7.64h73.02s32.27,18.75,73.38,17.24c37.89-2.52,97.84-29.06,101.42-103.02-2.13-161.76,18.7-233.56-53.66-233.56-43.13,1.02-50.16,51.73-50.74,98.6-.15,11.91.12,23.58.32,34.11.18,9.6.3,18.27,0,25.33,0,0,75.62-7.41,76.3,52.71-2.06,40.3-17.3,59.25-63.01,67.19" stroke="#2b2b2b" style="stroke: rgb(43, 43, 43);"/>
+                            <circle class="lgd-8" cx="302.44" cy="125.56" r="5.33" stroke="#2b2b2b" style="stroke: rgb(43, 43, 43);"/>
+                            <path class="lgd-7" d="m352.42,118.95c5.51-.71,15.28.85,22.82,6.83,1.08.83,9.61,8.02,3.7,11.14-3.09,1.63-8.52,2.25-10.57,2.74-4.33,1.05-10.18,2.83-12.59,5.81,1.74-14.57-3.36-26.52-3.36-26.52Z" stroke="#2b2b2b" style="stroke: rgb(43, 43, 43);"/>
+                            <path class="lgd-8" d="m248.45,170.4c-37.29,0-100.81-.3-117.58,2.73-8.61,1.56-28.83,11.12-26.09,70.09h112.69" stroke="#2b2b2b" style="stroke: rgb(43, 43, 43);"/>
+                            <polyline class="lgd-8" points="248.77 204.51 217.56 204.51 217.56 243.22 217.56 282.66" stroke="#2b2b2b" style="stroke: rgb(43, 43, 43);"/>
+                            <path class="lgd-8" d="m114.27,243.22c-.03,29.85-2.17,79.29,16.34,79.29,27.9,0,40.96.09,40.96.09" stroke="#2b2b2b" style="stroke: rgb(43, 43, 43);"/>
+                        </g>
+                    </g>
+                    <g>
+                        <path class="lgd-2" d="m993.44,433.89h-119c-3.5-13-9.84-31.12-19-54.38-9.17-23.25-19.09-47.12-29.75-71.62-10.67-24.5-19.84-45.41-27.5-62.75l-11.75-26-11.75,26c-7.84,17.17-17,38-27.5,62.5s-20.34,48.34-29.5,71.5c-9.17,23.17-15.5,41.42-19,54.75h-119.5l153.5-350.75,105.75-3.5,155,354.25Z" fill="#ffffff" style="fill: rgb(255, 255, 255);"/>
+                        <path class="lgd-2" d="m1527.93,432.64c-19-.33-38-.5-57-.5-14.34,0-28.59.09-42.75.25V82.64h207c22.5,0,41.83,4.29,58,12.88,16.16,8.59,28.83,19.62,38,33.12,9.16,13.5,14.21,24.88,15.12,34.12.91,9.25,1.38,15.38,1.38,18.38,0,12.34-2.75,24.25-8.25,35.75-6.67,14.5-17.84,26.84-33.5,37,24.66,13.5,38.83,27.92,42.5,43.25,3.66,15.34,5.5,26.5,5.5,33.5,0,17-5,34.09-15,51.25-8.34,13.34-19.25,23.67-32.75,31-13.5,7.34-28,12.46-43.5,15.38-15.5,2.92-30.63,4.42-45.38,4.5-14.75.09-29.54.12-44.38.12l-45-.25Zm104.62-216.25c4.75-5.16,7.12-11.16,7.12-18s-2.38-12.58-7.12-17.75c-4.75-5.16-11.88-7.75-21.38-7.75h-80.25v51.25h80.25c9.5,0,16.62-2.58,21.38-7.75Zm-.12,118.75c4.83-5,7.25-9.16,7.25-12.5v-5.25c0-6-2.29-11.46-6.88-16.38-4.59-4.91-11.79-7.38-21.62-7.38h-80.25v49h80.25c9.33,0,16.41-2.5,21.25-7.5Z" fill="#ffffff" style="fill: rgb(255, 255, 255);"/>
+                        <path class="lgd-2" d="m2150.93,433.39h-112l6.25-181.75-179.25,181.75h-76.5V83.14l105.75-4.5v173.5l150-169h105.75v350.25Z" fill="#ffffff" style="fill: rgb(255, 255, 255);"/>
+                        <path class="lgd-2" d="m1358.56,165.89c-16.42-26.83-38.42-48.21-66-64.12-27.59-15.91-58.21-23.88-91.87-23.88s-64.09,7.96-91.75,23.88c-27.67,15.92-49.71,37.29-66.12,64.12-16.42,26.84-24.62,56.59-24.62,89.25s8.21,62.42,24.62,89.25c16.41,26.84,38.46,48.25,66.12,64.25,27.66,16,58.25,24,91.75,24s64.29-8,91.87-24c27.58-16,49.58-37.41,66-64.25,16.41-26.83,24.62-56.58,24.62-89.25s-8.21-62.41-24.62-89.25Zm-66.74,105.74l-90.54,90.54c-55.58-51-80.14-76.32-98.88-99.22-15.12-22.49-12.74-53.24,7.15-73.12,22.59-22.59,59.21-22.59,81.8,0l9.34,9.34,9.34-9.34c22.59-22.59,59.21-22.59,81.8,0,22.59,22.59,22.59,59.21,0,81.8Z" fill="#ffffff" style="fill: rgb(255, 255, 255);"/>
+                    </g>
+                    <g>
+                        <path class="lgd-4" d="m204.41,218.06c-4.05-6.63-9.49-11.91-16.3-15.84-6.81-3.93-14.38-5.9-22.69-5.9s-15.83,1.97-22.66,5.9c-6.83,3.93-12.28,9.21-16.33,15.84-4.05,6.63-6.08,13.97-6.08,22.04s2.03,15.42,6.08,22.04c4.05,6.63,9.5,11.92,16.33,15.87,6.83,3.95,14.39,5.93,22.66,5.93s15.88-1.98,22.69-5.93c6.81-3.95,12.25-9.24,16.3-15.87,4.05-6.63,6.08-13.97,6.08-22.04s-2.03-15.41-6.08-22.04Z" fill="#2b2b2b" style="fill: rgb(43, 43, 43);"/>
+                        <path class="lgd-6" d="m187.92,223.98c-5.58-5.58-14.62-5.58-20.2,0l-2.31,2.31-2.31-2.31c-5.58-5.58-14.62-5.58-20.2,0-4.91,4.91-5.5,12.5-1.76,18.06,4.63,5.66,10.69,11.91,24.42,24.5l22.36-22.36c5.58-5.58,5.58-14.62,0-20.2Z" fill="#f64a8a" style="fill: rgb(246, 74, 138);"/>
+                    </g>
+                </svg></span></span>
+  <span id="navlinks">
+    <button class="navbtn" data-nav="legal" type="button">Юридическая конструкция</button>
+    <button class="navbtn" data-nav="econ" type="button">Экономика</button>
+    <button class="navbtn" data-nav="app" type="button">Приложения</button>
+    <button class="navbtn" data-nav="sources" type="button">Источники</button>
+    <button class="navbtn" data-nav="home" type="button">В начало</button>
+  </span>
+  <span id="themechip">светлая тема</span>
+  <span id="sec"></span>
+  <span style="margin-left:auto" id="cur"></span>
+</div>
+<div id="notes"></div>
 
-  <section class="slide title"><h1>LOVII</h1><p class="subtitle">White-label SaaS-платформа локальных маркетплейсов районов города: от МВП к Федерации</p><p class="meta-line">Сергей Кузюков · ООО «Аксиома» · июнь 2026 · White Paper v1.22</p></section>
-
-  <section class="slide"><div class="slide-head"><span class="logo">●</span><span class="page-ind">02</span></div><h2>Проблема</h2><ul class="bullet-list"><li>Малый бизнес в спальных районах не выходит на федеральные маркетплейсы: WB, Ozon, Яndex</li><li>Дорогая логистика, высокие комиссии, жёсткие требования к обороту</li><li>Жители готовы покупать локально, если предложение собрано в одном месте</li><li>Доставка 15–30 минут в пределах района — ключевой аргумент</li></ul></section>
-
-  <section class="slide"><div class="slide-head"><span class="logo">●</span><span class="page-ind">03</span></div><h2>Решение</h2><div class="feature-grid feature-4"><div class="feature-card"><div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-</div><h3>Запуск за 5 минут</h3><p>Маркетплейс района поднимается на едином ядре без собственной разработки</p></div><div class="feature-card"><div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/><path d="M15 3v18"/></svg>
-</div><h3>Изолированная экономика</h3><p>Своя аудитория, каталог и курьерская сеть у каждого района</p></div><div class="feature-card"><div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-</div><h3>Локальный бизнес</h3><p>Каталог товаров и услуг местных продавцов микро- и малого бизнеса</p></div><div class="feature-card"><div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg>
-</div><h3>Единая платформа</h3><p>Централизованное ядро, белые лейблы для каждого пространства</p></div></div></section>
-
-  <section class="slide"><div class="slide-head"><span class="logo">●</span><span class="page-ind">04</span></div><h2>Ключевые метрики</h2><div class="metrics-grid metrics-4"><div class="metric-card"><span class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-</span><span class="metric-value metric-value-sm">15–30 мин</span><span class="metric-label">доставка в пределах района</span></div><div class="metric-card"><span class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg>
-</span><span class="metric-value metric-value-sm">6–8%</span><span class="metric-label">комиссия с транзакции</span></div><div class="metric-card"><span class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
-</span><span class="metric-value metric-value-sm">2 999 ₽</span><span class="metric-label">PRO-подписка / месяц</span></div><div class="metric-card"><span class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-</span><span class="metric-value metric-value-sm">40%</span><span class="metric-label">Retention D30 (цель)</span></div></div></section>
-
-  <section class="slide hero-num"><div class="slide-head"><span class="logo">●</span><span class="page-ind">05</span></div><h2>Ёмкость рынка</h2><div class="hero-value hero-value--accent">2–5 млрд ₽</div><div class="hero-label">TAM в год — только Санкт-Петербург</div><div class="hero-sub">~40 спальных районов, средний GMV 5–10 млн ₽/мес на локацию</div></section>
-
-  <section class="slide"><div class="slide-head"><span class="logo">●</span><span class="page-ind">06</span></div><h2>Что уже сделано</h2><div class="timeline"><div class="tl-item"><div class="tl-dot">1</div><div class="tl-card"><strong>09.25 — Команда</strong><span>DevOps, backend, frontend + менеджер проекта</span></div></div><div class="tl-item"><div class="tl-dot">2</div><div class="tl-card"><strong>10.25 — Мокапы MVP</strong><span>15 экранов: регистрация, кабинеты, каталоги, сценарии</span></div></div><div class="tl-item"><div class="tl-dot">3</div><div class="tl-card"><strong>11.25 — Брендинг</strong><span>Три варианта лого LOVII / ЛОВИ</span></div></div><div class="tl-item"><div class="tl-dot">4</div><div class="tl-card"><strong>12.25 — Витрина</strong><span>Три демо-среды: покупатель, B2B-кабинет, админ-панель</span></div></div><div class="tl-item"><div class="tl-dot">5</div><div class="tl-card"><strong>05.26 — Мини-пилот</strong><span>Спрос подтверждён: продукт сформулирован, бренд создан</span></div></div></div></section>
-
-  <section class="slide"><div class="slide-head"><span class="logo">●</span><span class="page-ind">07</span></div><h2>Дорожная карта</h2><div class="steps"><div class="step-card"><div class="step-num">01</div><div class="step-text">MVP — фуд-корт, 10–20 поставщиков, GMV ≥ 5 млн ₽/мес</div><span class="step-arrow">→</span></div><div class="step-card"><div class="step-num">02</div><div class="step-text">Сеть — репликация на 3–5 районов, 200+ точек</div><span class="step-arrow">→</span></div><div class="step-card"><div class="step-num">03</div><div class="step-text">Федерация — кросс-локальный обмен, РФ и СНГ</div></div></div></section>
-
-  <section class="slide"><div class="slide-head"><span class="logo">●</span><span class="page-ind">08</span></div><h2>Монетизация</h2><div class="table-wrap"><table><thead><tr><th>Модель</th><th>Механика</th><th>Кому</th></tr></thead><tbody><tr><td>Транзакционная комиссия</td><td>6–8% с оплаты, 0% до 30 000 ₽/мес</td><td>все поставщики</td></tr><tr><td>PRO-подписка</td><td>2 999 ₽/мес, комиссия падает до 4–6%</td><td>активные поставщики</td></tr><tr><td>Продвижение</td><td>выделенные позиции в каталоге района</td><td>поставщики и бренды</td></tr><tr><td>Интеграции</td><td>эквайринг, курьерский API, аналитика</td><td>партнёры платформы</td></tr></tbody></table></div></section>
-
-  <section class="slide"><div class="slide-head"><span class="logo">●</span><span class="page-ind">09</span></div><h2>Целевые показатели MVP</h2><div class="metrics-grid metrics-4"><div class="metric-card"><span class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg>
-</span><span class="metric-value">5 млн ₽</span><span class="metric-label">GMV в месяц</span></div><div class="metric-card"><span class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/><path d="M15 3v18"/></svg>
-</span><span class="metric-value">30+</span><span class="metric-label">активных точек</span></div><div class="metric-card"><span class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-</span><span class="metric-value">40%</span><span class="metric-label">Retention D30</span></div><div class="metric-card"><span class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
-</span><span class="metric-value">&gt; 3</span><span class="metric-label">LTV / CAC</span></div></div></section>
-
-  <section class="slide closing"><h1>Готовы построить цифровую инфраструктуру локальной экономики</h1><p class="subtitle">ООО «Аксиома» · Санкт-Петербург, Думская ул., 4 · hello@axiiom.ru · +7 812 928-74-78</p><p class="meta-line">LOVII · 2026</p></section>
-<div class="nav-hint">← → для навигации · клик по краям · свайп</div>
+<div id="toc">
+  <h3>Оглавление</h3>
+  <ol></ol>
+  <p class="hint">Клик по пункту — переход. Esc — закрыть. O — оглавление, N — заметки, T — смена темы, I — выделить слайд контрастом, P — печать в PDF.</p>
+</div>
 
 <script>
-(() => {
-  const deck = document.getElementById('deck');
-  const progress = document.getElementById('progress');
-  const slides = Array.from(deck.querySelectorAll('.slide'));
-  let idx = slides.findIndex(s => s.classList.contains('active'));
-  if (idx < 0) idx = 0;
-  const show = (i) => {
-    idx = (i + slides.length) % slides.length;
-    slides.forEach((s, j) => s.classList.toggle('active', j === idx));
-    if (progress) progress.style.width = ((idx + 1) / slides.length * 100) + '%';
-  };
-  const next = () => show(idx + 1);
-  const prev = () => show(idx - 1);
-  document.addEventListener('keydown', e => {
-    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); next(); }
-    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); prev(); }
-    else if (e.key === 'Home') show(0);
-    else if (e.key === 'End') show(slides.length - 1);
+(function(){
+  var slides=[].slice.call(document.querySelectorAll('.slide'));
+  var deck=document.getElementById('deck');
+  var idx=0, tocOpen=false, notesOpen=false;
+
+  function fit(){
+    var s=Math.min(window.innerWidth/1280, window.innerHeight/720)*0.97;
+    deck.style.transform='scale('+s+')';
+  }
+  window.addEventListener('resize',fit); fit();
+
+  function show(n,dir){
+    if(n<0||n>=slides.length) return;
+    slides[idx].classList.remove('active','enter');
+    idx=n;
+    var el=slides[idx];
+    el.classList.add('active','enter');
+    setTimeout(function(){el.classList.remove('enter')},360);
+    document.getElementById('cur').textContent=(idx+1)+' / '+slides.length;
+    document.getElementById('sec').textContent=el.dataset.section||'';
+    document.getElementById('progress').style.width=((idx+1)/slides.length*100)+'%';
+    var nt=document.getElementById('notes');
+    nt.innerHTML='<b>Заметки.</b> '+(el.dataset.notes||'—');
+    if(location.hash!=='#'+(idx+1)) history.replaceState(null,'','#'+(idx+1));
+  }
+  function next(){show(idx+1)} function prev(){show(idx-1)}
+
+  document.addEventListener('keydown',function(e){
+    var k=e.key;
+    if(k==='Escape'){ if(tocOpen){toggleToc(false)} else if(notesOpen){toggleNotes(false)} return; }
+    if(tocOpen && k!=='o' && k!=='O' && k!='т' && k!=='Т') return;
+    if(k==='ArrowRight'||k===' '||k==='PageDown'||k==='ArrowDown'){e.preventDefault();next()}
+    else if(k==='ArrowLeft'||k==='PageUp'||k==='ArrowUp'){e.preventDefault();prev()}
+    else if(k==='Home'){show(0)}
+    else if(k==='End'){show(slides.length-1)}
+    else if(k==='f'||k==='F'||k==='а'||k==='А'){
+      if(!document.fullscreenElement){document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()}
+      else{document.exitFullscreen&&document.exitFullscreen()}
+    }
+    else if(k==='o'||k==='O'||k==='т'||k==='Т'){toggleToc(!tocOpen)}
+    else if(k==='n'||k==='N'){toggleNotes(!notesOpen)}
+    else if(k==='t'||k==='T'||k==='е'||k==='Е'){toggleTheme()}
+    else if(k==='i'||k==='I'||k==='ш'||k==='Ш'){toggleAccent()}
+    else if(k==='p'||k==='P'||k==='з'||k==='З'){window.print()}
   });
-  deck.addEventListener('click', e => {
-    const r = deck.getBoundingClientRect();
-    if (e.clientX < r.left + r.width * 0.28) prev(); else next();
+
+  function toggleToc(v){ tocOpen=v; document.getElementById('toc').classList.toggle('show',v); }
+
+  // тема презентации: светлая ↔ тёмная
+  function applyTheme(){
+    var dark = localStorage.getItem('lovii-theme')==='dark';
+    document.body.classList.toggle('dark', dark);
+    document.getElementById('themechip').textContent = dark ? 'тёмная тема' : 'светлая тема';
+  }
+  function toggleTheme(){
+    var dark = !document.body.classList.contains('dark');
+    localStorage.setItem('lovii-theme', dark ? 'dark' : 'light');
+    applyTheme();
+  }
+  // акцентный слайд: инверсия текущей темы — для выделения главного
+  function toggleAccent(){
+    var el = slides[idx];
+    var on = el.classList.toggle('accent');
+    localStorage.setItem('lovii-accent-'+idx, on ? '1' : '0');
+  }
+  function restoreAccents(){
+    slides.forEach(function(sl,i){
+      if(localStorage.getItem('lovii-accent-'+i)==='1') sl.classList.add('accent');
+    });
+  }
+  function toggleNotes(v){ notesOpen=v; document.getElementById('notes').classList.toggle('show',v); }
+
+  // клик по зонам в режиме показа
+  document.getElementById('stage').addEventListener('click',function(e){
+    if(e.target.closest('#toc')||e.target.closest('a,button')) return;
+    if(window.getSelection().toString()) return;
+    if(e.clientX > window.innerWidth*0.5) next(); else prev();
   });
-  deck.addEventListener('wheel', e => {
-    if (Math.abs(e.deltaY) < 8) return;
-    e.deltaY > 0 ? next() : prev();
-  }, { passive: true });
-  let tx = 0;
-  deck.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
-  deck.addEventListener('touchend', e => {
-    const dx = e.changedTouches[0].clientX - tx;
-    if (Math.abs(dx) > 40) dx < 0 ? next() : prev();
-  }, { passive: true });
-  show(idx);
+
+  // свайп
+  var x0=null,y0=null;
+  document.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+  document.addEventListener('touchend',function(e){
+    if(x0===null) return;
+    var dx=e.changedTouches[0].clientX-x0, dy=e.changedTouches[0].clientY-y0;
+    if(Math.abs(dx)>48 && Math.abs(dx)>Math.abs(dy)){ dx<0?next():prev(); }
+    x0=null;
+  },{passive:true});
+
+  // колесо (с троттлингом)
+  var lock=false;
+  document.addEventListener('wheel',function(e){
+    if(lock||tocOpen) return;
+    if(Math.abs(e.deltaY)<18) return;
+    lock=true; setTimeout(function(){lock=false},420);
+    e.deltaY>0?next():prev();
+  },{passive:true});
+
+  // оглавление: разделы + слайды
+  var toc=document.getElementById('toc'), ol=toc.querySelector('ol');
+  var lastSec=null;
+  slides.forEach(function(s,i){
+    if(s.dataset.section && s.dataset.section!==lastSec && s.dataset.section!==''){
+      var sh=document.createElement('li');
+      sh.className='sec';
+      sh.innerHTML='<span class="n">▸</span>'+s.dataset.section;
+      ol.appendChild(sh);
+      lastSec=s.dataset.section;
+    }
+    var li=document.createElement('li');
+    if(s.dataset.toc==='sec'){
+      li.className='sec'; li.innerHTML='<span class="n">—</span>'+(s.dataset.title||s.dataset.section||'');
+    } else {
+      li.innerHTML='<span class="n">'+(i+1)+'</span>'+(s.dataset.title||s.dataset.section||'Слайд');
+      li.addEventListener('click',function(){show(i);toggleToc(false)});
+    }
+    ol.appendChild(li);
+  });
+
+  // переход в раздел из любого слайда
+  function gotoAnchor(name){
+    var target=-1;
+    if(name==='home'){ target=0; }
+    else{
+      for(var k=0;k<slides.length;k++){
+        if(slides[k].dataset.anchor===name){ target=k; break; }
+      }
+    }
+    if(target>=0) show(target);
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.navbtn'),function(b){
+    b.addEventListener('click',function(e){ e.stopPropagation(); gotoAnchor(b.dataset.nav); });
+  });
+
+  applyTheme(); restoreAccents();
+  var start=parseInt((location.hash||'').replace('#',''),10);
+  show(isNaN(start)?0:Math.min(Math.max(start-1,0),slides.length-1));
 })();
 </script>
 </body>
