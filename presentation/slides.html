@@ -145,6 +145,14 @@ ol.num li b{font-weight:800}
 .reg-list.compact{gap:10px}
 .reg-list.compact>li{font-size:24px;line-height:1.32;padding-left:42px}
 .reg-list.compact>li.n::before{font-size:24px}
+/* ── Приложение Б: плотная вёрстка блоков (кегль списка — 24px, не ниже) ── */
+.card.apxb{padding:10px 18px}
+.card.apxb .reg-lead{font-size:24px;line-height:1.24;margin-bottom:6px}
+.card.apxb .reg-list.compact{gap:4px}
+.card.apxb .reg-list.compact>li{font-size:24px;line-height:1.2;padding-left:40px}
+.card.apxb .reg-list.compact>li.n::before{font-size:24px}
+.card.apxb .reg-list.compact>li.dot{padding-left:28px}
+.card.apxb .reg-list.compact>li.dot::before{top:10px}
 /* маркированный список — для разобранных абзацев вне Приложения Б */
 .blist{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px}
 .blist>li{position:relative;padding-left:26px;font-size:26px;line-height:1.36;color:var(--body)}
@@ -389,8 +397,8 @@ body.dark .slide.accent .lg-dark{display:none}
 #toc .hint{margin-top:22px;font-size:13px;color:var(--dim)}
 
 /* ── ссылка на полный текст блока Приложения Б (открывается в соседней вкладке) ── */
-.bl-full{display:inline-block;margin-left:10px;padding:7px 16px;border:1px solid var(--brand);
-  border-radius:999px;background:var(--card);color:var(--brand-deep);font-size:20px;font-weight:800;
+.bl-full{display:inline-block;margin-left:10px;padding:5px 13px;border:1px solid var(--brand);
+  border-radius:999px;background:var(--card);color:var(--brand-deep);font-size:18px;font-weight:800;
   text-decoration:none;letter-spacing:.01em;white-space:nowrap;transition:background .15s,color .15s}
 .bl-full:hover{background:var(--brand-solid);color:#fff;border-color:var(--brand-solid)}
 
@@ -894,107 +902,87 @@ body.dark .slide.accent .lg-dark{display:none}
 <li><b>Целевые метрики</b> — 50+ городов, 7 000+ точек, 3 млн MAU, GMV ≥ 7 млрд ₽/мес</li>
 </ul>
 </div>
-</div></section><section class="slide" data-section="Приложение Б · для регистрации" data-title="Б.1 Инновационность — 1/2" data-notes="Часть 1 блока Б.1: что именно предложено — юридическая конструкция и лояльность. Полный текст — в файле тезисов." data-toc="item" data-anchor=""><div class="head"><div class="eyebrow">Приложение Б · для регистрации</div><h2>Б.1 Инновационность — 1/2</h2></div><div class="body">
-<div class="card">
-<p class="tiny" style="margin-bottom:12px">Блок Б.1 · 1 271 символ · лимит 1500 · для регистрации</p>
-<div class="reg-lead">Инновационность LOVII — пять решений без аналогов в e-commerce МСП.</div>
-<ol class="reg-list">
-<li class="n">агентская модель (гл. 52 ГК РФ): приём на номинальный счёт (ст. 860.1, 161-ФЗ) и фискализация силами Агента — платформа выходит из-под 103-ФЗ без ККТ и эквайринга на точке.</li>
-<li class="n">кросс-районная лояльность: единые баллы (1 = 1 ₽, не сгорают, вывод через СБП), конвертер между точками, офлайн-оплата по QR.</li>
+</div></section><section class="slide" data-section="Приложение Б · для регистрации" data-title="Б.1 Инновационность — 1/2" data-notes="Часть 1 блока Б.1: Инновационность." data-toc="item" data-anchor=""><div class="head"><div class="eyebrow">Приложение Б · для регистрации</div><h2>Б.1 Инновационность — 1/2</h2></div><div class="body"><div class="card apxb">
+<p class="tiny" style="margin-bottom:6px">Блок Б.1 · 1 374 символов · лимит 1500 · для регистрации</p>
+<div class="reg-lead">Инновационность LOVII — пять решений без аналогов в e-commerce МСП.</div><ol class="reg-list compact">
+<li class="n">агентская модель (гл. 52 ГК РФ): приём на номинальный счёт (ст. 860.1, 161-ФЗ) и фискализация силами Агента — платформа выходит из-под 103-ФЗ без ККТ и эквайринга на точке. Точка не покупает кассовый аппарат и не заключает договор эквайринга; база пула — 6,84% оборота по карте и 9,3% по СБП.</li>
+<li class="n">кросс-районная лояльность: единые баллы (1 = 1 ₽, не сгорают, вывод через СБП), конвертер между точками, офлайн-оплата по QR. Баллы конвертируются между точками разных районов, офлайн-оплата по QR — в плане.</li>
+<li class="n">франшиза City Franchise с white-label и гео-изоляцией: каждый город — отдельный экземпляр экосистемы со своим каталогом, аудиторией и командой. Порог входа по модели — от 10 000 жителей (внутренняя цель); у агрегаторов — от 50 000.</li>
 </ol>
 </div>
-<p class="tiny" style="margin-top:8px;font-size:20px">Выдержка: <a class="bl-full" href="appendix-b/b1.html" target="_blank" rel="noopener">Полный текст блока Б.1 →</a></p>
-</div></section><section class="slide" data-section="Приложение Б · для регистрации" data-title="Б.1 Инновационность — 2/2" data-notes="Часть 2 блока Б.1: решения 3–5, исследовательская база и эффект." data-toc="item" data-anchor=""><div class="head"><div class="eyebrow">Приложение Б · для регистрации</div><h2>Б.1 Инновационность — 2/2</h2></div><div class="body">
-<div class="card">
-<p class="tiny" style="margin-bottom:12px">Блок Б.1 · продолжение · для регистрации</p>
-<ol class="reg-list" style="counter-reset:reg 2">
-<li class="n">франшиза City Franchise с white-label и гео-изоляцией: каждый город — отдельный экземпляр экосистемы со своим каталогом, аудиторией и командой.</li>
-<li class="n">анти-МЛМ-сплит 40/40/20 (Компания/Представитель/Амбассадор) в 2 уровня без каскада.</li>
-<li class="n">исследовательская база: финмодель v2.3, юр. архитектура (FACT_MAP §12), ROADMAP из 7 этапов, 2 182 теста ядра, дизайн-система как канон.</li>
-<li class="plain"><b>Эффект:</b> нагрузка на точку падает с 20–45% до ~10%.</li>
+<p class="tiny" style="margin-top:6px;font-size:18px">Полный текст блока — на отдельной странице: <a class="bl-full" href="appendix-b/b1.html" target="_blank" rel="noopener">Полный текст блока Б.1 →</a></p></div></section><section class="slide" data-section="Приложение Б · для регистрации" data-title="Б.1 Инновационность — 2/2" data-notes="Часть 2 блока Б.1. Блок целиком — 1374 символов, лимит 1500." data-toc="item" data-anchor=""><div class="head"><div class="eyebrow">Приложение Б · для регистрации</div><h2>Б.1 Инновационность — 2/2</h2></div><div class="body"><div class="card apxb">
+<p class="tiny" style="margin-bottom:6px">Блок Б.1 · продолжение · для регистрации</p>
+<ol class="reg-list compact" style="counter-reset:reg 3">
+<li class="n">анти-МЛМ-сплит 40/40/20 (Компания/Представитель/Амбассадор) в 2 уровня без каскада. Представитель получает 40% пула и +10% суммы кэшбэка, амбассадор — 20% пула и +5%; подписка представителя — 599 ₽/мес, по промокоду амбассадора — 199 ₽/мес.</li>
+<li class="n">исследовательская база: финмодель v2.3, юр. архитектура (FACT_MAP §12), ROADMAP из 7 этапов, 2 182 теста ядра, дизайн-система как канон. В разработке — 7 репозиториев, ~3 450 коммитов и ~240 000 строк кода.</li>
+<li class="plain"><b>Эффект:</b> нагрузка на точку падает с 20–45% до ~10% — против ставок агрегаторов 29,17% и 16,67% без НДС (НДС 22% с 01.01.2026).</li>
 </ol>
 </div>
-<p class="tiny" style="margin-top:8px;font-size:20px">Выдержка: <a class="bl-full" href="appendix-b/b1.html" target="_blank" rel="noopener">Полный текст блока Б.1 →</a></p>
-</div></section><section class="slide" data-section="Приложение Б · для регистрации" data-title="Б.2 Примеры реализации — 1/2" data-notes="Часть 1 блока Б.2: что показать по внедрению." data-toc="item" data-anchor=""><div class="head"><div class="eyebrow">Приложение Б · для регистрации</div><h2>Б.2 Примеры реализации — 1/2</h2></div><div class="body">
-<div class="card">
-<p class="tiny" style="margin-bottom:12px">Блок Б.2 · результаты внедрения · справочно, для регистрации</p>
-<ol class="reg-list">
-<li class="plain">Стенды app/api/b2b/admin в CI/CD с автотестами.</li>
-<li class="plain">Договор с Т‑Банк на «Мультирасчёты» (№МР-08.26/АКС_01), анкета МПС заполнена.</li>
-<li class="plain">Первый боевой платёж 04.10.2026 — PaymentId 9375401199, CONFIRMED, вебхуки 200, леджер Σ=0.</li>
-<li class="plain">Публичный кейс витрины LOVII PIZZA на ядре платформы.</li>
+<p class="tiny" style="margin-top:6px;font-size:18px">Полный текст блока — на отдельной странице: <a class="bl-full" href="appendix-b/b1.html" target="_blank" rel="noopener">Полный текст блока Б.1 →</a></p></div></section><section class="slide" data-section="Приложение Б · для регистрации" data-title="Б.2 Примеры реализации — 1/2" data-notes="Часть 1 блока Б.2: Примеры реализации." data-toc="item" data-anchor=""><div class="head"><div class="eyebrow">Приложение Б · для регистрации</div><h2>Б.2 Примеры реализации — 1/2</h2></div><div class="body"><div class="card apxb">
+<p class="tiny" style="margin-bottom:6px">Блок Б.2 · 1 251 символов · результаты внедрения · справочно, для регистрации</p>
+<ol class="reg-list compact">
+<li class="plain">Стенды app/api/b2b/admin в CI/CD с автотестами: ядро, клиент, B2B-кабинет и админка собираются автоматически, в ядре — 2 182 зелёных теста, ~3 450 коммитов.</li>
+<li class="plain">Договор с Т‑Банк на «Мультирасчёты» (№МР-08.26/АКС_01), анкета МПС заполнена. Эквайринг подключён, оферты опубликованы — август 2026.</li>
+<li class="plain">Первый боевой платёж 04.10.2026 — PaymentId 9375401199, CONFIRMED, вебхуки 200, леджер Σ=0. Платёжный API работает в бою, не в песочнице.</li>
+<li class="plain">Публичный кейс витрины LOVII PIZZA на ядре платформы: каталог, заказы и чеки — в кабинете МСП (октябрь 2026).</li>
 </ol>
 </div>
-<p class="tiny" style="margin-top:8px;font-size:20px">Выдержка: <a class="bl-full" href="appendix-b/b2.html" target="_blank" rel="noopener">Полный текст блока Б.2 →</a></p>
-</div></section><section class="slide" data-section="Приложение Б · для регистрации" data-title="Б.2 Примеры реализации — 2/2" data-notes="Если спросят про СМИ — честно: публикаций в СМИ пока нет, все ссылки ведут на собственные ресурсы проекта. Блок стоит дополнить PR-публикациями после запуска M1." data-toc="item" data-anchor=""><div class="head"><div class="eyebrow">Приложение Б · для регистрации</div><h2>Б.2 Примеры реализации — 2/2</h2></div><div class="body">
-<div class="card">
-<p class="tiny" style="margin-bottom:12px">Блок Б.2 · оценки и публикации · справочно, для регистрации</p>
-<ol class="reg-list">
-<li class="plain">Т‑Банк как банковский партнёр — формализованная оценка: подтверждены агентская схема, номинальный счёт и мультисплит.</li>
-<li class="plain">Соответствие 54/103/152/161/115-ФЗ заложено в архитектуру, хранение ПДн в РФ.</li>
-<li class="plain">Внешних наград пока нет — стадия pre-MVP, подача на акселераторы после M1.</li>
-<li class="plain">5 ссылок: lovii.ru · axiiom.ru/docs/lovii-design-system/ · axiiom.ru/docs/loviipizza-guide/ · axiiom.ru/blog/loyalty-program-roi/ · axiiom.ru (страница LOVII у разработчика).</li>
+<p class="tiny" style="margin-top:6px;font-size:18px">Полный текст блока — на отдельной странице: <a class="bl-full" href="appendix-b/b2.html" target="_blank" rel="noopener">Полный текст блока Б.2 →</a></p></div></section><section class="slide" data-section="Приложение Б · для регистрации" data-title="Б.2 Примеры реализации — 2/2" data-notes="Часть 2 блока Б.2. Блок целиком — 1251 символов, лимит 1500." data-toc="item" data-anchor=""><div class="head"><div class="eyebrow">Приложение Б · для регистрации</div><h2>Б.2 Примеры реализации — 2/2</h2></div><div class="body"><div class="card apxb">
+<p class="tiny" style="margin-bottom:6px">Блок Б.2 · продолжение · справочно, для регистрации</p>
+<ol class="reg-list compact">
+<li class="plain">Т‑Банк как банковский партнёр — формализованная оценка: подтверждены агентская схема, номинальный счёт и мультисплит. База пула — 6,84% по карте и 9,3% по СБП (финмодель v2.3).</li>
+<li class="plain">Соответствие 54/103/152/161/115-ФЗ заложено в архитектуру, хранение ПДн в РФ. Открытый API и white-label-виджет для партнёрских витрин.</li>
+<li class="plain">Внешних наград пока нет — стадия pre-MVP, подача на акселераторы после M1. Критерии перехода на M1: ≥ 50 точек, ≥ 2 000 клиентов, ≥ 6 000 заказов/мес, NPS ≥ 40, GMV ≥ 7,2 млн ₽/мес.</li>
+<li class="plain">5 ссылок: lovii.ru · axiiom.ru/docs/lovii-design-system/ · axiiom.ru/docs/loviipizza-guide/ · axiiom.ru/blog/loyalty-program-roi/ · axiiom.ru (страница LOVII у разработчика) — все ведут на собственные ресурсы проекта.</li>
 </ol>
 </div>
-<p class="tiny" style="margin-top:8px;font-size:20px">Выдержка: <a class="bl-full" href="appendix-b/b2.html" target="_blank" rel="noopener">Полный текст блока Б.2 →</a></p>
-</div></section><section class="slide" data-section="Приложение Б · для регистрации" data-title="Б.3 Суверенитет — 1/2" data-notes="Часть 1 блока Б.3: три направления замещения." data-toc="item" data-anchor=""><div class="head"><div class="eyebrow">Приложение Б · для регистрации</div><h2>Б.3 Суверенитет — 1/2</h2></div><div class="body">
-<div class="card">
-<p class="tiny" style="margin-bottom:12px">Блок Б.3 · 1 463 символа · лимит 1500 · для регистрации</p>
-<div class="reg-lead">LOVII — российская разработка (ООО «Авангард», СПб; ИНН 7810831408, ОГРН 1117847256746).</div>
-<ol class="reg-list">
-<li class="n">Замена западных SaaS для МСП (Shopify, Square, Toast): витрина + касса + эквайринг + лояльность, онбординг по QR за ~5 минут, без вендорлока.</li>
-<li class="n">Альтернатива иностранным агрегаторам (Delivery Hero / Glovo / Uber Eats): возврат оборота и клиентских данных в район.</li>
-<li class="n">Замена западных SaaS лояльности (Antavo, Smile.io, LoyaltyLion, Yotpo) — своё решение с кросс-районной программой.</li>
+<p class="tiny" style="margin-top:6px;font-size:18px">Полный текст блока — на отдельной странице: <a class="bl-full" href="appendix-b/b2.html" target="_blank" rel="noopener">Полный текст блока Б.2 →</a></p></div></section><section class="slide" data-section="Приложение Б · для регистрации" data-title="Б.3 Суверенитет — 1/2" data-notes="Часть 1 блока Б.3: Суверенитет." data-toc="item" data-anchor=""><div class="head"><div class="eyebrow">Приложение Б · для регистрации</div><h2>Б.3 Суверенитет — 1/2</h2></div><div class="body"><div class="card apxb">
+<p class="tiny" style="margin-bottom:6px">Блок Б.3 · 1 231 символов · лимит 1500 · для регистрации</p>
+<div class="reg-lead">LOVII — российская разработка (ООО «Авангард», СПб; ИНН 7810831408, ОГРН 1117847256746).</div><ol class="reg-list compact">
+<li class="n">Замена западных SaaS для МСП (Shopify, Square, Toast): витрина + касса + эквайринг + лояльность, онбординг по QR за ~5 минут, без вендорлока. Данные точки и покупателя остаются в российской юрисдикции.</li>
+<li class="n">Альтернатива иностранным агрегаторам (Delivery Hero / Glovo / Uber Eats): возврат оборота и клиентских данных в район. Нагрузка агрегаторов — 20–45%, ставки 29,17% и 16,67% без НДС.</li>
+<li class="n">Замена западных SaaS лояльности (Antavo, Smile.io, LoyaltyLion, Yotpo) — своё решение с кросс-районной программой: баллы 1 = 1 ₽, не сгорают, вывод через СБП.</li>
 </ol>
 </div>
-<p class="tiny" style="margin-top:8px;font-size:20px">Выдержка: <a class="bl-full" href="appendix-b/b3.html" target="_blank" rel="noopener">Полный текст блока Б.3 →</a></p>
-</div></section><section class="slide" data-section="Приложение Б · для регистрации" data-title="Б.3 Суверенитет — 2/2" data-notes="Часть 2 блока Б.3: независимость от зарубежных провайдеров, суверенитет стека и эффект. Для государственной аудитории — слайд обязателен." data-toc="item" data-anchor=""><div class="head"><div class="eyebrow">Приложение Б · для регистрации</div><h2>Б.3 Суверенитет — 2/2</h2></div><div class="body">
-<div class="card">
-<p class="tiny" style="margin-bottom:12px">Блок Б.3 · продолжение · для регистрации</p>
-<ol class="reg-list" style="counter-reset:reg 3">
+<p class="tiny" style="margin-top:6px;font-size:18px">Полный текст блока — на отдельной странице: <a class="bl-full" href="appendix-b/b3.html" target="_blank" rel="noopener">Полный текст блока Б.3 →</a></p></div></section><section class="slide" data-section="Приложение Б · для регистрации" data-title="Б.3 Суверенитет — 2/2" data-notes="Часть 2 блока Б.3. Блок целиком — 1231 символов, лимит 1500." data-toc="item" data-anchor=""><div class="head"><div class="eyebrow">Приложение Б · для регистрации</div><h2>Б.3 Суверенитет — 2/2</h2></div><div class="body"><div class="card apxb">
+<p class="tiny" style="margin-bottom:6px">Блок Б.3 · продолжение · для регистрации</p>
+<ol class="reg-list compact" style="counter-reset:reg 3">
 <li class="n">Независимость от зарубежных платёжных провайдеров и ККТ: приём через российского банковского партнёра Т‑Банк («Мультирасчёты»), фискализация через российскую облачную ККТ.</li>
-<li class="plain"><b>Суверенитет:</b> стек — отечественные и открытые компоненты; ПДн в РФ (152-ФЗ); открытый API и white-label-виджет; compliance by design (54-ФЗ, 103-ФЗ, 152-ФЗ, 161-ФЗ, 115-ФЗ).</li>
-<li class="plain"><b>Эффект:</b> в Европе это закрывает связка Shopify + шлюзы, в России — одна платформа с российской юрисдикцией, банком и ККТ.</li>
+<li class="plain"><b>Суверенитет:</b> стек — отечественные и открытые компоненты; ПДн в РФ (152-ФЗ); открытый API и white-label-виджет; compliance by design (54-ФЗ, 103-ФЗ, 152-ФЗ, 161-ФЗ, 115-ФЗ). Оператор платформы — ООО «Авангард» (СПб, ИНН 7810831408, ОГРН 1117847256746).</li>
+<li class="plain"><b>Эффект:</b> в Европе это закрывает связка Shopify + шлюзы, в России — одна платформа с российской юрисдикцией, банком и ККТ. Оборота и клиентских данных района не покидает Россию.</li>
 </ol>
 </div>
-<p class="tiny" style="margin-top:8px;font-size:20px">Выдержка: <a class="bl-full" href="appendix-b/b3.html" target="_blank" rel="noopener">Полный текст блока Б.3 →</a></p>
-</div></section><section class="slide" data-section="Приложение Б · для регистрации" data-title="Б.4 Эффект — 1/2" data-notes="Часть 1 блока Б.4: экономика — нагрузка, оборот, чек, онбординг." data-toc="item" data-anchor=""><div class="head"><div class="eyebrow">Приложение Б · для регистрации</div><h2>Б.4 Эффект — 1/2</h2></div><div class="body">
-<div class="card">
-<p class="tiny" style="margin-bottom:12px">Блок Б.4 · 1 132 символа — в пределах 1500 · справочно, для регистрации</p>
-<div class="reg-lead">Экономический эффект:</div>
-<ol class="reg-list">
-<li class="plain">нагрузка на точку падает с 20–45% до ~10%.</li>
-<li class="plain">Возврат оборота и клиентских данных в район.</li>
-<li class="plain">Рост среднего чека за счёт кросс-лояльности.</li>
-<li class="plain">Онбординг за ~5 минут.</li>
+<p class="tiny" style="margin-top:6px;font-size:18px">Полный текст блока — на отдельной странице: <a class="bl-full" href="appendix-b/b3.html" target="_blank" rel="noopener">Полный текст блока Б.3 →</a></p></div></section><section class="slide" data-section="Приложение Б · для регистрации" data-title="Б.4 Эффект — 1/2" data-notes="Часть 1 блока Б.4: Эффект." data-toc="item" data-anchor=""><div class="head"><div class="eyebrow">Приложение Б · для регистрации</div><h2>Б.4 Эффект — 1/2</h2></div><div class="body"><div class="card apxb">
+<p class="tiny" style="margin-bottom:6px">Блок Б.4 · 1 232 символов — в пределах 1500 · справочно, для регистрации</p>
+<div class="reg-lead">Экономический эффект:</div><ol class="reg-list compact">
+<li class="plain">нагрузка на точку падает с 20–45% до ~10%: ставки агрегаторов — 29,17% и 16,67% без НДС по способу доставки, с НДС 22% (с 01.01.2026) — 35,6% и 20,3%. Пулы LOVII — 6,84% по карте и 9,3% по СБП.</li>
+<li class="plain">Возврат оборота и клиентских данных в район: оборот общепита России 2024 — 3,44 трлн ₽ (+9,0%), розницы — 55,6 трлн ₽ (+7,2%) (Росстат, 07.02.2025).</li>
+<li class="plain">Рост среднего чека за счёт кросс-лояльности: баллы 1 = 1 ₽ не сгорают и конвертируются между точками района. 92% пользователей геосервисов приходят в заведение, увидев его на карте (РОМИР, n=1 600).</li>
+<li class="plain">Онбординг за ~5 минут: каталог, приём оплаты и фискализация в одном контуре, точке не нужно настраивать своё ПО. Витрина работает в браузере — установка приложения не требуется.</li>
 </ol>
 </div>
-<p class="tiny" style="margin-top:8px;font-size:20px">Выдержка: <a class="bl-full" href="appendix-b/b4.html" target="_blank" rel="noopener">Полный текст блока Б.4 →</a></p>
-</div></section><section class="slide" data-section="Приложение Б · для регистрации" data-title="Б.4 Эффект — 2/2" data-notes="Часть 2 блока Б.4: рабочие места, цифровая грамотность, доступность. Блок целиком — 1 132 символа, в пределах 1500." data-toc="item" data-anchor=""><div class="head"><div class="eyebrow">Приложение Б · для регистрации</div><h2>Б.4 Эффект — 2/2</h2></div><div class="body">
-<div class="card">
-<p class="tiny" style="margin-bottom:12px">Блок Б.4 · продолжение · справочно, для регистрации</p>
-<div class="reg-lead">Социальный эффект:</div>
-<ol class="reg-list">
-<li class="plain">сохранение рабочих мест,</li>
-<li class="plain">рост цифровой грамотности МСП,</li>
-<li class="plain">доступность для людей с инвалидностью (PWA на любых устройствах, офлайн по QR).</li>
+<p class="tiny" style="margin-top:6px;font-size:18px">Полный текст блока — на отдельной странице: <a class="bl-full" href="appendix-b/b4.html" target="_blank" rel="noopener">Полный текст блока Б.4 →</a></p></div></section><section class="slide" data-section="Приложение Б · для регистрации" data-title="Б.4 Эффект — 2/2" data-notes="Часть 2 блока Б.4. Блок целиком — 1232 символов, лимит 1500." data-toc="item" data-anchor=""><div class="head"><div class="eyebrow">Приложение Б · для регистрации</div><h2>Б.4 Эффект — 2/2</h2></div><div class="body"><div class="card apxb">
+<p class="tiny" style="margin-bottom:6px">Блок Б.4 · продолжение · справочно, для регистрации</p>
+<div class="reg-lead">Социальный эффект:</div><ol class="reg-list compact">
+<li class="plain">сохранение рабочих мест, — в МСП занято 39% (29,3 млн человек), доход микросубъекта — в среднем до 13 млн ₽ в год (МЭР России, доклад «О состоянии МСП»);</li>
+<li class="plain">рост цифровой грамотности МСП, — 63% ищут места через геосервисы, 36% заведений принимают заказ через сайт или приложение, 8% — через бот в Telegram (Data Insight × ФРиО, июль 2025, n=2 300);</li>
+<li class="plain">доступность для людей с инвалидностью (PWA на любых устройствах, офлайн по QR) — каталог и оплата работают в браузере, без установки приложения.</li>
 </ol>
 </div>
-<p class="tiny" style="margin-top:8px;font-size:20px">Выдержка: <a class="bl-full" href="appendix-b/b4.html" target="_blank" rel="noopener">Полный текст блока Б.4 →</a></p>
-</div></section><section class="slide" data-section="Приложение Б · для регистрации" data-title="Б.5 Долгосрочный эффект — 1/2" data-notes="Часть 1 блока Б.5: устойчивость модели и клиентский актив." data-toc="item" data-anchor=""><div class="head"><div class="eyebrow">Приложение Б · для регистрации</div><h2>Б.5 Долгосрочный эффект — 1/2</h2></div><div class="body">
-<div class="card">
-<p class="tiny" style="margin-bottom:12px">Блок Б.5 · 1 324 символа — в пределах 1500 · справочно, для регистрации</p>
-<ol class="reg-list">
-<li class="plain">SaaS-модель с регулярным доходом → устойчивость 7–10+ лет без разовой субсидии;</li>
-<li class="plain">баллы не сгорают → долгосрочный клиентский актив.</li>
+<p class="tiny" style="margin-top:6px;font-size:18px">Полный текст блока — на отдельной странице: <a class="bl-full" href="appendix-b/b4.html" target="_blank" rel="noopener">Полный текст блока Б.4 →</a></p></div></section><section class="slide" data-section="Приложение Б · для регистрации" data-title="Б.5 Долгосрочный эффект — 1/2" data-notes="Часть 1 блока Б.5: Долгосрочный эффект." data-toc="item" data-anchor=""><div class="head"><div class="eyebrow">Приложение Б · для регистрации</div><h2>Б.5 Долгосрочный эффект — 1/2</h2></div><div class="body"><div class="card apxb">
+<p class="tiny" style="margin-bottom:6px">Блок Б.5 · 1 231 символов — в пределах 1500 · справочно, для регистрации</p>
+<ol class="reg-list compact">
+<li class="plain">SaaS-модель с регулярным доходом → устойчивость 7–10+ лет без разовой субсидии; платформа берёт 10% с факта продаж через неё (СТАРТ — 0 ₽ и 0% до 30 000 ₽ выручки), подписка представителя — 599 ₽/мес, по промокоду амбассадора — 199 ₽/мес;</li>
+<li class="plain">баллы не сгорают → долгосрочный клиентский актив: 1 балл = 1 ₽, вывод через СБП, клиентская база остаётся у бизнеса района и не уходит федеральному агрегатору;</li>
+<li class="plain">Масштабирование через гео-изоляцию и white-label: каждый город — отдельный экземпляр экосистемы со своим каталогом, аудиторией и командой; порог входа — от 10 000 жителей (внутренняя цель), у агрегаторов — от 50 000;</li>
 </ol>
 </div>
-<p class="tiny" style="margin-top:8px;font-size:20px">Выдержка: <a class="bl-full" href="appendix-b/b5.html" target="_blank" rel="noopener">Полный текст блока Б.5 →</a></p>
-</div></section><section class="slide" data-section="Приложение Б · для регистрации" data-title="Б.5 Долгосрочный эффект — 2/2" data-notes="Часть 2 блока Б.5: масштабирование и мультипликативный эффект. Блок целиком — 1 324 символа, в пределах 1500." data-toc="item" data-anchor=""><div class="head"><div class="eyebrow">Приложение Б · для регистрации</div><h2>Б.5 Долгосрочный эффект — 2/2</h2></div><div class="body">
-<div class="card">
-<p class="tiny" style="margin-bottom:12px">Блок Б.5 · продолжение · справочно, для регистрации</p>
-<ol class="reg-list">
-<li class="plain">Масштабирование через гео-изоляцию и white-label.</li>
+<p class="tiny" style="margin-top:6px;font-size:18px">Полный текст блока — на отдельной странице: <a class="bl-full" href="appendix-b/b5.html" target="_blank" rel="noopener">Полный текст блока Б.5 →</a></p></div></section><section class="slide" data-section="Приложение Б · для регистрации" data-title="Б.5 Долгосрочный эффект — 2/2" data-notes="Часть 2 блока Б.5. Блок целиком — 1231 символов, лимит 1500." data-toc="item" data-anchor=""><div class="head"><div class="eyebrow">Приложение Б · для регистрации</div><h2>Б.5 Долгосрочный эффект — 2/2</h2></div><div class="body"><div class="card apxb">
+<p class="tiny" style="margin-bottom:6px">Блок Б.5 · продолжение · справочно, для регистрации</p>
+<ol class="reg-list compact">
+<li class="plain">Инфраструктура одна на район: каталог, заказы, касса 54-ФЗ, эквайринг и лояльность; подключение новой точки — ~5 минут по QR, нового города — ~2 недели.</li>
+<li class="plain">Целевой сценарий: 7 000 точек × 144 000 ₽ = 1,008 млрд ₽ GMV в месяц; для 7 млрд ₽/мес нужно ≈ 1 млн ₽ оборота на точку. Критерии этапа M1: ≥ 50 точек, ≥ 2 000 клиентов, ≥ 6 000 заказов/мес, NPS ≥ 40, GMV ≥ 7,2 млн ₽/мес.</li>
+<li class="plain">Горизонт развития — ROADMAP из 7 этапов, статусы по публичной дорожной карте: готово, в работе, в плане.</li>
 <li class="plain"><b>Мультипликативный эффект:</b></li>
 <li class="dot">смежные отрасли,</li>
 <li class="dot">возврат денег в район,</li>
@@ -1003,8 +991,7 @@ body.dark .slide.accent .lg-dark{display:none}
 <li class="dot">снижение оттока населения.</li>
 </ol>
 </div>
-<p class="tiny" style="margin-top:8px;font-size:20px">Выдержка: <a class="bl-full" href="appendix-b/b5.html" target="_blank" rel="noopener">Полный текст блока Б.5 →</a></p>
-</div></section><section class="slide" data-section="Приложение В · источники" data-title="Приложение В. Источники: каналы заказа и ставки агрегатора" data-notes="Держать под рукой, если попросят источник. Полный список — в файле тезисов." data-toc="item" data-anchor="sources"><div class="head"><div class="eyebrow">Приложение В · источники</div><h2>Приложение В. Источники: каналы заказа и ставки агрегатора</h2></div><div class="body">
+<p class="tiny" style="margin-top:6px;font-size:18px">Полный текст блока — на отдельной странице: <a class="bl-full" href="appendix-b/b5.html" target="_blank" rel="noopener">Полный текст блока Б.5 →</a></p></div></section><section class="slide" data-section="Приложение В · источники" data-title="Приложение В. Источники: каналы заказа и ставки агрегатора" data-notes="Держать под рукой, если попросят источник. Полный список — в файле тезисов." data-toc="item" data-anchor="sources"><div class="head"><div class="eyebrow">Приложение В · источники</div><h2>Приложение В. Источники: каналы заказа и ставки агрегатора</h2></div><div class="body">
 <ul class="src">
 <li><b>Каналы заказа и способы доставки.</b> 49% заведений — агрегатор, 42% — телефон (было 53%), 36% — сайт или приложение, 14% — соцсети, 8% — бот в Telegram; доставка: агрегатор 46%, своя 29%, такси 19%, курьерская 6%. Опрос июль 2025, n=2 300.<br><span class="tiny">Data Insight × ФРиО, «Рынок доставки готовой еды 2025» · <a href="https://datainsight.ru/DI_Restaurant_Delivery_2025">datainsight.ru/DI_Restaurant_Delivery_2025</a></span></li>
 <li><b>Ставки вознаграждения агрегатора.</b> 29,17% без НДС — доставка курьёрами сервиса, 16,67% без НДС — своя доставка или самовывоз; с НДС 22% (с 01.01.2026) — 35,6% и 20,3%. Ставка зависит от способа доставки.<br><span class="tiny">«Порядок вознаграждения» Яндекс Еды · <a href="https://yandex.ru/legal/procedure_fee/ru/">yandex.ru/legal/procedure_fee/ru/</a></span></li>

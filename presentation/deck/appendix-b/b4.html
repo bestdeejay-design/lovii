@@ -145,6 +145,14 @@ ol.num li b{font-weight:800}
 .reg-list.compact{gap:10px}
 .reg-list.compact>li{font-size:24px;line-height:1.32;padding-left:42px}
 .reg-list.compact>li.n::before{font-size:24px}
+/* ── Приложение Б: плотная вёрстка блоков (кегль списка — 24px, не ниже) ── */
+.card.apxb{padding:10px 18px}
+.card.apxb .reg-lead{font-size:24px;line-height:1.24;margin-bottom:6px}
+.card.apxb .reg-list.compact{gap:4px}
+.card.apxb .reg-list.compact>li{font-size:24px;line-height:1.2;padding-left:40px}
+.card.apxb .reg-list.compact>li.n::before{font-size:24px}
+.card.apxb .reg-list.compact>li.dot{padding-left:28px}
+.card.apxb .reg-list.compact>li.dot::before{top:10px}
 /* маркированный список — для разобранных абзацев вне Приложения Б */
 .blist{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px}
 .blist>li{position:relative;padding-left:26px;font-size:26px;line-height:1.36;color:var(--body)}
@@ -389,8 +397,8 @@ body.dark .slide.accent .lg-dark{display:none}
 #toc .hint{margin-top:22px;font-size:13px;color:var(--dim)}
 
 /* ── ссылка на полный текст блока Приложения Б (открывается в соседней вкладке) ── */
-.bl-full{display:inline-block;margin-left:10px;padding:7px 16px;border:1px solid var(--brand);
-  border-radius:999px;background:var(--card);color:var(--brand-deep);font-size:20px;font-weight:800;
+.bl-full{display:inline-block;margin-left:10px;padding:5px 13px;border:1px solid var(--brand);
+  border-radius:999px;background:var(--card);color:var(--brand-deep);font-size:18px;font-weight:800;
   text-decoration:none;letter-spacing:.01em;white-space:nowrap;transition:background .15s,color .15s}
 .bl-full:hover{background:var(--brand-solid);color:#fff;border-color:var(--brand-solid)}
 
@@ -422,23 +430,9 @@ body{display:block;padding:0}
 .apx-back:hover{background:var(--brand-solid);color:#fff;border-color:var(--brand-solid)}
 .apx-eyebrow{font-size:18px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--brand-deep)}
 h1.apx-title{font-family:var(--serif);font-weight:700;font-size:44px;line-height:1.14;margin:0 0 12px}
-.apx-meta{font-size:20px;color:var(--dim);line-height:1.35;margin-bottom:26px}
+.apx-meta{font-size:19px;color:var(--dim);line-height:1.4;margin-bottom:26px}
 .apx-sec-title{font-size:20px;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--dim);margin:0 0 12px}
 .apx-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 24px;margin-bottom:26px}
-.apx-part{margin-bottom:20px}
-.apx-part:last-child{margin-bottom:0}
-.apx-partlabel{font-size:17px;font-weight:800;color:var(--brand-deep);text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px}
-.apx-slot{border:2px dashed var(--brand);background:var(--surface);border-radius:18px;padding:22px 24px;margin-bottom:26px}
-.apx-slot h3{font-size:22px;font-weight:800;color:var(--brand-deep);text-transform:uppercase;letter-spacing:.05em;margin-bottom:10px}
-.apx-slot p{font-size:19px;color:var(--dim);line-height:1.42}
-.apx-slot textarea{width:100%;min-height:250px;margin-top:14px;padding:16px 18px;border:1px solid var(--line);
-  border-radius:12px;background:var(--card);color:var(--ink);font-family:var(--sans);font-size:20px;line-height:1.45;resize:vertical}
-.apx-count{margin-top:10px;font-size:19px;color:var(--dim)}
-.apx-count.over{color:var(--brand-deep);font-weight:800}
-.apx-actions{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap}
-.apx-btn{border:1px solid var(--brand-deep);background:var(--brand-solid);color:#fff;border-radius:999px;
-  padding:9px 18px;font-size:18px;font-weight:700;cursor:pointer;font-family:var(--sans)}
-.apx-btn.ghost{background:var(--card);color:var(--brand-deep)}
 .apx-foot{margin-top:8px;padding-top:22px;border-top:1px solid var(--line);display:flex;justify-content:center}
 .apx-note{font-size:17px;color:var(--dim);margin-top:16px;line-height:1.4;text-align:center}
 </style>
@@ -450,70 +444,29 @@ h1.apx-title{font-family:var(--serif);font-weight:700;font-size:44px;line-height
     <span class="apx-eyebrow">LOVII · Приложение Б</span>
   </div>
   <h1 class="apx-title">Блок Б.4 — Эффект · Приложение Б · LOVII</h1>
-  <p class="apx-meta">Блок Б.4 · 1 132 символа — в пределах 1500 · справочно, для регистрации</p>
+  <p class="apx-meta">Источник данных: проектная документация LOVII; Росстат (07.02.2025), «Порядок вознаграждения» Яндекс Еды, Data Insight × ФРиО (июль 2025, n=2 300), РОМИР (n=1 600), МЭР России — доклад «О состоянии МСП».</p>
 
-  <p class="apx-sec-title">Текст блока на слайдах деки</p>
+  <p class="apx-sec-title">Полный текст блока</p>
   <div class="apx-card">
-    <div class="apx-part"><div class="apx-partlabel">Часть 1 из 2</div><div class="reg-lead">Экономический эффект:</div>
-<ol class="reg-list">
-<li class="plain">нагрузка на точку падает с 20–45% до ~10%.</li>
-<li class="plain">Возврат оборота и клиентских данных в район.</li>
-<li class="plain">Рост среднего чека за счёт кросс-лояльности.</li>
-<li class="plain">Онбординг за ~5 минут.</li>
-</ol></div>
-    <div class="apx-part"><div class="apx-partlabel">Часть 2 из 2</div><div class="reg-lead">Социальный эффект:</div>
-<ol class="reg-list">
-<li class="plain">сохранение рабочих мест,</li>
-<li class="plain">рост цифровой грамотности МСП,</li>
-<li class="plain">доступность для людей с инвалидностью (PWA на любых устройствах, офлайн по QR).</li>
-</ol></div>
+<div class="reg-lead">Экономический эффект:</div><ol class="reg-list compact">
+<li class="plain">нагрузка на точку падает с 20–45% до ~10%: ставки агрегаторов — 29,17% и 16,67% без НДС по способу доставки, с НДС 22% (с 01.01.2026) — 35,6% и 20,3%. Пулы LOVII — 6,84% по карте и 9,3% по СБП.</li>
+<li class="plain">Возврат оборота и клиентских данных в район: оборот общепита России 2024 — 3,44 трлн ₽ (+9,0%), розницы — 55,6 трлн ₽ (+7,2%) (Росстат, 07.02.2025).</li>
+<li class="plain">Рост среднего чека за счёт кросс-лояльности: баллы 1 = 1 ₽ не сгорают и конвертируются между точками района. 92% пользователей геосервисов приходят в заведение, увидев его на карте (РОМИР, n=1 600).</li>
+<li class="plain">Онбординг за ~5 минут: каталог, приём оплаты и фискализация в одном контуре, точке не нужно настраивать своё ПО. Витрина работает в браузере — установка приложения не требуется.</li>
+<li class="plain">сохранение рабочих мест, — в МСП занято 39% (29,3 млн человек), доход микросубъекта — в среднем до 13 млн ₽ в год (МЭР России, доклад «О состоянии МСП»);</li>
+<li class="plain">рост цифровой грамотности МСП, — 63% ищут места через геосервисы, 36% заведений принимают заказ через сайт или приложение, 8% — через бот в Telegram (Data Insight × ФРиО, июль 2025, n=2 300);</li>
+<li class="plain">доступность для людей с инвалидностью (PWA на любых устройствах, офлайн по QR) — каталог и оплата работают в браузере, без установки приложения.</li>
+</ol>
   </div>
 
-  <div class="apx-slot">
-    <h3>Полный текст блока — вставьте текст владельца в этот блок</h3>
-    <p>Лимит блока: 1500 символов. Счётчик считает длину вставленного текста.
-       Текст сохраняется в этом браузере: скопируйте его кнопкой ниже и вставьте
-       в исходник сборки деки, чтобы он попал в публикацию.</p>
-    <textarea id="fulltext" placeholder="Вставьте полный текст блока Б.4 здесь"></textarea>
-    <div class="apx-count" id="apx-count">Введено: 0 / 1500 символов</div>
-    <div class="apx-actions">
-      <button class="apx-btn" type="button" id="apx-copy">Скопировать текст</button>
-      <button class="apx-btn ghost" type="button" id="apx-clear">Очистить</button>
-    </div>
-  </div>
-
+  <p class="apx-note">Страница собрана из того же исходника, что и дека: build-deck.py · текст блока — дословно как на слайдах.</p>
   <div class="apx-foot">
     <a class="apx-back" href="#" data-back>← Вернуться к слайду 32</a>
   </div>
-  <p class="apx-note">Страница собрана из того же исходника, что и дека: build-deck.py · тексты блоков не меняются автоматически.</p>
 </div>
 <script>
 (function(){
-  var SLIDE=32, LIMIT=1500, KEY='lovii-appendix-b-b4';
-  var ta=document.getElementById('fulltext'), cnt=document.getElementById('apx-count');
-  function upd(){
-    var n=ta.value.length;
-    cnt.textContent='Введено: '+n+' / '+LIMIT+' символов'+(n>LIMIT?' — превышен лимит':'');
-    cnt.className=(n>LIMIT)?'apx-count over':'apx-count';
-  }
-  try{var s=localStorage.getItem(KEY); if(s&&!ta.value) ta.value=s;}catch(e){}
-  ta.addEventListener('input',function(){
-    upd(); try{localStorage.setItem(KEY,ta.value);}catch(e){}
-  });
-  upd();
-  var copyBtn=document.getElementById('apx-copy');
-  copyBtn.addEventListener('click',function(){
-    ta.focus(); ta.setSelectionRange(0,ta.value.length);
-    var ok=function(){copyBtn.textContent='Скопировано';
-      setTimeout(function(){copyBtn.textContent='Скопировать текст';},1600);};
-    try{
-      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(ta.value).then(ok,function(){document.execCommand('copy');ok();});}
-      else{document.execCommand('copy');ok();}
-    }catch(e){ok();}
-  });
-  document.getElementById('apx-clear').addEventListener('click',function(){
-    ta.value=''; upd(); try{localStorage.removeItem(KEY);}catch(e){} ta.focus();
-  });
+  var SLIDE=32;
   // адрес деки: страница открыта из деки → берём referrer; иначе — путь рядом с каталогом
   function deckUrl(){
     var ref=(document.referrer||'').split('#')[0];
@@ -523,19 +476,11 @@ h1.apx-title{font-family:var(--serif);font-weight:700;font-size:44px;line-height
   }
   function back(e){
     if(e) e.preventDefault();
-    var url=deckUrl();
-    if(window.opener&&!window.opener.closed){
-      try{window.opener.location.hash='#'+SLIDE; window.opener.focus();}catch(err){}
-      try{window.close();}catch(err){}
-      setTimeout(function(){if(!window.closed) location.href=url;},350);
-    }else{
-      location.href=url;
-    }
+    location.href=deckUrl();
   }
   var links=document.querySelectorAll('[data-back]');
   for(var i=0;i<links.length;i++) links[i].addEventListener('click',back);
-  // хук для автотестов: адрес возврата и номер слайда
-  window.__loviiAppendix={slide:SLIDE,limit:LIMIT,deckUrl:deckUrl,back:back};
+  window.__loviiAppendix={slide:SLIDE,deckUrl:deckUrl,back:back};
 })();
 </script>
 </body>
