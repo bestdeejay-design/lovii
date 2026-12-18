@@ -402,6 +402,144 @@ body.dark .slide.accent .lg-dark{display:none}
   text-decoration:none;letter-spacing:.01em;white-space:nowrap;transition:background .15s,color .15s}
 .bl-full:hover{background:var(--brand-solid);color:#fff;border-color:var(--brand-solid)}
 
+
+/* ═══ режим чтения: дека как вертикальный документ (только экран) ═══ */
+@media screen{
+body.read-mode{overflow-x:hidden;overflow-y:auto;padding-bottom:104px;background:var(--bg)}
+body.read-mode #stage{position:static!important;display:block!important;overflow:visible;padding:0 12px}
+body.read-mode #deck{width:100%!important;max-width:100%;height:auto!important;transform:none!important;display:block;margin:0}
+body.read-mode #hud,body.read-mode #progress,body.read-mode #notes{display:none!important}
+body.read-mode .slide{position:relative!important;inset:auto!important;display:block!important;opacity:1!important;
+  width:100%!important;height:auto!important;min-height:0!important;max-width:100%;overflow:visible;
+  padding:26px 16px 30px;margin:0 0 22px;border-bottom:1px solid var(--line);
+  animation:none!important;transform:none!important;box-shadow:none;scroll-margin-top:14px}
+body.read-mode .slide:last-of-type{margin-bottom:0}
+body.read-mode .slide.read-current{outline:2px solid var(--brand);outline-offset:-2px;border-radius:14px}
+body.read-mode .slide.read-current::before{content:"сейчас вы";position:absolute;top:10px;right:12px;
+  font:800 11px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--brand-deep);
+  background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px 10px}
+body.read-mode .head{margin-bottom:10px}
+body.read-mode .body{overflow:visible!important;display:block;flex:none;min-height:0;margin-top:12px}
+body.read-mode .slide.vcenter .body,body.read-mode .slide.center .body{margin-top:12px}
+body.read-mode .deck-mark{position:static;width:52px;height:52px;margin:0 0 14px auto;border-radius:14px}
+body.read-mode .deck-logo svg{height:40px}
+body.read-mode .rule{margin:12px 0}
+/* ── типографика под телефон ── */
+body.read-mode h1{font-size:30px;line-height:1.15}
+body.read-mode h2{font-size:27px;line-height:1.16}
+body.read-mode h3{font-size:20px;line-height:1.25;margin-bottom:8px}
+body.read-mode .eyebrow{font-size:13px;letter-spacing:.1em;margin-bottom:8px}
+body.read-mode .lead{font-size:17px;line-height:1.45;max-width:none}
+body.read-mode .sub{font-size:14px;line-height:1.45;margin-top:8px}
+body.read-mode .tiny{font-size:14px;line-height:1.45}
+body.read-mode .dict>li{font-size:16px;line-height:1.4}
+body.read-mode .src>li{font-size:15px;line-height:1.4;overflow-wrap:anywhere}
+body.read-mode a{overflow-wrap:anywhere}
+body.read-mode li{overflow-wrap:break-word}
+body.read-mode .src .tiny{font-size:14px}
+body.read-mode ul.big{gap:10px}
+body.read-mode ul.big li{font-size:17px;line-height:1.4;padding-left:26px}
+body.read-mode ul.big li::before{top:10px;width:9px;height:9px}
+body.read-mode ul.small li{font-size:16px;line-height:1.42;margin-bottom:8px}
+body.read-mode ol.num{gap:10px}
+body.read-mode ol.num li{font-size:16px;line-height:1.4;padding-left:44px}
+body.read-mode ol.num li::before{width:32px;height:32px;font-size:17px}
+body.read-mode .reg-lead{font-size:16px;line-height:1.45;margin-bottom:8px}
+body.read-mode .reg-list{gap:8px}
+body.read-mode .reg-list>li{font-size:16px;line-height:1.42;padding-left:30px}
+body.read-mode .reg-list>li.n::before{font-size:16px}
+body.read-mode .reg-list.compact>li{font-size:15px;line-height:1.4;padding-left:28px}
+body.read-mode .reg-list.compact>li.n::before{font-size:15px}
+body.read-mode .reg-list>li.dot{padding-left:22px}
+body.read-mode .blist{gap:6px}
+body.read-mode .blist>li{font-size:16px;line-height:1.42;padding-left:22px}
+body.read-mode .card.apxb .reg-lead{font-size:15px}
+body.read-mode .card.apxb .reg-list.compact>li{font-size:15px;padding-left:26px}
+/* карточки */
+body.read-mode .grid2,body.read-mode .grid3,body.read-mode .grid4,
+body.read-mode .compare,body.read-mode .numbers{grid-template-columns:1fr!important;gap:12px}
+body.read-mode .card{padding:16px;border-radius:14px}
+body.read-mode .card h4,body.read-mode .card.plain h4,body.read-mode .card h4.role{font-size:19px;margin-bottom:6px}
+body.read-mode .card p{font-size:16px;line-height:1.42}
+body.read-mode .card p.sm{font-size:15px}
+body.read-mode .card .k{font-size:30px;margin-bottom:6px;white-space:normal}
+body.read-mode .card ul li{font-size:15px;line-height:1.4;margin-bottom:6px}
+body.read-mode .card ul.blist>li,body.read-mode .card ul.blist.blist-lg>li,
+body.read-mode .card ul.blist.blist-md>li,body.read-mode .card ul.blist.blist-sm>li{font-size:15px}
+body.read-mode .card ul.blist.role>li,body.read-mode .card ul.blist.role{font-size:14px}
+body.read-mode .compare .card{padding:16px}
+body.read-mode .role-money{flex-wrap:wrap;gap:8px}
+body.read-mode .role-money span{font-size:14px;white-space:normal}
+body.read-mode .role-money b{font-size:17px}
+body.read-mode .bl-full{font-size:14px;padding:6px 12px}
+/* числа и метрики */
+body.read-mode .stat{padding:16px 18px;border-radius:14px}
+body.read-mode .stat .v{font-size:34px;white-space:normal}
+body.read-mode .stat .l{font-size:14px;margin-top:8px}
+body.read-mode .numbers .n1{padding:12px 14px}
+body.read-mode .numbers .n1 .v{font-size:26px}
+body.read-mode .numbers .n1 .l{font-size:13px}
+/* таблицы — прокрутка внутри обёртки, страница не разъезжается */
+body.read-mode table{font-size:13px;border-radius:12px;overflow:visible}
+body.read-mode th{font-size:12px;padding:9px 11px}
+body.read-mode td{padding:10px 11px;line-height:1.35}
+body.read-mode table.splittbl{font-size:13px}
+body.read-mode table.splittbl th{font-size:12px;padding:7px 10px}
+body.read-mode .tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;margin:0 -2px}
+body.read-mode .tblwrap table{min-width:460px}
+/* подсказка о прокрутке таблицы — только в режиме чтения */
+.tblhint{display:none;font-size:14px;color:var(--dim);margin:8px 0 0;line-height:1.3}
+body.read-mode .tblhint{display:block;margin:6px 0 0}
+/* схемы и полосы */
+body.read-mode .flow{flex-direction:column;gap:8px}
+body.read-mode .flow-node{padding:14px}
+body.read-mode .flow-node .t{font-size:17px;margin-bottom:5px}
+body.read-mode .flow-node .d{font-size:15px}
+body.read-mode .flow-arrow{transform:rotate(90deg);padding:2px 0;font-size:22px}
+body.read-mode .flow.compact .flow-node .t{font-size:15px}
+body.read-mode .flow.compact .flow-node .d{font-size:14px}
+body.read-mode .loadstrip{height:auto;flex-direction:column;margin-top:12px}
+body.read-mode .loadstrip div{padding:8px 10px;font-size:13px}
+body.read-mode .bench{grid-template-columns:1fr;gap:8px}
+body.read-mode .bench-label{font-size:15px}
+body.read-mode .bench-track{height:22px}
+body.read-mode .bench-val{font-size:16px;text-align:left}
+body.read-mode .bench-sub{grid-column:1/-1;font-size:13px;margin-top:0;padding-left:0}
+/* таймлайн, цитаты */
+body.read-mode .timeline{padding-left:22px}
+body.read-mode .timeline li{padding-bottom:10px}
+body.read-mode .timeline .when{font-size:12px}
+body.read-mode .timeline .what{font-size:16px}
+body.read-mode .quote{font-size:20px;padding:20px 22px;border-radius:14px}
+body.read-mode .quote.small{font-size:18px;padding:16px 18px}
+body.read-mode .title-slide h1{font-size:30px;max-width:none}
+body.read-mode .title-meta{gap:14px;margin-top:18px}
+body.read-mode .title-meta div,body.read-mode .title-meta b,body.read-mode .brandmark{font-size:13px}
+/* оглавление на телефоне */
+body.read-mode #toc{padding:22px 16px}
+body.read-mode #toc ol{grid-template-columns:1fr}
+body.read-mode #toc li{font-size:15px}
+/* ── мобильная панель навигации ── */
+#readbar{position:fixed;left:0;right:0;bottom:0;z-index:36;display:none;align-items:center;gap:6px;
+  padding:8px 10px;background:var(--card);border-top:1px solid var(--line);
+  box-shadow:0 -2px 10px rgba(0,0,0,.08)}
+body.read-mode #readbar{display:flex}
+#readbar .rb-cur{font:800 13px/1 var(--sans);color:var(--ink);white-space:nowrap}
+#readbar button,#readbar a{font-family:var(--sans);font-size:13px;line-height:1;padding:11px 10px;min-height:44px;
+  display:inline-flex;align-items:center;justify-content:center;border-radius:12px;cursor:pointer;
+  border:1px solid var(--line);background:var(--surface);color:var(--ink);text-decoration:none;white-space:nowrap}
+#readbar .rb-grow{flex:1}
+body.dark #readbar{background:var(--t-card);border-color:var(--t-line)}
+body.dark #readbar button,body.dark #readbar a{background:var(--t-surface);border-color:var(--t-line);color:var(--t-ink)}
+#toread{position:fixed;right:14px;bottom:16px;z-index:36;display:none;align-items:center;gap:8px;
+  font:800 15px/1 var(--sans);color:#fff;background:var(--brand-solid);border:0;border-radius:999px;
+  padding:13px 18px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.22)}
+@media screen and (max-width:900px){
+  #toread{display:inline-flex}
+  body.read-mode #toread{display:none}
+}
+}
+
 /* ── печать ── */
 @media print{
   @page{size:297mm 167mm;margin:0}
@@ -417,7 +555,7 @@ body.dark .slide.accent .lg-dark{display:none}
     width:1280px;height:720px;padding:40px 52px 54px;zoom:0.876;
     page-break-after:always;break-after:page;animation:none}
   .slide:last-child{page-break-after:auto}
-  #hud,#progress,#toc,#notes{display:none!important}
+  #hud,#progress,#toc,#notes,#readbar,#toread{display:none!important}
 }
 </style>
 <style>
@@ -435,6 +573,23 @@ h1.apx-title{font-family:var(--serif);font-weight:700;font-size:44px;line-height
 .apx-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 24px;margin-bottom:26px}
 .apx-foot{margin-top:8px;padding-top:22px;border-top:1px solid var(--line);display:flex;justify-content:center}
 .apx-note{font-size:17px;color:var(--dim);margin-top:16px;line-height:1.4;text-align:center}
+/* телефон: читаемость страницы блока */
+@media screen and (max-width:640px){
+  .apx-wrap{padding:18px 16px 44px}
+  .apx-bar{flex-direction:column;align-items:flex-start;gap:12px;margin-bottom:18px}
+  .apx-back{min-height:44px;padding:12px 18px;font-size:16px;width:100%;justify-content:center}
+  h1.apx-title{font-size:28px;line-height:1.18}
+  .apx-meta{font-size:15px;margin-bottom:18px}
+  .apx-sec-title{font-size:16px;margin-bottom:10px}
+  .apx-card{padding:16px 18px;margin-bottom:20px;border-radius:14px}
+  .apx-note{font-size:14px}
+  .reg-lead{font-size:16px;line-height:1.45;margin-bottom:8px}
+  .reg-list{gap:8px}
+  .reg-list>li{font-size:16px;line-height:1.42;padding-left:28px}
+  .reg-list.compact>li{font-size:16px;line-height:1.42;padding-left:26px}
+  .reg-list>li.n::before,.reg-list.compact>li.n::before{font-size:16px}
+  .apx-slot textarea{font-size:16px}
+}
 </style>
 </head>
 <body>

@@ -402,6 +402,144 @@ body.dark .slide.accent .lg-dark{display:none}
   text-decoration:none;letter-spacing:.01em;white-space:nowrap;transition:background .15s,color .15s}
 .bl-full:hover{background:var(--brand-solid);color:#fff;border-color:var(--brand-solid)}
 
+
+/* ═══ режим чтения: дека как вертикальный документ (только экран) ═══ */
+@media screen{
+body.read-mode{overflow-x:hidden;overflow-y:auto;padding-bottom:104px;background:var(--bg)}
+body.read-mode #stage{position:static!important;display:block!important;overflow:visible;padding:0 12px}
+body.read-mode #deck{width:100%!important;max-width:100%;height:auto!important;transform:none!important;display:block;margin:0}
+body.read-mode #hud,body.read-mode #progress,body.read-mode #notes{display:none!important}
+body.read-mode .slide{position:relative!important;inset:auto!important;display:block!important;opacity:1!important;
+  width:100%!important;height:auto!important;min-height:0!important;max-width:100%;overflow:visible;
+  padding:26px 16px 30px;margin:0 0 22px;border-bottom:1px solid var(--line);
+  animation:none!important;transform:none!important;box-shadow:none;scroll-margin-top:14px}
+body.read-mode .slide:last-of-type{margin-bottom:0}
+body.read-mode .slide.read-current{outline:2px solid var(--brand);outline-offset:-2px;border-radius:14px}
+body.read-mode .slide.read-current::before{content:"сейчас вы";position:absolute;top:10px;right:12px;
+  font:800 11px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--brand-deep);
+  background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px 10px}
+body.read-mode .head{margin-bottom:10px}
+body.read-mode .body{overflow:visible!important;display:block;flex:none;min-height:0;margin-top:12px}
+body.read-mode .slide.vcenter .body,body.read-mode .slide.center .body{margin-top:12px}
+body.read-mode .deck-mark{position:static;width:52px;height:52px;margin:0 0 14px auto;border-radius:14px}
+body.read-mode .deck-logo svg{height:40px}
+body.read-mode .rule{margin:12px 0}
+/* ── типографика под телефон ── */
+body.read-mode h1{font-size:30px;line-height:1.15}
+body.read-mode h2{font-size:27px;line-height:1.16}
+body.read-mode h3{font-size:20px;line-height:1.25;margin-bottom:8px}
+body.read-mode .eyebrow{font-size:13px;letter-spacing:.1em;margin-bottom:8px}
+body.read-mode .lead{font-size:17px;line-height:1.45;max-width:none}
+body.read-mode .sub{font-size:14px;line-height:1.45;margin-top:8px}
+body.read-mode .tiny{font-size:14px;line-height:1.45}
+body.read-mode .dict>li{font-size:16px;line-height:1.4}
+body.read-mode .src>li{font-size:15px;line-height:1.4;overflow-wrap:anywhere}
+body.read-mode a{overflow-wrap:anywhere}
+body.read-mode li{overflow-wrap:break-word}
+body.read-mode .src .tiny{font-size:14px}
+body.read-mode ul.big{gap:10px}
+body.read-mode ul.big li{font-size:17px;line-height:1.4;padding-left:26px}
+body.read-mode ul.big li::before{top:10px;width:9px;height:9px}
+body.read-mode ul.small li{font-size:16px;line-height:1.42;margin-bottom:8px}
+body.read-mode ol.num{gap:10px}
+body.read-mode ol.num li{font-size:16px;line-height:1.4;padding-left:44px}
+body.read-mode ol.num li::before{width:32px;height:32px;font-size:17px}
+body.read-mode .reg-lead{font-size:16px;line-height:1.45;margin-bottom:8px}
+body.read-mode .reg-list{gap:8px}
+body.read-mode .reg-list>li{font-size:16px;line-height:1.42;padding-left:30px}
+body.read-mode .reg-list>li.n::before{font-size:16px}
+body.read-mode .reg-list.compact>li{font-size:15px;line-height:1.4;padding-left:28px}
+body.read-mode .reg-list.compact>li.n::before{font-size:15px}
+body.read-mode .reg-list>li.dot{padding-left:22px}
+body.read-mode .blist{gap:6px}
+body.read-mode .blist>li{font-size:16px;line-height:1.42;padding-left:22px}
+body.read-mode .card.apxb .reg-lead{font-size:15px}
+body.read-mode .card.apxb .reg-list.compact>li{font-size:15px;padding-left:26px}
+/* карточки */
+body.read-mode .grid2,body.read-mode .grid3,body.read-mode .grid4,
+body.read-mode .compare,body.read-mode .numbers{grid-template-columns:1fr!important;gap:12px}
+body.read-mode .card{padding:16px;border-radius:14px}
+body.read-mode .card h4,body.read-mode .card.plain h4,body.read-mode .card h4.role{font-size:19px;margin-bottom:6px}
+body.read-mode .card p{font-size:16px;line-height:1.42}
+body.read-mode .card p.sm{font-size:15px}
+body.read-mode .card .k{font-size:30px;margin-bottom:6px;white-space:normal}
+body.read-mode .card ul li{font-size:15px;line-height:1.4;margin-bottom:6px}
+body.read-mode .card ul.blist>li,body.read-mode .card ul.blist.blist-lg>li,
+body.read-mode .card ul.blist.blist-md>li,body.read-mode .card ul.blist.blist-sm>li{font-size:15px}
+body.read-mode .card ul.blist.role>li,body.read-mode .card ul.blist.role{font-size:14px}
+body.read-mode .compare .card{padding:16px}
+body.read-mode .role-money{flex-wrap:wrap;gap:8px}
+body.read-mode .role-money span{font-size:14px;white-space:normal}
+body.read-mode .role-money b{font-size:17px}
+body.read-mode .bl-full{font-size:14px;padding:6px 12px}
+/* числа и метрики */
+body.read-mode .stat{padding:16px 18px;border-radius:14px}
+body.read-mode .stat .v{font-size:34px;white-space:normal}
+body.read-mode .stat .l{font-size:14px;margin-top:8px}
+body.read-mode .numbers .n1{padding:12px 14px}
+body.read-mode .numbers .n1 .v{font-size:26px}
+body.read-mode .numbers .n1 .l{font-size:13px}
+/* таблицы — прокрутка внутри обёртки, страница не разъезжается */
+body.read-mode table{font-size:13px;border-radius:12px;overflow:visible}
+body.read-mode th{font-size:12px;padding:9px 11px}
+body.read-mode td{padding:10px 11px;line-height:1.35}
+body.read-mode table.splittbl{font-size:13px}
+body.read-mode table.splittbl th{font-size:12px;padding:7px 10px}
+body.read-mode .tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;margin:0 -2px}
+body.read-mode .tblwrap table{min-width:460px}
+/* подсказка о прокрутке таблицы — только в режиме чтения */
+.tblhint{display:none;font-size:14px;color:var(--dim);margin:8px 0 0;line-height:1.3}
+body.read-mode .tblhint{display:block;margin:6px 0 0}
+/* схемы и полосы */
+body.read-mode .flow{flex-direction:column;gap:8px}
+body.read-mode .flow-node{padding:14px}
+body.read-mode .flow-node .t{font-size:17px;margin-bottom:5px}
+body.read-mode .flow-node .d{font-size:15px}
+body.read-mode .flow-arrow{transform:rotate(90deg);padding:2px 0;font-size:22px}
+body.read-mode .flow.compact .flow-node .t{font-size:15px}
+body.read-mode .flow.compact .flow-node .d{font-size:14px}
+body.read-mode .loadstrip{height:auto;flex-direction:column;margin-top:12px}
+body.read-mode .loadstrip div{padding:8px 10px;font-size:13px}
+body.read-mode .bench{grid-template-columns:1fr;gap:8px}
+body.read-mode .bench-label{font-size:15px}
+body.read-mode .bench-track{height:22px}
+body.read-mode .bench-val{font-size:16px;text-align:left}
+body.read-mode .bench-sub{grid-column:1/-1;font-size:13px;margin-top:0;padding-left:0}
+/* таймлайн, цитаты */
+body.read-mode .timeline{padding-left:22px}
+body.read-mode .timeline li{padding-bottom:10px}
+body.read-mode .timeline .when{font-size:12px}
+body.read-mode .timeline .what{font-size:16px}
+body.read-mode .quote{font-size:20px;padding:20px 22px;border-radius:14px}
+body.read-mode .quote.small{font-size:18px;padding:16px 18px}
+body.read-mode .title-slide h1{font-size:30px;max-width:none}
+body.read-mode .title-meta{gap:14px;margin-top:18px}
+body.read-mode .title-meta div,body.read-mode .title-meta b,body.read-mode .brandmark{font-size:13px}
+/* оглавление на телефоне */
+body.read-mode #toc{padding:22px 16px}
+body.read-mode #toc ol{grid-template-columns:1fr}
+body.read-mode #toc li{font-size:15px}
+/* ── мобильная панель навигации ── */
+#readbar{position:fixed;left:0;right:0;bottom:0;z-index:36;display:none;align-items:center;gap:6px;
+  padding:8px 10px;background:var(--card);border-top:1px solid var(--line);
+  box-shadow:0 -2px 10px rgba(0,0,0,.08)}
+body.read-mode #readbar{display:flex}
+#readbar .rb-cur{font:800 13px/1 var(--sans);color:var(--ink);white-space:nowrap}
+#readbar button,#readbar a{font-family:var(--sans);font-size:13px;line-height:1;padding:11px 10px;min-height:44px;
+  display:inline-flex;align-items:center;justify-content:center;border-radius:12px;cursor:pointer;
+  border:1px solid var(--line);background:var(--surface);color:var(--ink);text-decoration:none;white-space:nowrap}
+#readbar .rb-grow{flex:1}
+body.dark #readbar{background:var(--t-card);border-color:var(--t-line)}
+body.dark #readbar button,body.dark #readbar a{background:var(--t-surface);border-color:var(--t-line);color:var(--t-ink)}
+#toread{position:fixed;right:14px;bottom:16px;z-index:36;display:none;align-items:center;gap:8px;
+  font:800 15px/1 var(--sans);color:#fff;background:var(--brand-solid);border:0;border-radius:999px;
+  padding:13px 18px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.22)}
+@media screen and (max-width:900px){
+  #toread{display:inline-flex}
+  body.read-mode #toread{display:none}
+}
+}
+
 /* ── печать ── */
 @media print{
   @page{size:297mm 167mm;margin:0}
@@ -417,7 +555,7 @@ body.dark .slide.accent .lg-dark{display:none}
     width:1280px;height:720px;padding:40px 52px 54px;zoom:0.876;
     page-break-after:always;break-after:page;animation:none}
   .slide:last-child{page-break-after:auto}
-  #hud,#progress,#toc,#notes{display:none!important}
+  #hud,#progress,#toc,#notes,#readbar,#toread{display:none!important}
 }
 </style>
 </head>
@@ -722,14 +860,14 @@ body.dark .slide.accent .lg-dark{display:none}
 </div>
 <p class="tiny" style="margin-top:10px">Ставки агрегатора — «Порядок вознаграждения» Яндекс Еды: <b>29,17%</b> и <b>16,67%</b> без НДС, по способу доставки; НДС 22% — с 01.01.2026. Нагрузка LOVII — финмодель v2.3. Чек 1 500 ₽ — условный пример.</p>
 </div></section><section class="slide vartable accent legal" data-section="4. Юридическая конструкция и бухгалтерия" data-title="Три юридические конструкции — и почему агентская" data-notes="Самый плотный слайд. Таблицу не читать — рассказать про третий столбец. Ключ: порог входа падает, поэтому в район приходит в разы больше точек. Формулировка про риск — сравнительная, а не «риски закрыты»: итоговую квалификацию даёт юрист." data-toc="item" data-anchor="legal"><div class="head"><div class="eyebrow">4. Юридическая конструкция и бухгалтерия</div><h2>Три юридические конструкции — и почему агентская</h2></div><div class="body">
-<table>
+<div class="tblwrap"><table>
 <thead><tr><th style="width:24%">Модель</th><th>Вход для точки</th><th>Регуляторный риск</th><th>Лояльность</th></tr></thead>
 <tbody>
 <tr class="alt"><td><b>Платёжный агент</b> · 103-ФЗ</td><td>Низкий</td><td class="risk"><b>Выше:</b> чужие деньги, ПОД/ФТ</td><td>Возможна</td></tr>
 <tr class="alt"><td><b>Чистый SaaS</b></td><td><b>500 тыс.–2 млн ₽</b> + юрист</td><td>Ниже</td><td class="no"><b>Невозможна</b> — своя программа у точки</td></tr>
 <tr class="chosen"><td class="name"><b>Агентская схема</b> · гл. 52 ГК РФ<br><span class="badge">ВЫБРАНО</span><br><span class="arrow">← выбрано</span></td><td><b>Низкий:</b> точке не нужна своя ККТ</td><td>Расчёты — через номинальный счёт агента и банк</td><td class="pick"><b>Единая по району</b></td></tr>
 </tbody>
-</table>
+</table></div><p class="tblhint">таблица прокручивается вбок</p>
 </div></section><section class="slide legal" data-section="4. Юридическая конструкция и бухгалтерия" data-title="Как двигаются деньги" data-notes="Ключевая схема всей лекции. Вести пальцем по цепочке: покупатель → номинальный счёт → расщепление банком → 90/10. Честно разводить: что подтверждено договором, а что ещё в работе." data-toc="item" data-anchor=""><div class="head"><div class="eyebrow">4. Юридическая конструкция и бухгалтерия</div><h2>Как двигаются деньги</h2></div><div class="body">
 <div class="flow">
   <div class="flow-node"><div class="t">Покупатель</div><div class="d">оплата картой / СБП</div></div>
@@ -750,7 +888,7 @@ body.dark .slide.accent .lg-dark{display:none}
 </div>
 <p class="sub" style="margin-top:12px">Платформа не держит деньги клиентов → нет статуса платёжного агента по 103‑ФЗ.</p>
 </div></section><section class="slide legal" data-section="4. Юридическая конструкция и бухгалтерия" data-title="Что остаётся на точке, а что делает платформа" data-notes="Главный слайд для бухгалтера: что исчезает из его задачи при подключении к LOVII. Столбец статуса обязателен: фискализация и чеки пока не в работе, а эквайринг — да." data-toc="item" data-anchor=""><div class="head"><div class="eyebrow">4. Юридическая конструкция и бухгалтерия</div><h2>Что остаётся на точке, а что делает платформа</h2></div><div class="body">
-<table class="splittbl">
+<div class="tblwrap"><table class="splittbl">
 <thead><tr><th style="width:24%">Элемент</th><th style="width:28%">Было у точки</th><th>Стало с LOVII</th><th style="width:20%">Статус</th></tr></thead>
 <tbody>
 <tr><td><b>Эквайринг</b></td><td>Свой договор и терминал</td><td>Номинальный счёт Агента, расщепляет банк</td><td class="ok">готово</td></tr>
@@ -759,7 +897,7 @@ body.dark .slide.accent .lg-dark{display:none}
 <tr><td><b>Лояльность</b></td><td>Своя программа на точке</td><td>Единые баллы района</td><td class="ok">готово</td></tr>
 <tr><td><b>Доставка</b></td><td>Свои курьеры или никаких</td><td>Самовывоз, доставка точкой</td><td class="work">курьеры: план</td></tr>
 </tbody>
-</table>
+</table></div><p class="tblhint">таблица прокручивается вбок</p>
 <p class="tiny" style="margin-top:10px">Статусы — по публичной дорожной карте платформы.</p>
 </div></section><section class="slide accent legal" data-section="4. Юридическая конструкция и бухгалтерия" data-title="Что подтверждено, а что открыто" data-notes="Ключевой слайд для зала юристов и бухгалтеров. Ничего не выдаём за закрытое: открытые вопросы называем сами — так выглядит сильнее, чем «риски закрыты»." data-toc="item" data-anchor=""><div class="head"><div class="eyebrow">4. Юридическая конструкция и бухгалтерия</div><h2>Что подтверждено, а что открыто</h2></div><div class="body">
 <div class="grid3" style="gap:10px 18px">
@@ -794,14 +932,14 @@ body.dark .slide.accent .lg-dark{display:none}
   <div class="flow-arrow">→</div>
   <div class="flow-node"><div class="t">Оборот точек</div><div class="d">пул платформы растёт</div></div>
 </div>
-<table class="splittbl" style="margin-top:8px">
+<div class="tblwrap"><table class="splittbl" style="margin-top:8px">
   <thead><tr><th>Получатель</th><th>Доля</th><th>Что входит в долю</th><th>За что отвечает</th></tr></thead>
   <tbody>
     <tr><td><b>Компания LOVII</b></td><td><b>40%</b></td><td>40% пула платформы</td><td>Платформа и инфраструктура</td></tr>
     <tr><td><b>Представитель</b></td><td><b>40%</b></td><td>пул своих точек + 10% суммы кэшбэка</td><td>Маркетинг и поддержка сети</td></tr>
     <tr><td><b>Амбассадор</b></td><td><b>20%</b></td><td>пул сети + 5% суммы кэшбэка</td><td>Маркетинг и поддержка сети</td></tr>
   </tbody>
-</table>
+</table></div><p class="tblhint">таблица прокручивается вбок</p>
 <p class="tiny" style="margin-top:8px;font-size:22px">База: пул платформы — 6,84% оборота точки по карте и 9,3% по СБП. Правила зафиксированы в документах платформы — задним числом не меняются. Источник: lovii.ru, «Партнёрам» и «Амбассадорам»; расчёты — финмодель v2.3.</p>
 </div></section><section class="slide" data-section="5. Экономика и партнёрская модель" data-title="Представитель и амбассадор: роли и доход" data-notes="Два слайда объединены в один. Представитель — не «продавец лицензий», а человек, который находит точки и ведёт их оборот. Амбассадор — уровень выше: не свои точки, а сеть представителей, и его доход — доля от пула всей сети." data-toc="item" data-anchor=""><div class="head"><div class="eyebrow">5. Экономика и партнёрская модель</div><h2>Представитель и амбассадор: роли и доход</h2></div><div class="body">
 <p class="lead" style="font-size:24px;max-width:none">Доход привязан к обороту подключённых точек, а не к вступительным взносам.</p>
@@ -1237,6 +1375,17 @@ body.dark .slide.accent .lg-dark{display:none}
 </div>
 <div id="notes"></div>
 
+<div id="readbar">
+  <span class="rb-cur" id="readcur">1 / 1</span>
+  <button type="button" id="rprev" aria-label="Предыдущий слайд">&#8593;</button>
+  <button type="button" id="rnext" aria-label="Следующий слайд">&#8595;</button>
+  <button type="button" id="rtoc">Оглавление</button>
+  <span class="rb-grow"></span>
+  <button type="button" id="rslides">Слайды</button>
+  <a href="LOVII-lecture-slides.pdf" target="_blank" rel="noopener">PDF</a>
+</div>
+<button type="button" id="toread">Читать</button>
+
 <div id="toc">
   <h3>Оглавление</h3>
   <ol></ol>
@@ -1248,12 +1397,15 @@ body.dark .slide.accent .lg-dark{display:none}
   var slides=[].slice.call(document.querySelectorAll('.slide'));
   var deck=document.getElementById('deck');
   var idx=0, tocOpen=false, notesOpen=false;
+  var readMode=false, forcedRead=null, readIdx=0;
 
   function fit(){
+    if(readMode){ deck.style.transform=''; return; }
     var s=Math.min(window.innerWidth/1280, window.innerHeight/720)*0.97;
     deck.style.transform='scale('+s+')';
   }
-  window.addEventListener('resize',fit); fit();
+  window.addEventListener('resize',function(){ forcedRead=null; applyReadMode(); fit(); });
+  fit();
 
   function show(n,dir){
     if(n<0||n>=slides.length) return;
@@ -1273,8 +1425,69 @@ body.dark .slide.accent .lg-dark{display:none}
   }
   function next(){show(idx+1)} function prev(){show(idx-1)}
 
+  // ── режим чтения: дека как вертикальный документ ──
+  var READ_KEY='lovii-read-mode', NARROW_MAX=900;
+  function applyReadMode(){
+    var on = forcedRead ? (forcedRead==='read') : (window.innerWidth<=NARROW_MAX);
+    readMode=on;
+    document.body.classList.toggle('read-mode',on);
+    document.getElementById('rslides').textContent = on ? 'Слайды' : 'Читать';
+    if(on){ setTimeout(updateReadCurrent,40); }
+    else { slides.forEach(function(s){ s.classList.remove('read-current'); }); }
+    fit();
+  }
+  function toggleReadMode(){
+    forcedRead = readMode ? 'slides' : 'read';
+    try{ localStorage.setItem(READ_KEY,forcedRead); }catch(e){}
+    applyReadMode();
+  }
+  function gotoSlide(i){
+    if(i<0||i>=slides.length) return;
+    var s=slides[i];
+    if(s.scrollIntoView) s.scrollIntoView({behavior:'smooth',block:'start'});
+    readIdx=i;
+    document.getElementById('readcur').textContent=(i+1)+' / '+slides.length;
+    slides.forEach(function(x){ x.classList.remove('read-current'); });
+    s.classList.add('read-current');
+  }
+  var readTick=false;
+  function updateReadCurrent(){
+    if(!readMode||readTick) return;
+    readTick=true;
+    requestAnimationFrame(function(){
+      readTick=false;
+      var top=window.scrollY+140, best=0;
+      for(var k=0;k<slides.length;k++){
+        var y=slides[k].getBoundingClientRect().top+window.scrollY;
+        if(y<=top) best=k; else break;
+      }
+      readIdx=best;
+      document.getElementById('readcur').textContent=(best+1)+' / '+slides.length;
+      slides.forEach(function(x){ x.classList.remove('read-current'); });
+      slides[best].classList.add('read-current');
+    });
+  }
+  document.getElementById('rprev').addEventListener('click',function(){ gotoSlide(readIdx-1); });
+  document.getElementById('rnext').addEventListener('click',function(){ gotoSlide(readIdx+1); });
+  document.getElementById('rtoc').addEventListener('click',function(){ toggleToc(true); });
+  document.getElementById('rslides').addEventListener('click',toggleReadMode);
+  document.getElementById('toread').addEventListener('click',toggleReadMode);
+  window.addEventListener('scroll',updateReadCurrent,{passive:true});
+
   document.addEventListener('keydown',function(e){
     var k=e.key;
+    if(readMode){
+      if(k==='Escape'){ if(tocOpen){toggleToc(false)} else if(notesOpen){toggleNotes(false)} return; }
+      if(k==='o'||k==='O'||k==='т'||k==='Т'){ toggleToc(!tocOpen); return; }
+      if(k==='n'||k==='N'){ toggleNotes(!notesOpen); return; }
+      if(k==='t'||k==='T'||k==='е'||k==='Е'){ toggleTheme(); return; }
+      if(k==='p'||k==='P'||k==='з'||k==='З'){ window.print(); return; }
+      if(k==='ArrowRight'||k==='ArrowDown'||k==='PageDown'||k===' '){ e.preventDefault(); gotoSlide(readIdx+1); return; }
+      if(k==='ArrowLeft'||k==='ArrowUp'||k==='PageUp'){ e.preventDefault(); gotoSlide(readIdx-1); return; }
+      if(k==='Home'){ e.preventDefault(); gotoSlide(0); return; }
+      if(k==='End'){ e.preventDefault(); gotoSlide(slides.length-1); return; }
+      return;
+    }
     if(k==='Escape'){ if(tocOpen){toggleToc(false)} else if(notesOpen){toggleNotes(false)} return; }
     if(tocOpen && k!=='o' && k!=='O' && k!='т' && k!=='Т') return;
     if(k==='ArrowRight'||k===' '||k==='PageDown'||k==='ArrowDown'){e.preventDefault();next()}
@@ -1321,6 +1534,7 @@ body.dark .slide.accent .lg-dark{display:none}
 
   // клик по зонам в режиме показа
   document.getElementById('stage').addEventListener('click',function(e){
+    if(readMode) return;
     if(e.target.closest('#toc')||e.target.closest('a,button')) return;
     if(window.getSelection().toString()) return;
     if(e.clientX > window.innerWidth*0.5) next(); else prev();
@@ -1330,7 +1544,7 @@ body.dark .slide.accent .lg-dark{display:none}
   var x0=null,y0=null;
   document.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
   document.addEventListener('touchend',function(e){
-    if(x0===null) return;
+    if(x0===null||readMode) return;
     var dx=e.changedTouches[0].clientX-x0, dy=e.changedTouches[0].clientY-y0;
     if(Math.abs(dx)>48 && Math.abs(dx)>Math.abs(dy)){ dx<0?next():prev(); }
     x0=null;
@@ -1339,7 +1553,7 @@ body.dark .slide.accent .lg-dark{display:none}
   // колесо (с троттлингом)
   var lock=false;
   document.addEventListener('wheel',function(e){
-    if(lock||tocOpen) return;
+    if(lock||tocOpen||readMode) return;
     if(Math.abs(e.deltaY)<18) return;
     lock=true; setTimeout(function(){lock=false},420);
     e.deltaY>0?next():prev();
@@ -1361,7 +1575,7 @@ body.dark .slide.accent .lg-dark{display:none}
       li.className='sec'; li.innerHTML='<span class="n">—</span>'+(s.dataset.title||s.dataset.section||'');
     } else {
       li.innerHTML='<span class="n">'+(i+1)+'</span>'+(s.dataset.title||s.dataset.section||'Слайд');
-      li.addEventListener('click',function(){show(i);toggleToc(false)});
+      li.addEventListener('click',function(){toggleToc(false); if(readMode) gotoSlide(i); else show(i)});
     }
     ol.appendChild(li);
   });
@@ -1382,8 +1596,12 @@ body.dark .slide.accent .lg-dark{display:none}
   });
 
   applyTheme(); restoreAccents();
+  try{ var pref=localStorage.getItem(READ_KEY); if(pref==='read'||pref==='slides') forcedRead=pref; }catch(e){}
+  applyReadMode();
   var start=parseInt((location.hash||'').replace('#',''),10);
-  show(isNaN(start)?0:Math.min(Math.max(start-1,0),slides.length-1));
+  var s0=isNaN(start)?0:Math.min(Math.max(start-1,0),slides.length-1);
+  show(s0);
+  if(readMode) setTimeout(function(){ gotoSlide(s0); },80);
 
   // возврат со страницы полного текста блока: внешняя страница ставит якорь #N
   // в адрес этой вкладки — показываем нужный слайд (номер слайда = N, 1-based).
@@ -1391,6 +1609,7 @@ body.dark .slide.accent .lg-dark{display:none}
     var h=parseInt((location.hash||'').replace('#',''),10);
     if(isNaN(h)) return;
     var n=Math.min(Math.max(h-1,0),slides.length-1);
+    if(readMode){ gotoSlide(n); return; }
     if(n!==idx) show(n);
   });
 })();
